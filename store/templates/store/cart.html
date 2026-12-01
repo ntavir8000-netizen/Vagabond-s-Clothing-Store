@@ -99,7 +99,8 @@
         .item-placeholder {
             width: 110px;
             height: 125px;
-            object-fit: cover;
+            object-fit: contain;
+            object-position: center;
             background: #e8e3d9;
         }
 
@@ -324,7 +325,9 @@
     <header>
         <div class="navigation">
             <a class="brand" href="{% url 'home' %}">Vagabond's</a>
-            <a class="shop-link" href="{% url 'home' %}">Continue shopping →</a>
+            <a class="shop-link" href="{% url 'home' %}">
+                Continue shopping →
+            </a>
         </div>
     </header>
 
@@ -368,6 +371,7 @@
                             {% endif %}
 
                             <p>Available stock: {{ item.product.stock }}</p>
+
                             <p class="line-total">
                                 ৳{{ item.line_total|floatformat:2 }}
                             </p>
@@ -408,6 +412,7 @@
                                 action="{% url 'remove_from_cart' item.index %}"
                             >
                                 {% csrf_token %}
+
                                 <button class="remove-button" type="submit">
                                     Remove
                                 </button>
@@ -422,8 +427,6 @@
                     <span>Items subtotal</span>
                     <span>৳{{ total|floatformat:2 }}</span>
                 </div>
-
-               
 
                 <form method="get" action="{% url 'checkout' %}">
                     <button class="checkout-button" type="submit">

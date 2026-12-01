@@ -114,7 +114,8 @@
             display: block;
             width: 100%;
             height: 520px;
-            object-fit: cover;
+            object-fit: contain;
+            object-position: center;
         }
 
         .product-placeholder {
@@ -318,8 +319,6 @@
 </head>
 
 <body>
-  
-
     <header>
         <div class="navigation">
             <a class="brand" href="{% url 'home' %}">Vagabond's</a>
@@ -328,7 +327,9 @@
     </header>
 
     <main>
-        <a class="back-link" href="{% url 'home' %}">← Back to the collection</a>
+        <a class="back-link" href="{% url 'home' %}">
+            ← Back to the collection
+        </a>
 
         <div class="product-layout">
             <div class="image-panel">
@@ -359,6 +360,7 @@
 
                 {% if product.stock > 0 %}
                     <span class="stock-badge">In stock</span>
+
                     <p class="stock-count">
                         {{ product.stock }} available
                     </p>
@@ -387,6 +389,7 @@
                         <label class="option-label" for="size">
                             Choose a size
                         </label>
+
                         <select id="size" name="size" required>
                             {% for size in sizes %}
                                 <option value="{{ size }}">{{ size }}</option>
@@ -398,6 +401,7 @@
                         <label class="option-label" for="color">
                             Choose a color
                         </label>
+
                         <select id="color" name="color" required>
                             {% for color in colors %}
                                 <option value="{{ color }}">{{ color }}</option>

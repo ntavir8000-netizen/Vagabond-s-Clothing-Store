@@ -354,12 +354,8 @@
         }
 
         .product-image {
-            object-fit: cover;
-            transition: transform 0.4s ease;
-        }
-
-        .product-card:hover .product-image {
-            transform: scale(1.04);
+            object-fit: contain;
+            object-position: center;
         }
 
         .product-placeholder {
@@ -562,8 +558,6 @@
 </head>
 
 <body>
-  
-
     <header>
         <div class="navigation">
             <a class="brand" href="{% url 'home' %}">Vagabond's</a>
@@ -582,10 +576,12 @@
             <div class="hero-copy">
                 <p class="eyebrow">Vagabond's — Everyday Clothing</p>
                 <h1>Find your <span>own way.</span></h1>
+
                 <p class="hero-description">
                     Comfortable everyday pieces, chosen for your style and made
                     to move with you.
                 </p>
+
                 <a class="hero-button" href="#products">
                     Explore the collection <span aria-hidden="true">→</span>
                 </a>
@@ -603,6 +599,7 @@
             <div class="section-heading">
                 <div>
                     <p class="section-kicker">The collection</p>
+
                     <h2>
                         {% if selected_category %}
                             {{ selected_category|title }}
@@ -630,6 +627,7 @@
 
                 <select name="category" aria-label="Filter by category">
                     <option value="">All categories</option>
+
                     {% for value, label in categories %}
                         <option
                             value="{{ value }}"

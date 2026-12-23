@@ -1,28 +1,48 @@
 from django.urls import path
 
-from . import outfits, tracking, views
+from . import outfits, tracking, views, buy_now
 
 
 urlpatterns = [
+
+    # Homepage
+
     path(
         "",
         views.home,
         name="home",
     ),
 
-    # Style Me outfit builder
+    # AI Style Me
+
     path(
         "style-me/",
         outfits.style_me,
         name="style_me",
     ),
+
     path(
         "style-me/add/",
         outfits.add_outfit,
         name="add_outfit",
     ),
 
+    # AI Buy Now
+
+    path(
+        "style-me/buy-now/",
+        buy_now.buy_now,
+        name="buy_now",
+    ),
+
+    path(
+        "style-me/checkout/<str:checkout_id>/",
+        buy_now.buy_now_checkout,
+        name="buy_now_checkout",
+    ),
+
     # Product details
+
     path(
         "product/<int:product_id>/",
         views.product_detail,
@@ -30,58 +50,71 @@ urlpatterns = [
     ),
 
     # Shopping cart
+
     path(
         "cart/",
         views.cart_view,
         name="cart",
     ),
+
     path(
         "cart/add/<int:product_id>/",
         views.add_to_cart,
         name="add_to_cart",
     ),
+
     path(
         "cart/update/<int:item_index>/",
         views.update_cart_quantity,
         name="update_cart_quantity",
     ),
+
     path(
         "cart/remove/<int:item_index>/",
         views.remove_from_cart,
         name="remove_from_cart",
     ),
 
-    # Checkout and order tracking
+    # Checkout
+
     path(
         "checkout/",
         views.checkout,
         name="checkout",
     ),
+
+    # Order tracking
+
     path(
         "track-order/",
         tracking.track_order,
         name="track_order",
     ),
 
-    # SSLCOMMERZ payment callbacks
+    # SSLCommerz payment callbacks
+
     path(
         "payment/sslcommerz/success/",
         views.sslcommerz_success,
         name="sslcommerz_success",
     ),
+
     path(
         "payment/sslcommerz/fail/",
         views.sslcommerz_fail,
         name="sslcommerz_fail",
     ),
+
     path(
         "payment/sslcommerz/cancel/",
         views.sslcommerz_cancel,
         name="sslcommerz_cancel",
     ),
+
     path(
         "payment/sslcommerz/ipn/",
         views.sslcommerz_ipn,
         name="sslcommerz_ipn",
     ),
+
 ]

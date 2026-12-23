@@ -1,3 +1,4 @@
+from .dashboard import dashboard
 from django import forms
 
 from django.contrib import messages
@@ -296,7 +297,7 @@ def enter(request, register=False):
 
     if request.user.is_authenticated:
 
-        return redirect("account")
+        return redirect("dashboard")
 
     data = (
         request.POST
@@ -346,7 +347,7 @@ def enter(request, register=False):
 
                 login(request, user)
 
-                return redirect("account")
+                return redirect("dashboard")
 
         else:
 
@@ -354,7 +355,7 @@ def enter(request, register=False):
 
             login(request, user)
 
-            return redirect("account")
+            return redirect("dashboard")
 
     context = {
         "form": form,
@@ -534,6 +535,13 @@ def leave(request):
 # ==========================================
 
 urlpatterns = [
+
+    path(
+        "dashboard/",
+        dashboard,
+        name="dashboard",
+    ),
+
 
     path(
         "",

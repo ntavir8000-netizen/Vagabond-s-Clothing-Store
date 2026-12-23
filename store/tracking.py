@@ -1,3 +1,4 @@
+from django.db.models import Q
 from django.shortcuts import render
 
 from .models import Order
@@ -17,7 +18,10 @@ def track_order(request):
             error = 'Enter your order number and phone number.'
         else:
             try:
-                order = Order.objects.prefetch_related('items').get(
+                order = Order.objects.filter(
+                    Q(customer__isnull=True)
+                    | Q(customer_id=request.user.pk)
+                ).prefetch_related("items").get(
                     id=int(order_id),
                     phone=phone,
                 )

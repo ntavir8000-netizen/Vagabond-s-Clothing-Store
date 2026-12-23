@@ -683,6 +683,14 @@
 
                 <div class="sidebar-menu">
 
+                    <a
+                        href="{% url 'dashboard' %}"
+                        class="menu-button"
+                    >
+                        Dashboard
+                    </a>
+
+
                     <button
                         type="button"
                         class="menu-button"
@@ -1076,7 +1084,15 @@
 
         }
 
-        showSection("{{ active_section|escapejs }}");
+        if (window.location.hash === "#password") {
+
+            showSection("password");
+
+        } else {
+
+            showSection("{{ active_section|escapejs }}");
+
+        }
 
         const passwordButtons =
             document.querySelectorAll(".password-toggle");

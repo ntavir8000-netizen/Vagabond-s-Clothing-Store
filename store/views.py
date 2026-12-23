@@ -425,6 +425,7 @@ def checkout(request):
             try:
                 with transaction.atomic():
                     order = Order.objects.create(
+                        customer=request.user if request.user.is_authenticated else None,
                         customer_name=customer_name,
                         phone=phone,
                         address=address,

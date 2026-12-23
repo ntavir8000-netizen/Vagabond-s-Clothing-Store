@@ -1,4 +1,4 @@
-from django.urls import path
+from django.urls import path, include
 
 from . import outfits, tracking, views, buy_now
 
@@ -11,6 +11,13 @@ urlpatterns = [
         "",
         views.home,
         name="home",
+    ),
+
+    # Customer account management
+
+    path(
+        "account/",
+        include("store.accounts"),
     ),
 
     # AI Style Me

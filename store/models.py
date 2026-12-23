@@ -1,3 +1,5 @@
+from django.core.validators import RegexValidator
+from django.conf import settings
 from decimal import Decimal
 
 from django.core.validators import MinValueValidator
@@ -51,6 +53,16 @@ class Product(models.Model):
 
 
 class Order(models.Model):
+
+    customer = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        editable=False,
+        related_name="store_orders",
+    )
+
     STATUS_CHOICES = [
         ("pending", "Pending"),
         ("confirmed", "Confirmed"),
@@ -151,3 +163,78 @@ class OrderItem(models.Model):
     @property
     def line_total(self):
         return self.price * self.quantity
+
+
+class CustomerProfile(models.Model):
+
+    """
+    Stores additional customer information
+    for registered shopping accounts.
+    """
+
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="customer_profile",
+    )
+
+    email = models.EmailField(
+        max_length=254,
+        unique=True,
+        null=True,
+        editable=False,
+    )
+
+    name = models.CharField(
+        max_length=100,
+        blank=True,
+    )
+
+    phone = models.CharField(
+        max_length=11,
+        blank=True,
+        validators=[
+            RegexValidator(
+                regex=r"^01[3-9][0-9]{8}$",
+                message=(
+                    "Enter a valid 11-digit "
+                    "Bangladeshi mobile number."
+                ),
+            )
+        ],
+    )
+
+    address = models.TextField(
+        max_length=500,
+        blank=True,
+    )
+
+    delivery_area = models.CharField(
+        max_length=20,
+        choices=[
+            ("inside_dhaka", "Inside Dhaka"),
+            ("outside_dhaka", "Outside Dhaka"),
+        ],
+        default="inside_dhaka",
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+    )
+
+    updated_at = models.DateTimeField(
+        auto_now=True,
+    )
+
+    class Meta:
+
+        verbose_name = "Customer Profile"
+
+        verbose_name_plural = "Customer Profiles"
+
+        ordering = ["-created_at"]
+
+    def __str__(self):
+
+        return self.name or self.user.username
+

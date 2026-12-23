@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>{{ title }} | Vagabond's</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --background: #f7f5ef;
+            --white: #ffffff;
+            --primary: #214637;
+            --primary-hover: #315d49;
+            --text: #212e27;
+            --muted: #68756d;
+            --border: #dedfd7;
+            --light-green: #e8eee8;
+            --error: #a33226;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        input {
+            font-family: inherit;
+            font-size: 16px;
+        }
+
+        button {
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: auto;
+            padding: 24px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-family: Georgia, serif;
+            font-size: 30px;
+            font-weight: bold;
+            letter-spacing: -1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+
+        .page-container {
+            max-width: 1100px;
+            margin: 65px auto;
+            padding: 0 25px;
+        }
+
+        .auth-container {
+            display: grid;
+            grid-template-columns: 1fr 1.05fr;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 26px;
+            overflow: hidden;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.04);
+        }
+
+        .brand-panel {
+            background: var(--primary);
+            color: white;
+            padding: 55px 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 50px;
+        }
+
+        .brand-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #ccd9cf;
+        }
+
+        .brand-heading {
+            font-family: Georgia, serif;
+            font-size: clamp(37px, 5vw, 60px);
+            font-weight: normal;
+            line-height: 1.12;
+            letter-spacing: -2px;
+            margin: 25px 0;
+        }
+
+        .brand-description {
+            font-size: 15px;
+            color: #dde8df;
+            max-width: 350px;
+            line-height: 1.8;
+        }
+
+        .brand-quote {
+            font-family: Georgia, serif;
+            font-size: 22px;
+            font-style: italic;
+            color: #dfebdf;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-top: 25px;
+        }
+
+        .form-panel {
+            padding: 48px 45px;
+        }
+
+        .small-label {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .form-heading {
+            font-family: Georgia, serif;
+            font-size: 38px;
+            font-weight: normal;
+            letter-spacing: -1px;
+            line-height: 1.2;
+            margin: 12px 0;
+        }
+
+        .form-description {
+            font-size: 14px;
+            color: var(--muted);
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+
+        .input-container {
+            position: relative;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            color: var(--text);
+            background: white;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(33,70,55,0.08);
+        }
+
+        .form-group input::placeholder {
+            color: #9aa29b;
+            font-size: 14px;
+        }
+
+        .input-container.has-password input {
+            padding-right: 75px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .field-hint {
+            color: var(--muted);
+            display: block;
+            margin-top: 6px;
+            font-size: 12px;
+        }
+
+        .field-error {
+            color: var(--error);
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        .error-box {
+            background: #fff0ed;
+            border: 1px solid #f1c9c1;
+            color: var(--error);
+            padding: 14px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .primary-button {
+            display: block;
+            width: 100%;
+            border: none;
+            background: var(--primary);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 12px;
+            font-weight: bold;
+            text-align: center;
+            font-size: 15px;
+            margin-top: 24px;
+            transition: 0.2s;
+        }
+
+        .primary-button:hover {
+            background: var(--primary-hover);
+        }
+
+        .secondary-button {
+            display: block;
+            width: 100%;
+            border: 1px solid var(--primary);
+            background: white;
+            color: var(--primary);
+            padding: 14px 20px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 15px;
+            font-weight: bold;
+            margin-top: 14px;
+        }
+
+        .secondary-button:hover {
+            background: var(--light-green);
+        }
+
+        .switch-account {
+            text-align: center;
+            font-size: 14px;
+            color: var(--muted);
+            margin-top: 24px;
+        }
+
+        .switch-account a {
+            color: var(--primary);
+            font-weight: bold;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 22px 0;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .guest-link {
+            display: block;
+            text-align: center;
+            color: var(--primary);
+            font-size: 14px;
+        }
+
+        .guest-link:hover {
+            text-decoration: underline;
+        }
+
+        .account-card {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 42px;
+            border-radius: 24px;
+            border: 1px solid var(--border);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.04);
+        }
+
+        .avatar {
+            height: 75px;
+            width: 75px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary);
+            color: white;
+            font-family: Georgia, serif;
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .account-card h1 {
+            font-family: Georgia, serif;
+            font-size: 35px;
+            line-height: 1.3;
+            font-weight: normal;
+            margin: 12px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .account-details {
+            margin: 28px 0;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .detail-label {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .detail-value {
+            font-size: 14px;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+            text-align: right;
+        }
+
+        .active-badge {
+            background: #e2f4e5;
+            color: #216335;
+            border-radius: 20px;
+            padding: 5px 12px;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 3px solid #be963e;
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 800px) {
+
+            .auth-container {
+                grid-template-columns: 1fr;
+            }
+
+            .brand-panel {
+                padding: 30px;
+                gap: 15px;
+            }
+
+            .brand-heading {
+                font-size: 37px;
+                margin: 16px 0;
+            }
+
+            .brand-quote {
+                display: none;
+            }
+
+            .form-panel {
+                padding: 30px;
+            }
+
+            .page-container {
+                margin: 30px auto;
+                padding: 0 16px;
+            }
+
+        }
+
+        @media (max-width: 500px) {
+
+            .navbar {
+                padding: 18px 16px;
+            }
+
+            .logo {
+                font-size: 23px;
+            }
+
+            .nav-links {
+                gap: 14px;
+                font-size: 13px;
+            }
+
+            .brand-panel {
+                padding: 24px;
+            }
+
+            .brand-heading {
+                font-size: 32px;
+            }
+
+            .brand-description {
+                font-size: 14px;
+            }
+
+            .form-panel {
+                padding: 25px 20px;
+            }
+
+            .form-heading {
+                font-size: 32px;
+            }
+
+            .account-card {
+                padding: 25px 20px;
+            }
+
+            .account-card h1 {
+                font-size: 29px;
+            }
+
+            .detail-row {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .detail-value {
+                text-align: left;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <a href="{% url 'home' %}" class="logo">
+            Vagabond's
+        </a>
+
+        <div class="nav-links">
+
+            <a href="{% url 'home' %}">
+                Shop
+            </a>
+
+            <a href="{% url 'style_me' %}">
+                Style Me
+            </a>
+
+            <a href="{% url 'cart' %}">
+                Cart
+            </a>
+
+        </div>
+
+    </nav>
+
+    <main class="page-container">
+
+        {% if member %}
+
+            <section class="account-card">
+
+                <div class="avatar">
+
+                    {{ member.username|first|upper }}
+
+                </div>
+
+                <div class="small-label">
+                    Customer account
+                </div>
+
+                <h1>
+                    Welcome, {{ member.username }}!
+                </h1>
+
+                <p class="form-description">
+                    You are signed in to your Vagabond's account.
+                </p>
+
+                <div class="account-details">
+
+                    <div class="detail-row">
+
+                        <span class="detail-label">
+                            Username
+                        </span>
+
+                        <span class="detail-value">
+                            {{ member.username }}
+                        </span>
+
+                    </div>
+
+                    <div class="detail-row">
+
+                        <span class="detail-label">
+                            Email address
+                        </span>
+
+                        <span class="detail-value">
+                            {{ member.email|default:"Not provided" }}
+                        </span>
+
+                    </div>
+
+                    <div class="detail-row">
+
+                        <span class="detail-label">
+                            Member since
+                        </span>
+
+                        <span class="detail-value">
+                            {{ member.date_joined|date:"d F Y" }}
+                        </span>
+
+                    </div>
+
+                    <div class="detail-row">
+
+                        <span class="detail-label">
+                            Account status
+                        </span>
+
+                        <span class="active-badge">
+                            Active
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <a
+                    href="{% url 'home' %}"
+                    class="primary-button"
+                >
+                    Continue Shopping →
+                </a>
+
+                <a
+                    href="{% url 'style_me' %}"
+                    class="secondary-button"
+                >
+                    Ask Our AI Stylist
+                </a>
+
+                <form
+                    method="post"
+                    action="{% url 'sign_out' %}"
+                >
+
+                    {% csrf_token %}
+
+                    <button
+                        type="submit"
+                        class="secondary-button"
+                    >
+                        Sign Out
+                    </button>
+
+                </form>
+
+            </section>
+
+        {% else %}
+
+            <section class="auth-container">
+
+                <div class="brand-panel">
+
+                    <div>
+
+                        <div class="brand-label">
+                            Vagabond's Clothing Store
+                        </div>
+
+                        {% if register %}
+
+                            <h1 class="brand-heading">
+                                Make it
+                                <br>
+                                your own.
+                            </h1>
+
+                            <p class="brand-description">
+
+                                Create your account and discover
+                                clothing that suits your personality,
+                                your lifestyle and your budget.
+
+                            </p>
+
+                        {% else %}
+
+                            <h1 class="brand-heading">
+                                Good to
+                                <br>
+                                see you again.
+                            </h1>
+
+                            <p class="brand-description">
+
+                                Sign in to your account and
+                                continue exploring our latest
+                                collection.
+
+                            </p>
+
+                        {% endif %}
+
+                    </div>
+
+                    <div class="brand-quote">
+
+                        Your style. Your story.
+
+                    </div>
+
+                </div>
+
+                <div class="form-panel">
+
+                    <div class="small-label">
+
+                        {% if register %}
+                            Join Vagabond's
+                        {% else %}
+                            Welcome back
+                        {% endif %}
+
+                    </div>
+
+                    <h2 class="form-heading">
+
+                        {{ title }}
+
+                    </h2>
+
+                    <p class="form-description">
+
+                        {% if register %}
+
+                            Enter your details to get started.
+
+                        {% else %}
+
+                            Enter your username and password.
+
+                        {% endif %}
+
+                    </p>
+
+                    <form method="post">
+
+                        {% csrf_token %}
+
+                        {% if form.non_field_errors %}
+
+                            <div class="error-box" role="alert">
+
+                                {% for error in form.non_field_errors %}
+
+                                    <div>{{ error }}</div>
+
+                                {% endfor %}
+
+                            </div>
+
+                        {% endif %}
+
+                        {% for field in form %}
+
+                            <div class="form-group">
+
+                                <label for="{{ field.id_for_label }}">
+
+                                    {{ field.label }}
+
+                                </label>
+
+                                <div class="input-container {% if field.field.widget.input_type == 'password' %}has-password{% endif %}">
+
+                                    {{ field }}
+
+                                    {% if field.field.widget.input_type == 'password' %}
+
+                                        <button
+                                            type="button"
+                                            class="toggle-password"
+                                            data-target="{{ field.id_for_label }}"
+                                            aria-label="Show {{ field.label }}"
+                                        >
+                                            Show
+                                        </button>
+
+                                    {% endif %}
+
+                                </div>
+
+                                {% if field.name == "password1" %}
+
+                                    <span class="field-hint">
+
+                                        Use at least 8 characters.
+                                        Avoid common or easily guessed passwords.
+
+                                    </span>
+
+                                {% endif %}
+
+                                {% for error in field.errors %}
+
+                                    <div class="field-error" role="alert">
+
+                                        {{ error }}
+
+                                    </div>
+
+                                {% endfor %}
+
+                            </div>
+
+                        {% endfor %}
+
+                        <button
+                            type="submit"
+                            class="primary-button"
+                        >
+
+                            {% if register %}
+
+                                Create Account →
+
+                            {% else %}
+
+                                Sign In →
+
+                            {% endif %}
+
+                        </button>
+
+                    </form>
+
+                    <div class="switch-account">
+
+                        {% if register %}
+
+                            Already have an account?
+
+                            <a href="{% url 'sign_in' %}">
+                                Sign in
+                            </a>
+
+                        {% else %}
+
+                            Don't have an account?
+
+                            <a href="{% url 'register' %}">
+                                Create one
+                            </a>
+
+                        {% endif %}
+
+                    </div>
+
+                    <div class="divider">
+
+                        OR
+
+                    </div>
+
+                    <a
+                        href="{% url 'home' %}"
+                        class="guest-link"
+                    >
+
+                        Continue shopping as a guest →
+
+                    </a>
+
+                </div>
+
+            </section>
+
+        {% endif %}
+
+    </main>
+
+    <footer class="footer">
+
+        © {% now "Y" %} Vagabond's Clothing Store
+
+    </footer>
+
+    <script>
+
+        const passwordButtons = document.querySelectorAll(
+            ".toggle-password"
+        );
+
+        passwordButtons.forEach(function(button) {
+
+            button.addEventListener("click", function() {
+
+                const input = document.getElementById(
+                    button.dataset.target
+                );
+
+                if (!input) {
+                    return;
+                }
+
+                if (input.type === "password") {
+
+                    input.type = "text";
+
+                    button.textContent = "Hide";
+
+                    button.setAttribute(
+                        "aria-label",
+                        "Hide password"
+                    );
+
+                } else {
+
+                    input.type = "password";
+
+                    button.textContent = "Show";
+
+                    button.setAttribute(
+                        "aria-label",
+                        "Show password"
+                    );
+
+                }
+
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>

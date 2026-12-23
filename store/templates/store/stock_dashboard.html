@@ -1,0 +1,546 @@
+{% extends "admin/index.html" %}
+{% load stock_alerts %}
+
+
+{% block coltype %}colM{% endblock %}
+
+
+{% block sidebar %}{% endblock %}
+
+
+{% block extrastyle %}
+
+    {{ block.super }}
+
+    <style>
+
+        /* Main dashboard layout */
+
+        body.dashboard #content {
+            width: auto;
+            max-width: 1100px;
+            margin-right: 0;
+            box-sizing: border-box;
+        }
+
+        body.dashboard #content-main {
+            width: 100%;
+            float: none;
+        }
+
+        body.dashboard #content-related {
+            display: none;
+        }
+
+        body.dashboard .module {
+            margin-bottom: 24px;
+        }
+
+        /* Inventory notification panel */
+
+        .inventory-panel {
+            width: 100%;
+            margin: 0 0 24px 0;
+            background: var(--body-bg);
+            border: 1px solid var(--hairline-color);
+            border-radius: 10px;
+            overflow: hidden;
+            box-sizing: border-box;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+        }
+
+        .inventory-panel * {
+            box-sizing: border-box;
+        }
+
+        .inventory-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 15px 18px;
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .inventory-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .inventory-icon {
+            font-size: 18px;
+            line-height: 1;
+        }
+
+        .inventory-count {
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .inventory-description {
+            padding: 12px 18px;
+            font-size: 13px;
+            line-height: 1.6;
+            color: var(--body-quiet-color);
+            background: var(--darkened-bg);
+            border-bottom: 1px solid var(--hairline-color);
+        }
+
+        /* Inventory table layout */
+
+        .inventory-grid {
+            display: grid;
+            grid-template-columns:
+                minmax(0, 1fr)
+                140px
+                150px
+                100px;
+            align-items: center;
+            gap: 16px;
+            padding: 15px 18px;
+        }
+
+        .inventory-column-header {
+            background: var(--darkened-bg);
+            border-bottom: 1px solid var(--hairline-color);
+            color: var(--body-quiet-color);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .inventory-column-header > div {
+            white-space: nowrap;
+            word-break: normal;
+            overflow-wrap: normal;
+        }
+
+        .inventory-product-row {
+            border-bottom: 1px solid var(--hairline-color);
+            transition: background 0.2s;
+        }
+
+        .inventory-product-row:last-child {
+            border-bottom: none;
+        }
+
+        .inventory-product-row:hover {
+            background: var(--darkened-bg);
+        }
+
+        .inventory-product {
+            min-width: 0;
+            font-size: 14px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .inventory-product a {
+            color: var(--link-fg);
+            text-decoration: none;
+        }
+
+        .inventory-product a:hover {
+            text-decoration: underline;
+        }
+
+        .inventory-quantity {
+            display: flex;
+            align-items: baseline;
+            gap: 5px;
+            white-space: nowrap;
+        }
+
+        .inventory-number {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--body-fg);
+        }
+
+        .inventory-unit {
+            font-size: 12px;
+            color: var(--body-quiet-color);
+        }
+
+        /* Stock status badges */
+
+        .inventory-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+            line-height: 1.3;
+        }
+
+        .inventory-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        .inventory-low {
+            background: #fff4ce;
+            color: #805b00;
+        }
+
+        .inventory-low .inventory-dot {
+            background: #d6a000;
+        }
+
+        .inventory-critical {
+            background: #ffead9;
+            color: #a64000;
+        }
+
+        .inventory-critical .inventory-dot {
+            background: #ed7100;
+        }
+
+        .inventory-empty {
+            background: #fde4e4;
+            color: #b42323;
+        }
+
+        .inventory-empty .inventory-dot {
+            background: #dc2626;
+        }
+
+        /* Restock button */
+
+        .inventory-panel .inventory-restock {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #417690;
+            color: #ffffff;
+            border-radius: 6px;
+            padding: 8px 16px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: background 0.2s;
+        }
+
+        .inventory-panel .inventory-restock:hover {
+            background: #2f586d;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .inventory-panel .inventory-restock:focus-visible {
+            outline: 3px solid #d6a000;
+            outline-offset: 3px;
+        }
+
+        .inventory-body {
+            max-height: 350px;
+            overflow-y: auto;
+        }
+
+        /* Inventory footer */
+
+        .inventory-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 12px 18px;
+            background: var(--darkened-bg);
+            border-top: 1px solid var(--hairline-color);
+            color: var(--body-quiet-color);
+            font-size: 12px;
+        }
+
+        .inventory-footer a {
+            color: var(--link-fg);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .inventory-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .inventory-mobile-label {
+            display: none;
+        }
+
+        /* Mobile responsiveness */
+
+        @media (max-width: 767px) {
+
+            body.dashboard #content {
+                max-width: 100%;
+                width: auto;
+                margin-right: 0;
+            }
+
+            .inventory-panel {
+                max-width: 100%;
+                margin-bottom: 20px;
+            }
+
+            .inventory-header {
+                padding: 14px;
+            }
+
+            .inventory-title {
+                font-size: 14px;
+            }
+
+            .inventory-description {
+                padding: 12px 14px;
+                font-size: 12px;
+            }
+
+            .inventory-column-header {
+                display: none;
+            }
+
+            .inventory-product-row {
+                grid-template-columns: 1fr auto;
+                gap: 12px;
+                padding: 16px 14px;
+            }
+
+            .inventory-product {
+                grid-column: 1 / -1;
+                font-size: 15px;
+            }
+
+            .inventory-quantity {
+                grid-column: 1;
+            }
+
+            .inventory-status {
+                grid-column: 2;
+                justify-self: end;
+            }
+
+            .inventory-action {
+                grid-column: 1 / -1;
+            }
+
+            .inventory-panel .inventory-restock {
+                width: 100%;
+                padding: 10px;
+            }
+
+            .inventory-mobile-label {
+                display: inline;
+                font-size: 12px;
+                color: var(--body-quiet-color);
+            }
+
+            .inventory-footer {
+                padding: 12px 14px;
+            }
+
+        }
+
+    </style>
+
+{% endblock %}
+
+
+{% block content_title %}
+
+    {{ block.super }}
+
+    {% if perms.store.view_product or perms.store.change_product %}
+
+        {% stock_alerts as alerts %}
+
+        {% if alerts %}
+
+            <section
+                class="inventory-panel"
+                aria-label="Inventory alerts"
+            >
+
+                <div class="inventory-header">
+
+                    <div class="inventory-title">
+
+                        <span class="inventory-icon">
+                            🔔
+                        </span>
+
+                        <span>
+                            Inventory Alerts
+                        </span>
+
+                    </div>
+
+                    <span class="inventory-count">
+
+                        {{ alerts|length }}
+                        Product{{ alerts|length|pluralize }}
+
+                    </span>
+
+                </div>
+
+                <div class="inventory-description">
+
+                    The following products are running low
+                    on stock and may need restocking.
+
+                </div>
+
+                <div class="inventory-grid inventory-column-header">
+
+                    <div>Product</div>
+
+                    <div>Stock Left</div>
+
+                    <div>Status</div>
+
+                    <div>Action</div>
+
+                </div>
+
+                <div class="inventory-body">
+
+                    {% for item in alerts %}
+
+                        <div class="inventory-grid inventory-product-row">
+
+                            <div class="inventory-product">
+
+                                <a href="{% url 'admin:store_product_change' item.pk %}">
+
+                                    {{ item.name }}
+
+                                </a>
+
+                            </div>
+
+                            <div class="inventory-quantity">
+
+                                <span class="inventory-mobile-label">
+
+                                    Stock left:
+
+                                </span>
+
+                                <span class="inventory-number">
+
+                                    {{ item.stock }}
+
+                                </span>
+
+                                <span class="inventory-unit">
+
+                                    pc{{ item.stock|pluralize }}
+
+                                </span>
+
+                            </div>
+
+                            <div class="inventory-status">
+
+                                {% if item.stock <= 0 %}
+
+                                    <span class="inventory-badge inventory-empty">
+
+                                        <span class="inventory-dot"></span>
+
+                                        Out of stock
+
+                                    </span>
+
+                                {% elif item.stock <= 2 %}
+
+                                    <span class="inventory-badge inventory-critical">
+
+                                        <span class="inventory-dot"></span>
+
+                                        Critical
+
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="inventory-badge inventory-low">
+
+                                        <span class="inventory-dot"></span>
+
+                                        Low stock
+
+                                    </span>
+
+                                {% endif %}
+
+                            </div>
+
+                            <div class="inventory-action">
+
+                                <a
+                                    href="{% url 'admin:store_product_change' item.pk %}"
+                                    class="inventory-restock"
+                                >
+
+                                    {% if perms.store.change_product %}
+
+                                        Restock
+
+                                    {% else %}
+
+                                        View
+
+                                    {% endif %}
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+                <div class="inventory-footer">
+
+                    <span>
+
+                        Stock alert threshold: 5 pieces
+
+                    </span>
+
+                    <a href="{% url 'admin:store_product_changelist' %}">
+
+                        View all products →
+
+                    </a>
+
+                </div>
+
+            </section>
+
+        {% endif %}
+
+    {% endif %}
+
+{% endblock %}

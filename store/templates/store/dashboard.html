@@ -822,10 +822,10 @@
                     </a>
 
                     <a
-                        href="#recent-orders"
+                        href="{% url 'my_orders' %}"
                         class="menu-button"
                     >
-                        Recent Orders
+                        My Orders
                     </a>
 
                     <a
@@ -963,10 +963,10 @@
                         <h2>Recent Orders</h2>
 
                         <a
-                            href="{% url 'track_order' %}"
+                            href="{% url 'my_orders' %}"
                             class="card-link"
                         >
-                            Track an order →
+                            View All Orders &rarr;
                         </a>
 
                     </div>
@@ -999,11 +999,12 @@
 
                                             <td>
 
-                                                <div class="order-id">
-
+                                                <a
+                                                    href="{% url 'order_detail' order.pk %}"
+                                                    class="order-id"
+                                                >
                                                     #{{ order.id }}
-
-                                                </div>
+                                                </a>
 
                                                 {% for item in order.items.all %}
 

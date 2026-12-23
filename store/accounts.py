@@ -1,3 +1,4 @@
+from .history import orders
 from .dashboard import dashboard
 from django import forms
 
@@ -535,6 +536,19 @@ def leave(request):
 # ==========================================
 
 urlpatterns = [
+
+    path(
+        "orders/",
+        orders,
+        name="my_orders",
+    ),
+
+    path(
+        "orders/<int:pk>/",
+        orders,
+        name="order_detail",
+    ),
+
 
     path(
         "dashboard/",

@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+
+        {% if order %}
+            Order #{{ order.pk }}
+        {% else %}
+            My Orders
+        {% endif %}
+
+        | Vagabond's
+
+    </title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --background: #f7f5ef;
+            --white: #ffffff;
+            --primary: #214637;
+            --primary-hover: #315d49;
+            --text: #212e27;
+            --muted: #68756d;
+            --border: #dedfd7;
+            --light-green: #e8eee8;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        input,
+        select {
+            font-family: inherit;
+            font-size: 15px;
+        }
+
+        button {
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: auto;
+            padding: 24px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-family: Georgia, serif;
+            font-size: 30px;
+            font-weight: bold;
+            letter-spacing: -1px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1050px;
+            margin: 45px auto;
+            padding: 0 25px;
+        }
+
+        .back-link {
+            color: var(--primary);
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 22px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .page-header {
+            margin-bottom: 28px;
+        }
+
+        .eyebrow {
+            color: var(--primary);
+            font-size: 11px;
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .page-header h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(36px, 5vw, 48px);
+            font-weight: normal;
+            letter-spacing: -1px;
+            line-height: 1.25;
+            margin: 10px 0;
+        }
+
+        .description {
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        /* SEARCH AND FILTERS */
+
+        .filter-panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 22px;
+            margin-bottom: 25px;
+        }
+
+        .filter-form {
+            display: grid;
+            grid-template-columns: 1fr 220px auto auto;
+            gap: 14px;
+            align-items: end;
+        }
+
+        .form-group {
+            min-width: 0;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 13px;
+            background: white;
+            color: var(--text);
+            outline: none;
+            height: 47px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(33,70,55,0.08);
+        }
+
+        .primary-button {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 13px 22px;
+            border: 1px solid var(--primary);
+            border-radius: 10px;
+            font-weight: bold;
+            text-align: center;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .primary-button:hover {
+            background: var(--primary-hover);
+        }
+
+        .secondary-button {
+            display: inline-block;
+            background: white;
+            border: 1px solid var(--border);
+            color: var(--primary);
+            border-radius: 10px;
+            padding: 13px 20px;
+            font-weight: 600;
+            font-size: 14px;
+            text-align: center;
+            transition: 0.2s;
+        }
+
+        .secondary-button:hover {
+            background: var(--light-green);
+        }
+
+        .filter-form .primary-button,
+        .filter-form .secondary-button {
+            height: 47px;
+            white-space: nowrap;
+        }
+
+        .result-count {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        /* ORDER CARDS */
+
+        .order-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            margin-bottom: 22px;
+            overflow: hidden;
+        }
+
+        .order-header {
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f0f3ee;
+            gap: 15px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .order-information {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+            flex-wrap: wrap;
+        }
+
+        .info-label {
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        .info-value {
+            font-size: 15px;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        .order-number {
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 17px;
+        }
+
+        .order-number:hover {
+            text-decoration: underline;
+        }
+
+        .status-container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* STATUS BADGES */
+
+        .badge {
+            display: inline-block;
+            padding: 6px 13px;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+            background: #edf0ee;
+            color: #4b554e;
+        }
+
+        .badge.pending {
+            background: #fff3ce;
+            color: #805b00;
+        }
+
+        .badge.confirmed {
+            background: #dfe9fd;
+            color: #27559a;
+        }
+
+        .badge.shipped {
+            background: #ebe2fb;
+            color: #6f39a1;
+        }
+
+        .badge.delivered,
+        .badge.paid {
+            background: #dff2e4;
+            color: #216335;
+        }
+
+        .badge.cancelled,
+        .badge.failed {
+            background: #fde4e4;
+            color: #aa2929;
+        }
+
+        .badge.unpaid {
+            background: #e8e8e8;
+            color: #555555;
+        }
+
+        /* ORDER ITEMS */
+
+        .order-products {
+            padding: 0 24px;
+        }
+
+        .product-row {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .product-row:last-child {
+            border-bottom: none;
+        }
+
+        .product-image {
+            width: 88px;
+            height: 105px;
+            object-fit: cover;
+            border-radius: 12px;
+            background: var(--background);
+            flex-shrink: 0;
+        }
+
+        .image-placeholder {
+            width: 88px;
+            height: 105px;
+            background: var(--background);
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .product-information {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .product-name {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 6px;
+            overflow-wrap: anywhere;
+        }
+
+        .product-meta {
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 4px;
+        }
+
+        .product-price {
+            font-size: 17px;
+            font-weight: bold;
+            color: var(--primary);
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .order-footer {
+            padding: 18px 24px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .payment-method {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .order-total {
+            font-weight: bold;
+            font-size: 18px;
+            color: var(--primary);
+        }
+
+        /* ORDER DETAILS */
+
+        .details-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+            margin-top: 24px;
+        }
+
+        .details-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 25px;
+            min-width: 0;
+        }
+
+        .details-card h2 {
+            font-family: Georgia, serif;
+            font-weight: normal;
+            font-size: 26px;
+            margin-bottom: 20px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 14px;
+            font-size: 14px;
+        }
+
+        .detail-row span:first-child {
+            color: var(--muted);
+        }
+
+        .detail-row span:last-child {
+            font-weight: 600;
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .grand-total {
+            border-top: 1px solid var(--border);
+            padding-top: 18px;
+            margin-top: 16px;
+            font-size: 19px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .address-name {
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .address-text {
+            color: var(--muted);
+            margin-bottom: 8px;
+            overflow-wrap: anywhere;
+            font-size: 14px;
+        }
+
+        .delivery-area {
+            display: inline-block;
+            background: var(--light-green);
+            color: var(--primary);
+            border-radius: 20px;
+            padding: 6px 12px;
+            margin-top: 10px;
+            font-size: 13px;
+        }
+
+        .detail-actions {
+            margin-top: 25px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* EMPTY ORDER HISTORY */
+
+        .empty-state {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 55px 25px;
+            text-align: center;
+        }
+
+        .empty-icon {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            margin: 0 auto 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--light-green);
+            color: var(--primary);
+        }
+
+        .empty-state h2 {
+            font-family: Georgia, serif;
+            font-weight: normal;
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .empty-state p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .error-message {
+            background: #fff0ed;
+            color: #a33226;
+            border: 1px solid #f1c9c1;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        /* PAGINATION */
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin: 30px 0;
+        }
+
+        .page-number {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 3px solid #be963e;
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 800px) {
+
+            .filter-form {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .details-layout {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                padding: 18px 15px;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .logo {
+                font-size: 23px;
+            }
+
+            .nav-links {
+                font-size: 13px;
+                gap: 13px;
+            }
+
+            .container {
+                padding: 0 15px;
+                margin: 25px auto;
+            }
+
+            .filter-panel {
+                padding: 16px;
+            }
+
+            .filter-form {
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+
+            .filter-form .form-group {
+                grid-column: 1 / -1;
+            }
+
+            .form-group input,
+            .form-group select {
+                font-size: 16px;
+            }
+
+            .order-header {
+                padding: 16px;
+            }
+
+            .order-information {
+                gap: 18px;
+            }
+
+            .order-products {
+                padding: 0 15px;
+            }
+
+            .product-row {
+                display: grid;
+                grid-template-columns: 70px minmax(0, 1fr);
+                gap: 12px;
+            }
+
+            .product-image,
+            .image-placeholder {
+                width: 70px;
+                height: 90px;
+            }
+
+            .product-price {
+                grid-column: 2;
+                text-align: left;
+                font-size: 15px;
+            }
+
+            .product-name {
+                font-size: 15px;
+            }
+
+            .order-footer {
+                padding: 16px;
+            }
+
+            .order-footer .primary-button {
+                width: 100%;
+            }
+
+            .details-card {
+                padding: 20px;
+            }
+
+            .detail-actions {
+                flex-direction: column;
+            }
+
+            .detail-actions a {
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <a
+            href="{% url 'home' %}"
+            class="logo"
+        >
+            Vagabond's
+        </a>
+
+        <div class="nav-links">
+
+            <a href="{% url 'home' %}">
+                Shop
+            </a>
+
+            <a href="{% url 'dashboard' %}">
+                Dashboard
+            </a>
+
+            <a href="{% url 'account' %}">
+                My Profile
+            </a>
+
+            <a href="{% url 'cart' %}">
+                Cart
+            </a>
+
+        </div>
+
+    </nav>
+
+    <main class="container">
+
+        {% if order %}
+
+            <!-- INDIVIDUAL ORDER DETAILS -->
+
+            <a
+                href="{% url 'my_orders' %}"
+                class="back-link"
+            >
+                ← Back to My Orders
+            </a>
+
+            <header class="page-header">
+
+                <div class="eyebrow">
+                    Order details
+                </div>
+
+                <h1>
+                    Order #{{ order.pk }}
+                </h1>
+
+                <p class="description">
+
+                    Placed on
+                    {{ order.created_at|date:"d F Y, g:i A" }}
+
+                </p>
+
+            </header>
+
+            <section class="order-card">
+
+                <div class="order-header">
+
+                    <div class="order-information">
+
+                        <div>
+
+                            <div class="info-label">
+                                Order status
+                            </div>
+
+                            <div class="info-value">
+
+                                <span class="badge {{ order.status }}">
+
+                                    {{ order.get_status_display }}
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <div>
+
+                            <div class="info-label">
+                                Payment status
+                            </div>
+
+                            <div class="info-value">
+
+                                <span class="badge {{ order.payment_status }}">
+
+                                    {{ order.get_payment_status_display }}
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div>
+
+                        <div class="info-label">
+                            Order total
+                        </div>
+
+                        <div class="order-total">
+
+                            ৳{{ order.total|floatformat:2 }}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="order-products">
+
+                    {% for item in order.items.all %}
+
+                        <div class="product-row">
+
+                            {% if item.product and item.product.image %}
+
+                                <img
+                                    src="{{ item.product.image.url }}"
+                                    alt="{{ item.product_name }}"
+                                    class="product-image"
+                                    loading="lazy"
+                                >
+
+                            {% else %}
+
+                                <div class="image-placeholder">
+                                    No image
+                                </div>
+
+                            {% endif %}
+
+                            <div class="product-information">
+
+                                <div class="product-name">
+
+                                    {{ item.product_name }}
+
+                                </div>
+
+                                <div class="product-meta">
+
+                                    Size:
+                                    {{ item.size|default:"N/A" }}
+
+                                    &nbsp; | &nbsp;
+
+                                    Colour:
+                                    {{ item.color|default:"N/A" }}
+
+                                </div>
+
+                                <div class="product-meta">
+
+                                    Quantity:
+                                    {{ item.quantity }}
+
+                                </div>
+
+                                <div class="product-meta">
+
+                                    Unit price:
+                                    ৳{{ item.price|floatformat:2 }}
+
+                                </div>
+
+                            </div>
+
+                            <div class="product-price">
+
+                                ৳{{ item.line_total|floatformat:2 }}
+
+                            </div>
+
+                        </div>
+
+                    {% empty %}
+
+                        <p class="description">
+                            No item information available.
+                        </p>
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+            <div class="details-layout">
+
+                <section class="details-card">
+
+                    <h2>Delivery Information</h2>
+
+                    <div class="address-name">
+
+                        {{ order.customer_name }}
+
+                    </div>
+
+                    <div class="address-text">
+
+                        {{ order.phone }}
+
+                    </div>
+
+                    <div class="address-text">
+
+                        {{ order.address|linebreaksbr }}
+
+                    </div>
+
+                    <div class="delivery-area">
+
+                        {{ order.get_delivery_area_display }}
+
+                    </div>
+
+                </section>
+
+                <section class="details-card">
+
+                    <h2>Payment Summary</h2>
+
+                    <div class="detail-row">
+
+                        <span>Payment method</span>
+
+                        <span>
+
+                            {{ order.get_payment_method_display }}
+
+                        </span>
+
+                    </div>
+
+                    <div class="detail-row">
+
+                        <span>Subtotal</span>
+
+                        <span>
+
+                            ৳{{ subtotal|floatformat:2 }}
+
+                        </span>
+
+                    </div>
+
+                    <div class="detail-row">
+
+                        <span>Delivery charge</span>
+
+                        <span>
+
+                            ৳{{ order.delivery_fee|floatformat:2 }}
+
+                        </span>
+
+                    </div>
+
+                    <div class="detail-row grand-total">
+
+                        <span>Total</span>
+
+                        <span>
+
+                            ৳{{ order.total|floatformat:2 }}
+
+                        </span>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+            <div class="detail-actions">
+
+                <a
+                    href="{% url 'my_orders' %}"
+                    class="secondary-button"
+                >
+                    All Orders
+                </a>
+
+                <a
+                    href="{% url 'home' %}"
+                    class="primary-button"
+                >
+                    Continue Shopping →
+                </a>
+
+            </div>
+
+        {% else %}
+
+            <!-- COMPLETE ORDER HISTORY -->
+
+            <a
+                href="{% url 'dashboard' %}"
+                class="back-link"
+            >
+
+                ← Back to Dashboard
+
+            </a>
+
+            <header class="page-header">
+
+                <div class="eyebrow">
+                    Customer account
+                </div>
+
+                <h1>My Orders</h1>
+
+                <p class="description">
+
+                    Review your purchases, payment information
+                    and delivery status.
+
+                </p>
+
+            </header>
+
+            <!-- SEARCH AND FILTER -->
+
+            <section class="filter-panel">
+
+                <form method="get" class="filter-form">
+
+                    <div class="form-group">
+
+                        <label for="search">
+
+                            Search order number
+
+                        </label>
+
+                        <input
+                            type="text"
+                            id="search"
+                            name="q"
+                            value="{{ q }}"
+                            placeholder="Example: #12"
+                            maxlength="20"
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="status">
+
+                            Order status
+
+                        </label>
+
+                        <select name="status" id="status">
+
+                            <option value="">
+                                All statuses
+                            </option>
+
+                            {% for key, label in choices %}
+
+                                <option
+                                    value="{{ key }}"
+                                    {% if status == key %}selected{% endif %}
+                                >
+
+                                    {{ label }}
+
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="primary-button"
+                    >
+
+                        Search
+
+                    </button>
+
+                    <a
+                        href="{% url 'my_orders' %}"
+                        class="secondary-button"
+                    >
+
+                        Reset
+
+                    </a>
+
+                </form>
+
+            </section>
+
+            {% if error %}
+
+                <div class="error-message" role="alert">
+
+                    {{ error }}
+
+                </div>
+
+            {% endif %}
+
+            {% if page %}
+
+                <div class="result-count">
+
+                    Showing {{ page.start_index }}
+                    to {{ page.end_index }}
+                    of {{ page.paginator.count }} orders
+
+                </div>
+
+            {% endif %}
+
+            <!-- ORDER LIST -->
+
+            {% for row in page %}
+
+                <section class="order-card">
+
+                    <div class="order-header">
+
+                        <div class="order-information">
+
+                            <div>
+
+                                <div class="info-label">
+                                    Order number
+                                </div>
+
+                                <a
+                                    href="{% url 'order_detail' row.pk %}"
+                                    class="order-number"
+                                >
+
+                                    #{{ row.pk }}
+
+                                </a>
+
+                            </div>
+
+                            <div>
+
+                                <div class="info-label">
+                                    Order date
+                                </div>
+
+                                <div class="info-value">
+
+                                    {{ row.created_at|date:"d M Y" }}
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="status-container">
+
+                            <span class="badge {{ row.status }}">
+
+                                {{ row.get_status_display }}
+
+                            </span>
+
+                            <span class="badge {{ row.payment_status }}">
+
+                                {{ row.get_payment_status_display }}
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="order-products">
+
+                        {% for item in row.items.all %}
+
+                            <div class="product-row">
+
+                                {% if item.product and item.product.image %}
+
+                                    <img
+                                        src="{{ item.product.image.url }}"
+                                        alt="{{ item.product_name }}"
+                                        class="product-image"
+                                        loading="lazy"
+                                    >
+
+                                {% else %}
+
+                                    <div class="image-placeholder">
+
+                                        No image
+
+                                    </div>
+
+                                {% endif %}
+
+                                <div class="product-information">
+
+                                    <div class="product-name">
+
+                                        {{ item.product_name }}
+
+                                    </div>
+
+                                    <div class="product-meta">
+
+                                        Size:
+                                        {{ item.size|default:"N/A" }}
+
+                                        &nbsp; | &nbsp;
+
+                                        Colour:
+                                        {{ item.color|default:"N/A" }}
+
+                                    </div>
+
+                                    <div class="product-meta">
+
+                                        Quantity:
+                                        {{ item.quantity }}
+
+                                    </div>
+
+                                </div>
+
+                                <div class="product-price">
+
+                                    ৳{{ item.line_total|floatformat:2 }}
+
+                                </div>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                    <div class="order-footer">
+
+                        <div>
+
+                            <div class="payment-method">
+
+                                {{ row.get_payment_method_display }}
+
+                            </div>
+
+                            <div class="order-total">
+
+                                Total ৳{{ row.total|floatformat:2 }}
+
+                            </div>
+
+                        </div>
+
+                        <a
+                            href="{% url 'order_detail' row.pk %}"
+                            class="primary-button"
+                        >
+
+                            View Details →
+
+                        </a>
+
+                    </div>
+
+                </section>
+
+            {% empty %}
+
+                <section class="empty-state">
+
+                    <div class="empty-icon">
+
+                        <svg
+                            width="34"
+                            height="34"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+
+                            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+
+                            <path d="M3 6h18"/>
+
+                            <path d="M16 10a4 4 0 0 1-8 0"/>
+
+                        </svg>
+
+                    </div>
+
+                    {% if q or status %}
+
+                        <h2>No matching orders</h2>
+
+                        <p>
+
+                            Try another order number or
+                            change your selected filter.
+
+                        </p>
+
+                        <a
+                            href="{% url 'my_orders' %}"
+                            class="primary-button"
+                        >
+
+                            Clear Filters
+
+                        </a>
+
+                    {% else %}
+
+                        <h2>No orders yet</h2>
+
+                        <p>
+
+                            Your purchase history will appear
+                            here after your first order.
+
+                        </p>
+
+                        <a
+                            href="{% url 'home' %}"
+                            class="primary-button"
+                        >
+
+                            Start Shopping →
+
+                        </a>
+
+                    {% endif %}
+
+                </section>
+
+            {% endfor %}
+
+            <!-- PAGINATION -->
+
+            {% if page.has_other_pages %}
+
+                <nav class="pagination">
+
+                    {% if page.has_previous %}
+
+                        <a
+                            href="{% querystring page=page.previous_page_number %}"
+                            class="secondary-button"
+                        >
+
+                            ← Previous
+
+                        </a>
+
+                    {% endif %}
+
+                    <span class="page-number">
+
+                        Page {{ page.number }}
+                        of {{ page.paginator.num_pages }}
+
+                    </span>
+
+                    {% if page.has_next %}
+
+                        <a
+                            href="{% querystring page=page.next_page_number %}"
+                            class="secondary-button"
+                        >
+
+                            Next →
+
+                        </a>
+
+                    {% endif %}
+
+                </nav>
+
+            {% endif %}
+
+        {% endif %}
+
+        <footer class="footer">
+
+            © {% now "Y" %} Vagabond's Clothing Store
+
+        </footer>
+
+    </main>
+
+</body>
+
+</html>

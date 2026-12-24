@@ -637,7 +637,7 @@
         Bangladesh time. Cancelled orders are excluded.
         Revenue includes delivery fees from orders currently
         marked as paid, grouped by order creation date.
-        The current day, week or month may be incomplete.
+        {% if dashboard_filter.active %}The selected range is compared with the preceding period of equal length. Today may be incomplete.{% else %}The current day, week or month may be incomplete.{% endif %}
 
     </p>
 
@@ -670,7 +670,13 @@
         source.textContent
     );
 
-    let period = "daily";
+    let period = (
+        data.daily.rows.length > 90
+        ? "monthly"
+        : data.daily.rows.length > 31
+        ? "weekly"
+        : "daily"
+    );
     let metric = "orders";
 
     const graph = document.getElementById("v43Graph");

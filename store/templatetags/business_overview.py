@@ -66,7 +66,25 @@ def business_overview(context):
 
     if can_view_orders:
 
-        orders = order_admin.get_queryset(request)
+        all_orders = order_admin.get_queryset(request)
+
+        from store.dashboard_filters import (
+            resolve_dashboard_filter,
+            filter_dashboard_orders,
+        )
+
+        period = resolve_dashboard_filter(
+            request.GET
+        )
+
+        result["dashboard_filter"] = period
+
+        result["dashboard_date"] = period["today"]
+
+        orders = filter_dashboard_orders(
+            all_orders,
+            period,
+        )
 
         from store.financial_analytics import build_financial_overview
 
@@ -74,7 +92,7 @@ def business_overview(context):
 
         from store.sales_charts import build_sales_charts
 
-        result["sales_charts"] = build_sales_charts(orders)
+        result["sales_charts"] = build_sales_charts(all_orders, period)
 
         result["stats"] = orders.aggregate(
 
@@ -111,6 +129,12 @@ def business_overview(context):
             "admin:store_order_changelist"
         )
 
+        if period["active"]:
+
+            result["orders_url"] += (
+                "?" + period["query"]
+            )
+
         latest = orders.only(
             "pk",
             "customer_name",
@@ -139,7 +163,7 @@ def business_overview(context):
 
                 "status_label": order.get_status_display(),
 
-                "created_at": order.created_at,
+                "created_at": order.created_at.astimezone(period["start_time"].tzinfo) if period["active"] else order.created_at,
 
                 "url": reverse(
                     "admin:store_order_change",
@@ -197,7 +221,8 @@ def business_overview(context):
                 "count": result["stats"][key],
                 "url": (
                     result["orders_url"]
-                    + "?status__exact="
+                    + ("&" if period["active"] else "?")
+                    + "status__exact="
                     + key
                 ),
             }

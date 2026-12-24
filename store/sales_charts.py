@@ -218,7 +218,7 @@ def build_series(records, today, mode):
     }
 
 
-def build_sales_charts(orders):
+def build_sales_charts(orders, period=None):
 
     now = django_timezone.now().astimezone(BD_TIME)
 
@@ -233,6 +233,13 @@ def build_sales_charts(orders):
         period_starts(today, "monthly")[0],
 
     )
+
+    if period and period["active"]:
+
+        start_day = (
+            period["start"]
+            - timedelta(days=period["days"])
+        )
 
     start_time = datetime.combine(
         start_day,
@@ -252,6 +259,12 @@ def build_sales_charts(orders):
         )
 
     )
+
+    if period and period["active"]:
+
+        eligible = eligible.filter(
+            created_at__lt=period["end_time"]
+        )
 
     daily_orders = (
 
@@ -371,6 +384,30 @@ def build_sales_charts(orders):
                 row["amount"]
             )
 
+    if period and period["active"]:
+
+        return {
+
+            mode: build_filtered_series(
+
+                records,
+
+                period["start"],
+
+                period["end"],
+
+                mode,
+
+            )
+
+            for mode in [
+                "daily",
+                "weekly",
+                "monthly",
+            ]
+
+        }
+
     return {
 
         mode: build_series(
@@ -384,5 +421,186 @@ def build_sales_charts(orders):
             "weekly",
             "monthly",
         ]
+
+    }
+
+
+
+
+def build_filtered_series(records, start, end, mode):
+
+    days = (end - start).days + 1
+
+    previous_start = start - timedelta(days=days)
+
+    previous_end = start - timedelta(days=1)
+
+    groups = []
+
+    cursor = start
+
+    while cursor <= end:
+
+        if mode == "daily":
+
+            finish = cursor
+
+        elif mode == "weekly":
+
+            finish = cursor + timedelta(
+                days=6 - cursor.weekday()
+            )
+
+        elif mode == "monthly":
+
+            finish = shift_month(
+                cursor,
+                1,
+            ) - timedelta(days=1)
+
+        else:
+
+            raise ValueError("Unknown chart mode.")
+
+        finish = min(finish, end)
+
+        previous_cursor = cursor - timedelta(days=days)
+
+        current_orders = 0
+        previous_orders = 0
+
+        current_revenue = ZERO
+        previous_revenue = ZERO
+
+        current_day = cursor
+
+        while current_day <= finish:
+
+            previous_day = (
+                current_day - timedelta(days=days)
+            )
+
+            current_data = records.get(
+                current_day,
+                {},
+            )
+
+            old_data = records.get(
+                previous_day,
+                {},
+            )
+
+            current_orders += current_data.get(
+                "orders",
+                0,
+            )
+
+            previous_orders += old_data.get(
+                "orders",
+                0,
+            )
+
+            current_revenue += money(
+                current_data.get("revenue", 0)
+            )
+
+            previous_revenue += money(
+                old_data.get("revenue", 0)
+            )
+
+            current_day += timedelta(days=1)
+
+        groups.append({
+
+            "date": cursor.isoformat(),
+
+            "label": label_for(cursor, mode),
+
+            "orders": current_orders,
+
+            "revenue": str(money(current_revenue)),
+
+            "previous_orders": previous_orders,
+
+            "previous_revenue": str(
+                money(previous_revenue)
+            ),
+
+            "previous_date": (
+                previous_cursor.isoformat()
+            ),
+
+        })
+
+        cursor = finish + timedelta(days=1)
+
+    return {
+
+        "rows": groups,
+
+        "current": {
+
+            "orders": sum(
+                row["orders"] for row in groups
+            ),
+
+            "revenue": str(
+
+                money(
+
+                    sum(
+
+                        (
+                            Decimal(row["revenue"])
+                            for row in groups
+                        ),
+
+                        ZERO,
+
+                    )
+
+                )
+
+            ),
+
+        },
+
+        "previous": {
+
+            "orders": sum(
+
+                row["previous_orders"]
+                for row in groups
+
+            ),
+
+            "revenue": str(
+
+                money(
+
+                    sum(
+
+                        (
+                            Decimal(row["previous_revenue"])
+                            for row in groups
+                        ),
+
+                        ZERO,
+
+                    )
+
+                )
+
+            ),
+
+        },
+
+        "start": start.isoformat(),
+
+        "end": end.isoformat(),
+
+        "previous_start": previous_start.isoformat(),
+
+        "previous_end": previous_end.isoformat(),
 
     }

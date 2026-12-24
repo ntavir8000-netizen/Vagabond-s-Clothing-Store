@@ -731,6 +731,8 @@
     </div>
 
 
+    {% include "store/_dashboard_filters.html" %}
+
     <div class="v41-primary-grid">
 
         {% if can_view_orders %}
@@ -752,7 +754,7 @@
                     </strong>
 
                     <span class="v41-primary-note">
-                        All recorded orders
+                        {{ dashboard_filter.label }}
                     </span>
 
                 </div>
@@ -836,7 +838,7 @@
 
             <h3>Order activity</h3>
 
-            <span>All-time order status</span>
+            <span>{{ dashboard_filter.label }} order status</span>
 
         </div>
 
@@ -982,7 +984,7 @@
 
                                 <td data-label="Date">
 
-                                    {{ order.created_at|date:"d M Y" }}
+                                    {% load tz %}{% timezone "Asia/Dhaka" %}{{ order.created_at|date:"d M Y" }}{% endtimezone %}
 
                                 </td>
 
@@ -1027,10 +1029,10 @@
                         <path d="M3 7l9 5 9-5M12 12v10"/>
                     </svg>
 
-                    <strong>No orders yet</strong>
+                    <strong>No orders in this period</strong>
 
                     <p>
-                        Your latest customer orders will
+                        Matching customer orders will
                         appear here automatically.
                     </p>
 

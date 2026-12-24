@@ -1,0 +1,842 @@
+{% if can_view_orders and finance %}
+
+<style>
+
+.v42-finance,
+.v42-finance * {
+    box-sizing: border-box;
+}
+
+.v42-finance {
+    width: 100%;
+    min-width: 0;
+    margin: 28px 0 26px;
+    color: #193e30;
+}
+
+.v42-finance .v42-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 17px;
+}
+
+.v42-finance .v42-title h3 {
+    background: transparent;
+    margin: 0;
+    padding: 0;
+    color: #193e30;
+    font-family: Georgia,serif;
+    font-size: 27px;
+    font-weight: 400;
+    letter-spacing: -.7px;
+    text-transform: none;
+}
+
+.v42-finance .v42-period {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    background: #edf1e8;
+    padding: 9px 14px;
+    border: 1px solid #dce5d8;
+    border-radius: 100px;
+    color: #42614a;
+    font-size: 11px;
+}
+
+.v42-finance .v42-period::before {
+    content: "";
+    background: #538565;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+
+/* Revenue overview */
+
+.v42-finance .v42-top {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 17px;
+    margin-bottom: 17px;
+}
+
+.v42-finance .v42-revenue {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 20px;
+    padding: 29px;
+    min-width: 0;
+    background:
+        radial-gradient(
+            circle at 95% 5%,
+            rgba(130,166,128,.28),
+            transparent 65%
+        ),
+        linear-gradient(120deg,#103326,#23503b);
+    box-shadow: 0 12px 27px rgba(15,53,37,.11);
+}
+
+.v42-finance .v42-revenue::after {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    border: 1px solid rgba(230,205,153,.13);
+    right: -100px;
+    bottom: -210px;
+    box-shadow:
+        0 0 0 30px rgba(255,255,255,.025),
+        0 0 0 60px rgba(255,255,255,.02);
+    z-index: -1;
+}
+
+.v42-finance .v42-revenue-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.v42-finance .v42-revenue-heading span {
+    color: #e4cca2;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+.v42-finance .v42-revenue-heading svg {
+    color: #e6ce9f;
+    width: 27px;
+    height: 27px;
+    flex-shrink: 0;
+}
+
+.v42-finance .v42-revenue-value {
+    display: block;
+    margin: 19px 0 10px;
+    font-family: Georgia,serif;
+    font-size: clamp(34px,4vw,49px);
+    line-height: 1.15;
+    font-weight: 400;
+    letter-spacing: -1px;
+    color: #fffef8;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+
+.v42-finance .v42-revenue-note {
+    display: block;
+    font-size: 12px;
+    color: #d2dfd4;
+    line-height: 1.65;
+}
+
+.v42-finance .v42-breakdown {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px;
+    padding-top: 20px;
+    margin-top: 23px;
+    border-top: 1px solid rgba(255,255,255,.17);
+}
+
+.v42-finance .v42-breakdown > div {
+    min-width: 0;
+}
+
+.v42-finance .v42-breakdown small {
+    display: block;
+    color: #cddfd0;
+    font-size: 11px;
+    margin-bottom: 8px;
+}
+
+.v42-finance .v42-breakdown strong {
+    color: #e8cf9e;
+    font-size: 20px;
+    font-family: Georgia,serif;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+}
+
+/* Collection rate */
+
+.v42-finance .v42-collection {
+    padding: 27px;
+    border: 1px solid #dfe5da;
+    border-radius: 20px;
+    background: #fffefa;
+    min-width: 0;
+    box-shadow: 0 5px 16px rgba(23,60,43,.035);
+}
+
+.v42-finance .v42-collection-label {
+    color: #607260;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.v42-finance .v42-rate {
+    display: block;
+    font-family: Georgia,serif;
+    font-size: 44px;
+    color: #193e30;
+    line-height: 1.2;
+    margin: 14px 0 6px;
+    font-weight: 400;
+    letter-spacing: -1px;
+}
+
+.v42-finance .v42-rate-note {
+    color: #647568;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.v42-finance .v42-track {
+    width: 100%;
+    height: 9px;
+    overflow: hidden;
+    border-radius: 100px;
+    background: #e8eee4;
+    margin: 20px 0;
+}
+
+.v42-finance .v42-fill {
+    height: 100%;
+    max-width: 100%;
+    border-radius: 100px;
+    background: linear-gradient(
+        90deg,
+        #27583e,
+        #719b70
+    );
+    transform-origin: left;
+    animation: v42Progress 1s ease both;
+}
+
+@keyframes v42Progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+.v42-finance .v42-payment-counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.v42-finance .v42-payment-counts span {
+    padding: 8px 12px;
+    border-radius: 100px;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.v42-finance .v42-paid {
+    color: #215c39;
+    background: #e7f3e8;
+}
+
+.v42-finance .v42-unpaid {
+    color: #865b18;
+    background: #fbf1dc;
+}
+
+/* Financial cards */
+
+.v42-finance .v42-grid {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 14px;
+}
+
+.v42-finance .v42-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    padding: 22px 19px;
+    overflow: hidden;
+    background: #fffefa;
+    border: 1px solid #dfe5d9;
+    border-radius: 16px;
+    transition:
+        transform .25s,
+        box-shadow .25s,
+        border-color .25s;
+}
+
+.v42-finance .v42-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(25,62,48,.07);
+    border-color: #b9cab7;
+}
+
+.v42-finance .v42-card::before {
+    content: "";
+    width: 28px;
+    height: 3px;
+    border-radius: 100px;
+    background: var(--v42-accent);
+    margin-bottom: 17px;
+}
+
+.v42-finance .v42-delivered {
+    --v42-accent: #32704c;
+}
+
+.v42-finance .v42-outstanding {
+    --v42-accent: #a26d20;
+}
+
+.v42-finance .v42-cancelled {
+    --v42-accent: #ac4949;
+}
+
+.v42-finance .v42-average {
+    --v42-accent: #416a9a;
+}
+
+.v42-finance .v42-card-label {
+    color: #536b59;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.v42-finance .v42-card-value {
+    display: block;
+    color: var(--v42-accent);
+    font-family: Georgia,serif;
+    font-size: clamp(22px,2.3vw,29px);
+    font-weight: 400;
+    margin: 12px 0 9px;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+
+.v42-finance .v42-card-note {
+    color: #69776b;
+    font-size: 11px;
+    line-height: 1.6;
+    margin-top: auto;
+}
+
+/* Additional breakdown */
+
+.v42-finance .v42-details {
+    margin-top: 16px;
+    border-radius: 14px;
+    border: 1px solid #dfe5d9;
+    background: #fffefa;
+    overflow: hidden;
+}
+
+.v42-finance .v42-details summary {
+    color: #254b36;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 17px 20px;
+    cursor: pointer;
+}
+
+.v42-finance .v42-details summary:hover {
+    background: #f1f4ec;
+}
+
+.v42-finance .v42-details summary:focus-visible {
+    outline: 3px solid #b18a50;
+    outline-offset: -4px;
+}
+
+.v42-finance .v42-details-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 12px;
+    padding: 0 20px 18px;
+}
+
+.v42-finance .v42-detail-item {
+    padding: 16px;
+    background: #f4f6ef;
+    border-radius: 11px;
+}
+
+.v42-finance .v42-detail-item small {
+    display: block;
+    font-size: 11px;
+    color: #637568;
+    margin-bottom: 8px;
+}
+
+.v42-finance .v42-detail-item strong {
+    color: #234b35;
+    font-family: Georgia,serif;
+    font-size: 25px;
+    font-weight: 400;
+}
+
+.v42-finance .v42-review {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    background: #fff4e1;
+    border: 1px solid #ecd9b2;
+    border-radius: 14px;
+    padding: 17px 20px;
+    margin-top: 16px;
+    color: #80541b;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.v42-finance .v42-review strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #754917;
+}
+
+.v42-finance .v42-note {
+    color: #6b796e;
+    font-size: 11px;
+    line-height: 1.7;
+    margin: 15px 0 0;
+}
+
+@media(max-width:1050px) {
+
+    .v42-finance .v42-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+}
+
+@media(max-width:767px) {
+
+    .v42-finance .v42-top {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .v42-finance .v42-revenue,
+    .v42-finance .v42-collection {
+        padding: 22px;
+        border-radius: 17px;
+    }
+
+    .v42-finance .v42-title h3 {
+        font-size: 24px;
+    }
+
+    .v42-finance .v42-revenue-value {
+        font-size: 37px;
+    }
+
+    .v42-finance .v42-breakdown strong {
+        font-size: 19px;
+    }
+
+    .v42-finance .v42-grid {
+        gap: 11px;
+    }
+
+    .v42-finance .v42-card {
+        padding: 17px 14px;
+    }
+
+    .v42-finance .v42-card-value {
+        font-size: 23px;
+    }
+
+    .v42-finance .v42-details-grid {
+        grid-template-columns: 1fr;
+        padding: 0 15px 15px;
+    }
+
+}
+
+@media(max-width:390px) {
+
+    .v42-finance .v42-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .v42-finance .v42-breakdown {
+        grid-template-columns: 1fr;
+    }
+
+    .v42-finance .v42-revenue-value {
+        font-size: 32px;
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    .v42-finance * {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
+
+</style>
+
+
+<section
+    class="v42-finance"
+    id="v42FinancialOverview"
+    aria-label="Financial overview"
+>
+
+    <div class="v42-title">
+
+        <h3>Financial overview</h3>
+
+        <span class="v42-period">
+            All time &nbsp; / &nbsp; BDT
+        </span>
+
+    </div>
+
+
+    <div class="v42-top">
+
+        <div
+            class="v42-revenue"
+            id="v42CollectedRevenue"
+        >
+
+            <div class="v42-revenue-heading">
+
+                <span>Collected revenue</span>
+
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                >
+                    <path d="M3 18l6-6 4 4 8-10"/>
+                    <path d="M15 6h6v6"/>
+                </svg>
+
+            </div>
+
+            <strong class="v42-revenue-value">
+                &#2547;{{ finance.collected|floatformat:"2g" }}
+            </strong>
+
+            <span class="v42-revenue-note">
+
+                {{ finance.paid_orders }}
+                paid order{{ finance.paid_orders|pluralize }}
+                excluding cancellations
+
+            </span>
+
+            <div class="v42-breakdown">
+
+                <div>
+
+                    <small>Product sales</small>
+
+                    <strong>
+                        &#2547;{{ finance.merchandise_collected|floatformat:"2g" }}
+                    </strong>
+
+                </div>
+
+                <div>
+
+                    <small>Delivery fees</small>
+
+                    <strong>
+                        &#2547;{{ finance.delivery_collected|floatformat:"2g" }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div
+            class="v42-collection"
+            id="v42CollectionRate"
+        >
+
+            <div class="v42-collection-label">
+                Payment collection rate
+            </div>
+
+            <strong class="v42-rate">
+
+                {% if finance.active_orders %}
+
+                    {{ finance.collection_rate|floatformat:2 }}%
+
+                {% else %}
+
+                    &mdash;
+
+                {% endif %}
+
+            </strong>
+
+            <div class="v42-rate-note">
+
+                {% if finance.active_orders %}
+
+                    {{ finance.paid_orders }} of
+                    {{ finance.active_orders }}
+                    non-cancelled orders paid
+
+                {% else %}
+
+                    No eligible orders yet
+
+                {% endif %}
+
+            </div>
+
+            <div
+                class="v42-track"
+                role="progressbar"
+                aria-label="Payment collection rate"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="{{ finance.collection_rate|floatformat:'2u' }}"
+            >
+
+                <div
+                    class="v42-fill"
+                    style="width:{{ finance.collection_rate|floatformat:'2u' }}%"
+                ></div>
+
+            </div>
+
+            <div class="v42-payment-counts">
+
+                <span class="v42-paid">
+
+                    {{ finance.paid_orders }} paid
+
+                </span>
+
+                <span class="v42-unpaid">
+
+                    {{ finance.outstanding_orders }} outstanding
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="v42-grid">
+
+        <div
+            class="v42-card v42-delivered"
+            id="v42DeliveredSales"
+        >
+
+            <span class="v42-card-label">
+                Delivered sales
+            </span>
+
+            <strong class="v42-card-value">
+                &#2547;{{ finance.delivered_sales|floatformat:"2g" }}
+            </strong>
+
+            <span class="v42-card-note">
+
+                {{ finance.delivered_orders }}
+                delivered order{{ finance.delivered_orders|pluralize }}
+                &middot; Products only
+
+            </span>
+
+        </div>
+
+
+        <div
+            class="v42-card v42-outstanding"
+            id="v42Outstanding"
+        >
+
+            <span class="v42-card-label">
+                Outstanding payments
+            </span>
+
+            <strong class="v42-card-value">
+                &#2547;{{ finance.outstanding|floatformat:"2g" }}
+            </strong>
+
+            <span class="v42-card-note">
+
+                Unpaid, pending and failed payments
+
+            </span>
+
+        </div>
+
+
+        <div
+            class="v42-card v42-cancelled"
+            id="v42CancelledValue"
+        >
+
+            <span class="v42-card-label">
+                Cancelled order value
+            </span>
+
+            <strong class="v42-card-value">
+                &#2547;{{ finance.cancelled_value|floatformat:"2g" }}
+            </strong>
+
+            <span class="v42-card-note">
+
+                Excluded from collected revenue
+
+            </span>
+
+        </div>
+
+
+        <div
+            class="v42-card v42-average"
+            id="v42AverageOrder"
+        >
+
+            <span class="v42-card-label">
+                Average order value
+            </span>
+
+            <strong class="v42-card-value">
+
+                {% if finance.paid_orders %}
+
+                    &#2547;{{ finance.average_order|floatformat:"2g" }}
+
+                {% else %}
+
+                    &mdash;
+
+                {% endif %}
+
+            </strong>
+
+            <span class="v42-card-note">
+
+                Paid orders including delivery
+
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <details
+        class="v42-details"
+        id="v42PaymentBreakdown"
+    >
+
+        <summary>
+            Payment status breakdown
+        </summary>
+
+        <div class="v42-details-grid">
+
+            <div class="v42-detail-item">
+
+                <small>Unpaid orders</small>
+
+                <strong>
+                    {{ finance.unpaid_orders }}
+                </strong>
+
+            </div>
+
+            <div class="v42-detail-item">
+
+                <small>Payment pending</small>
+
+                <strong>
+                    {{ finance.pending_payments }}
+                </strong>
+
+            </div>
+
+            <div class="v42-detail-item">
+
+                <small>Payment failed</small>
+
+                <strong>
+                    {{ finance.failed_orders }}
+                </strong>
+
+            </div>
+
+        </div>
+
+    </details>
+
+
+    {% if finance.cancelled_paid_orders %}
+
+        <div
+            class="v42-review"
+            id="v42PaymentReview"
+        >
+
+            <div>
+
+                <strong>Payment review required</strong>
+
+                {{ finance.cancelled_paid_orders }}
+                cancelled order{{ finance.cancelled_paid_orders|pluralize }}
+                worth
+                &#2547;{{ finance.cancelled_paid_value|floatformat:"2g" }}
+                remain marked as paid.
+
+                Check the payment and refund records.
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+
+    <div class="v42-note">
+
+        Collected revenue uses recorded payment statuses
+        and includes delivery fees.
+        Delivered sales show merchandise value regardless
+        of payment status. Figures are not net profit.
+
+    </div>
+
+</section>
+
+{% endif %}

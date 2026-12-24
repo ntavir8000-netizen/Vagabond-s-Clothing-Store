@@ -1,5 +1,6 @@
 {% extends "admin/index.html" %}
 {% load stock_alerts %}
+{% load business_overview %}
 
 {% block coltype %}colM{% endblock %}
 
@@ -600,6 +601,9 @@ body.dashboard #content-main .module tbody a {
 {% block content_title %}
 
 {{ block.super }}
+
+{% business_overview %}
+
 
 {% if perms.store.view_product or perms.store.change_product %}
 

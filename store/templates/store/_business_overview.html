@@ -1,0 +1,1052 @@
+{% if show_dashboard %}
+
+<style>
+
+.v41-dashboard,
+.v41-dashboard * {
+    box-sizing: border-box;
+}
+
+.v41-dashboard {
+    --v41-green: #193e30;
+    --v41-deep: #103326;
+    --v41-gold: #e3c89a;
+    --v41-ivory: #fffefa;
+    --v41-border: #dfe6db;
+    --v41-muted: #657668;
+
+    width: 100%;
+    min-width: 0;
+    margin: 0 0 27px;
+    color: #203b2e;
+    text-align: left;
+}
+
+.v41-dashboard a {
+    text-decoration: none;
+}
+
+.v41-dashboard a:focus-visible {
+    outline: 3px solid #b18a50;
+    outline-offset: 4px;
+}
+
+/* Business overview banner */
+
+.v41-dashboard .v41-hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    padding: 34px 37px;
+    overflow: hidden;
+    border-radius: 20px;
+    background:
+        radial-gradient(
+            circle at 95% 5%,
+            rgba(132,164,127,.24),
+            transparent 55%
+        ),
+        linear-gradient(
+            115deg,
+            #0f3225,
+            #214d39
+        );
+    color: #fffefa;
+    box-shadow: 0 13px 32px rgba(18,53,38,.10);
+}
+
+.v41-dashboard .v41-hero::before {
+    content: "";
+    position: absolute;
+    width: 390px;
+    height: 390px;
+    border-radius: 50%;
+    border: 1px solid rgba(234,210,166,.13);
+    right: -75px;
+    bottom: -295px;
+    box-shadow:
+        0 0 0 30px rgba(255,255,255,.025),
+        0 0 0 65px rgba(255,255,255,.02),
+        0 0 0 100px rgba(255,255,255,.015);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.v41-dashboard .v41-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #dfc69b;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    line-height: 1.6;
+}
+
+.v41-dashboard .v41-brand::before {
+    content: "";
+    width: 25px;
+    height: 1px;
+    background: #cfb17f;
+}
+
+.v41-dashboard .v41-hero h2 {
+    margin: 13px 0 10px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    color: #fffef7;
+    font-family: Georgia,serif;
+    font-size: clamp(30px,3.8vw,43px);
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -1.2px;
+    text-transform: none;
+}
+
+.v41-dashboard .v41-hero h2 em {
+    font-weight: 400;
+    color: #e6c99a;
+}
+
+.v41-dashboard .v41-hero p {
+    margin: 0;
+    padding: 0;
+    color: #d8e5d7;
+    line-height: 1.7;
+    font-size: 13px;
+}
+
+.v41-dashboard .v41-date {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 15px 19px;
+    background: rgba(255,255,255,.075);
+    border: 1px solid rgba(255,255,255,.17);
+    border-radius: 14px;
+    color: #fffefa;
+}
+
+.v41-dashboard .v41-date svg {
+    width: 23px;
+    height: 23px;
+    color: #e2c89b;
+}
+
+.v41-dashboard .v41-date small {
+    display: block;
+    margin-bottom: 5px;
+    color: #d1dfd2;
+    font-size: 10px;
+    letter-spacing: .8px;
+}
+
+.v41-dashboard .v41-date strong {
+    display: block;
+    font-weight: 500;
+    font-size: 14px;
+    color: #fffefa;
+}
+
+/* Primary cards */
+
+.v41-dashboard .v41-primary-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%,280px),1fr)
+    );
+    gap: 16px;
+    margin-top: 19px;
+}
+
+.v41-dashboard .v41-primary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 19px;
+    min-width: 0;
+    padding: 25px;
+    border-radius: 17px;
+    border: 1px solid #dce5d8;
+    background: #fffefa;
+    box-shadow: 0 5px 16px rgba(23,60,43,.035);
+    color: #1b4030 !important;
+    transition:
+        transform .25s,
+        box-shadow .25s,
+        border-color .25s;
+}
+
+.v41-dashboard .v41-primary:hover {
+    transform: translateY(-3px);
+    border-color: #adc2aa;
+    box-shadow: 0 12px 25px rgba(25,62,48,.09);
+}
+
+.v41-dashboard .v41-primary-label {
+    display: block;
+    color: #57705f;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+}
+
+.v41-dashboard .v41-primary-number {
+    display: block;
+    margin: 10px 0 7px;
+    color: #173e2e;
+    font-size: 43px;
+    line-height: 1;
+    font-family: Georgia,serif;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.v41-dashboard .v41-primary-note {
+    color: #6b796e;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.v41-dashboard .v41-primary-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 61px;
+    width: 61px;
+    height: 61px;
+    border-radius: 18px;
+    background: #edf2e9;
+    color: #23563d;
+}
+
+.v41-dashboard .v41-primary-icon svg {
+    width: 30px;
+    height: 30px;
+}
+
+.v41-dashboard .v41-primary.products .v41-primary-icon {
+    background: #f5eedf;
+    color: #916e37;
+}
+
+/* Order status cards */
+
+.v41-dashboard .v41-section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    margin: 29px 0 15px;
+}
+
+.v41-dashboard .v41-section-title h3 {
+    margin: 0;
+    padding: 0;
+    color: #193e30;
+    font-family: Georgia,serif;
+    font-size: 25px;
+    font-weight: 400;
+    letter-spacing: -.6px;
+    background: transparent;
+    text-transform: none;
+}
+
+.v41-dashboard .v41-section-title > span {
+    color: #6d7a70;
+    font-size: 12px;
+}
+
+.v41-dashboard .v41-status-grid {
+    display: grid;
+    grid-template-columns: repeat(5,minmax(0,1fr));
+    gap: 13px;
+    margin-bottom: 24px;
+}
+
+.v41-dashboard .v41-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    gap: 10px;
+    background: #fffefa;
+    border: 1px solid #dfe6db;
+    border-radius: 16px;
+    padding: 20px 17px;
+    color: #203c2d !important;
+    transition:
+        transform .25s,
+        border-color .25s,
+        box-shadow .25s;
+}
+
+.v41-dashboard .v41-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--card-color);
+    box-shadow: 0 10px 22px rgba(24,58,40,.08);
+}
+
+.v41-dashboard .pending {
+    --card-color: #996111;
+    --card-bg: #fff2d8;
+}
+
+.v41-dashboard .confirmed {
+    --card-color: #255d9b;
+    --card-bg: #e9f1fc;
+}
+
+.v41-dashboard .shipped {
+    --card-color: #74509a;
+    --card-bg: #f1eafa;
+}
+
+.v41-dashboard .delivered {
+    --card-color: #226442;
+    --card-bg: #e4f3e9;
+}
+
+.v41-dashboard .cancelled {
+    --card-color: #a33e40;
+    --card-bg: #fbe9e9;
+}
+
+.v41-dashboard .v41-card-top {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.v41-dashboard .v41-status-icon {
+    display: grid;
+    place-items: center;
+    width: 41px;
+    height: 41px;
+    border-radius: 12px;
+    color: var(--card-color);
+    background: var(--card-bg);
+}
+
+.v41-dashboard .v41-status-icon svg {
+    width: 21px;
+    height: 21px;
+}
+
+.v41-dashboard .v41-arrow {
+    font-size: 18px;
+    font-weight: 400;
+    color: #819184;
+    transition: transform .25s;
+}
+
+.v41-dashboard .v41-card:hover .v41-arrow {
+    transform: translate(2px,-2px);
+}
+
+.v41-dashboard .v41-card-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #36523f;
+}
+
+.v41-dashboard .v41-card-number {
+    display: block;
+    color: var(--card-color);
+    font-size: 35px;
+    font-family: Georgia,serif;
+    font-weight: 400;
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.v41-dashboard .v41-card-description {
+    color: #68776c;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* Recent orders */
+
+.v41-dashboard .v41-recent {
+    margin: 25px 0 0;
+    padding: 25px;
+    min-width: 0;
+    background: #fffefa;
+    border-radius: 18px;
+    border: 1px solid #dfe6db;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(22,52,38,.035);
+}
+
+.v41-dashboard .v41-recent-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.v41-dashboard .v41-recent-heading h3 {
+    font-family: Georgia,serif;
+    font-weight: 400;
+    font-size: 25px;
+    color: #1a4030;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    text-transform: none;
+    letter-spacing: -.5px;
+}
+
+.v41-dashboard .v41-recent-heading a {
+    color: #24573e !important;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.v41-dashboard .v41-order-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    background: transparent;
+}
+
+.v41-dashboard .v41-order-table th {
+    padding: 13px;
+    color: #5d7061;
+    border: 0;
+    border-bottom: 1px solid #e2e8df;
+    font-size: 10px;
+    line-height: 1.5;
+    font-weight: 600;
+    letter-spacing: .8px;
+    background: #f3f5ee;
+    text-transform: uppercase;
+    text-align: left;
+}
+
+.v41-dashboard .v41-order-table td {
+    padding: 17px 13px;
+    background: #fffefa;
+    color: #34513e;
+    border: 0;
+    border-bottom: 1px solid #edf0e9;
+    font-size: 13px;
+    text-align: left;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+
+.v41-dashboard .v41-order-table tr:last-child td {
+    border-bottom: 0;
+}
+
+.v41-dashboard .v41-order-table tbody tr:hover td {
+    background: #f7f8f2;
+}
+
+.v41-dashboard .v41-order-table td a {
+    color: #1c4d35 !important;
+    font-weight: 600;
+}
+
+.v41-dashboard .v41-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 11px;
+    border-radius: 100px;
+    background: var(--card-bg,#edf1ea);
+    color: var(--card-color,#36533f);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.v41-dashboard .v41-empty {
+    text-align: center;
+    padding: 32px 15px;
+    border-radius: 13px;
+    background: #f5f6ef;
+    border: 1px dashed #d7dfd3;
+}
+
+.v41-dashboard .v41-empty svg {
+    color: #65816a;
+    width: 37px;
+    height: 37px;
+    margin-bottom: 12px;
+}
+
+.v41-dashboard .v41-empty strong {
+    display: block;
+    color: #254b35;
+    font-family: Georgia,serif;
+    font-weight: 400;
+    font-size: 22px;
+}
+
+.v41-dashboard .v41-empty p {
+    margin: 9px 0 0;
+    color: #6a7a6e;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.v41-dashboard .v41-refresh-note {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 16px 0 0;
+    font-size: 11px;
+    color: #68796b;
+}
+
+.v41-dashboard .v41-refresh-note::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #5b9367;
+}
+
+/* Responsive layouts */
+
+@media(max-width:1100px) {
+
+    .v41-dashboard .v41-status-grid {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+    }
+}
+
+@media(max-width:767px) {
+
+    .v41-dashboard .v41-hero {
+        padding: 25px 21px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        border-radius: 17px;
+    }
+
+    .v41-dashboard .v41-hero h2 {
+        font-size: 33px;
+    }
+
+    .v41-dashboard .v41-date {
+        padding: 12px 15px;
+        width: 100%;
+    }
+
+    .v41-dashboard .v41-primary-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 11px;
+    }
+
+    .v41-dashboard .v41-primary {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        gap: 13px;
+        padding: 17px;
+    }
+
+    .v41-dashboard .v41-primary-icon {
+        width: 43px;
+        height: 43px;
+        flex-basis: 43px;
+        border-radius: 13px;
+    }
+
+    .v41-dashboard .v41-primary-icon svg {
+        width: 23px;
+        height: 23px;
+    }
+
+    .v41-dashboard .v41-primary-number {
+        font-size: 35px;
+    }
+
+    .v41-dashboard .v41-primary-label {
+        font-size: 10px;
+        line-height: 1.6;
+    }
+
+    .v41-dashboard .v41-primary-note {
+        font-size: 11px;
+    }
+
+    .v41-dashboard .v41-status-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 11px;
+    }
+
+    .v41-dashboard .v41-card {
+        padding: 16px;
+    }
+
+    .v41-dashboard .v41-card-number {
+        font-size: 31px;
+    }
+
+    .v41-dashboard .v41-section-title {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .v41-dashboard .v41-section-title h3 {
+        font-size: 23px;
+    }
+
+    .v41-dashboard .v41-recent {
+        padding: 18px 15px;
+    }
+
+    .v41-dashboard .v41-recent-heading h3 {
+        font-size: 23px;
+    }
+
+    .v41-dashboard .v41-order-table,
+    .v41-dashboard .v41-order-table tbody {
+        display: block;
+        width: 100%;
+    }
+
+    .v41-dashboard .v41-order-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .v41-dashboard .v41-order-table tr {
+        display: block;
+        padding: 13px;
+        margin-bottom: 12px;
+        border: 1px solid #e0e6db;
+        border-radius: 13px;
+    }
+
+    .v41-dashboard .v41-order-table td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        padding: 8px 0;
+        border: 0;
+        font-size: 12px;
+        text-align: right;
+    }
+
+    .v41-dashboard .v41-order-table td::before {
+        content: attr(data-label);
+        color: #68796c;
+        font-weight: 600;
+        text-align: left;
+        flex-shrink: 0;
+    }
+}
+
+@media(max-width:370px) {
+
+    .v41-dashboard .v41-primary-grid,
+    .v41-dashboard .v41-status-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    .v41-dashboard * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+</style>
+
+
+<section
+    class="v41-dashboard"
+    id="v41BusinessDashboard"
+    aria-label="Business overview"
+>
+
+    <div class="v41-hero">
+
+        <div>
+
+            <div class="v41-brand">
+                Vagabond's / Business management
+            </div>
+
+            <h2>
+                Business <em>overview.</em>
+            </h2>
+
+            <p>
+                Monitor your store's activity and manage
+                daily operations.
+            </p>
+
+        </div>
+
+        <div class="v41-date">
+
+            <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                aria-hidden="true"
+            >
+                <rect x="3" y="5" width="18" height="16" rx="3"/>
+                <path d="M8 3v4M16 3v4M3 10h18"/>
+            </svg>
+
+            <div>
+
+                <small>TODAY</small>
+
+                <strong>
+                    {{ dashboard_date|date:"d F Y" }}
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="v41-primary-grid">
+
+        {% if can_view_orders %}
+
+            <a
+                href="{{ orders_url }}"
+                class="v41-primary"
+                id="v41TotalOrders"
+            >
+
+                <div>
+
+                    <span class="v41-primary-label">
+                        Total orders
+                    </span>
+
+                    <strong class="v41-primary-number">
+                        {{ stats.total }}
+                    </strong>
+
+                    <span class="v41-primary-note">
+                        All recorded orders
+                    </span>
+
+                </div>
+
+                <div class="v41-primary-icon">
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        aria-hidden="true"
+                    >
+                        <rect x="5" y="4" width="14" height="17" rx="2"/>
+                        <rect x="9" y="2" width="6" height="4" rx="1"/>
+                        <path d="M8 11h8M8 15h6"/>
+                    </svg>
+
+                </div>
+
+            </a>
+
+        {% endif %}
+
+
+        {% if can_view_products %}
+
+            <a
+                href="{{ products_url }}"
+                class="v41-primary products"
+                id="v41AvailableProducts"
+            >
+
+                <div>
+
+                    <span class="v41-primary-label">
+                        Available products
+                    </span>
+
+                    <strong class="v41-primary-number">
+                        {{ available_products }}
+                    </strong>
+
+                    <span class="v41-primary-note">
+                        Enabled catalogue products
+                    </span>
+
+                </div>
+
+                <div class="v41-primary-icon">
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path
+                            d="M8 3L3 6L1 11L6 13L7 10V21H17V10L18 13L23 11L21 6L16 3Q12 8 8 3Z"
+                        />
+                    </svg>
+
+                </div>
+
+            </a>
+
+        {% endif %}
+
+    </div>
+
+
+    {% if can_view_orders %}
+
+        {% include "store/_financial_overview.html" %}
+
+        <div class="v41-section-title">
+
+            <h3>Order activity</h3>
+
+            <span>All-time order status</span>
+
+        </div>
+
+
+        <div
+            class="v41-status-grid"
+            id="v41OrderActivity"
+        >
+
+            {% for card in order_cards %}
+
+                <a
+                    href="{{ card.url }}"
+                    class="v41-card {{ card.key }}"
+                    data-v41-status="{{ card.key }}"
+                >
+
+                    <div class="v41-card-top">
+
+                        <span class="v41-status-icon">
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.7"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+
+                                {% if card.icon == "clock" %}
+
+                                    <circle cx="12" cy="12" r="9"/>
+                                    <path d="M12 7v5l3 2"/>
+
+                                {% elif card.icon == "check" %}
+
+                                    <circle cx="12" cy="12" r="9"/>
+                                    <path d="M8 12l3 3 5-6"/>
+
+                                {% elif card.icon == "truck" %}
+
+                                    <path d="M2 5h13v12H2z"/>
+                                    <path d="M15 9h4l3 4v4h-7"/>
+                                    <circle cx="6" cy="18" r="2"/>
+                                    <circle cx="18" cy="18" r="2"/>
+
+                                {% elif card.icon == "package" %}
+
+                                    <path d="M3 7l9-5 9 5v10l-9 5-9-5z"/>
+                                    <path d="M3 7l9 5 9-5M12 12v10"/>
+
+                                {% else %}
+
+                                    <circle cx="12" cy="12" r="9"/>
+                                    <path d="M9 9l6 6M15 9l-6 6"/>
+
+                                {% endif %}
+
+                            </svg>
+
+                        </span>
+
+                        <span class="v41-arrow">
+                            &#8599;
+                        </span>
+
+                    </div>
+
+                    <span class="v41-card-label">
+                        {{ card.label }}
+                    </span>
+
+                    <strong class="v41-card-number">
+                        {{ card.count }}
+                    </strong>
+
+                    <span class="v41-card-description">
+                        {{ card.description }}
+                    </span>
+
+                </a>
+
+            {% endfor %}
+
+        </div>
+
+
+        <section
+            class="v41-recent"
+            id="v41RecentOrders"
+        >
+
+            <div class="v41-recent-heading">
+
+                <h3>Recent orders</h3>
+
+                <a href="{{ orders_url }}">
+                    View all &#8594;
+                </a>
+
+            </div>
+
+
+            {% if recent_orders %}
+
+                <table class="v41-order-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Order</th>
+                            <th>Customer</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for order in recent_orders %}
+
+                            <tr>
+
+                                <td data-label="Order">
+
+                                    <a href="{{ order.url }}">
+                                        #{{ order.id }}
+                                    </a>
+
+                                </td>
+
+                                <td data-label="Customer">
+
+                                    {{ order.customer }}
+
+                                </td>
+
+                                <td data-label="Date">
+
+                                    {{ order.created_at|date:"d M Y" }}
+
+                                </td>
+
+                                <td data-label="Status">
+
+                                    <span
+                                        class="v41-badge {{ order.status }}"
+                                    >
+                                        {{ order.status_label }}
+                                    </span>
+
+                                </td>
+
+                                <td data-label="Action">
+
+                                    <a href="{{ order.url }}">
+                                        View &#8599;
+                                    </a>
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            {% else %}
+
+                <div class="v41-empty">
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        aria-hidden="true"
+                    >
+                        <path d="M3 7l9-5 9 5v10l-9 5-9-5z"/>
+                        <path d="M3 7l9 5 9-5M12 12v10"/>
+                    </svg>
+
+                    <strong>No orders yet</strong>
+
+                    <p>
+                        Your latest customer orders will
+                        appear here automatically.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    {% endif %}
+
+
+    <div class="v41-refresh-note">
+
+        Statistics update whenever the dashboard is loaded.
+
+    </div>
+
+</section>
+
+{% endif %}

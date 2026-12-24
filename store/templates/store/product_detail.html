@@ -2344,72 +2344,272 @@ body.v36-product-page {
 
                 </div>
 
-                <div class="quantity-line">
+                
+                <!-- VGB-PHASE-3-6-5 -->
 
-                    <span class="quantity-label">
-                        Quantity
-                    </span>
+                {% load l10n %}
 
-                    <div class="quantity-control">
+                <div
+                    class="v365-purchase"
+                    id="v365Purchase"
+                    data-unit-price="{{ product.price|unlocalize }}"
+                >
 
-                        <button type="button"
+                    <div class="quantity-line v365-quantity-line">
+
+                        <div class="v365-quantity-info">
+
+                            <span class="quantity-label">
+                                Quantity
+                            </span>
+
+                            <span
+                                id="v365QuantityHint"
+                                class="v365-quantity-hint"
+                            >
+                                Select your options first
+                            </span>
+
+                        </div>
+
+                        <div
+                            class="quantity-control v365-stepper"
+                            role="group"
+                            aria-label="Product quantity"
+                        >
+
+                            <button
+                                type="button"
                                 id="minus"
-                                aria-label="Decrease quantity">
-                            &minus;
+                                aria-label="Decrease quantity"
+                                disabled
+                            >
+
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    aria-hidden="true"
+                                >
+                                    <path d="M5 12H19"></path>
+                                </svg>
+
+                            </button>
+
+                            <output
+                                id="quantityDisplay"
+                                aria-live="polite"
+                                aria-label="Selected quantity"
+                            >
+                                1
+                            </output>
+
+                            <button
+                                type="button"
+                                id="plus"
+                                aria-label="Increase quantity"
+                                disabled
+                            >
+
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    aria-hidden="true"
+                                >
+                                    <path d="M5 12H19"></path>
+                                    <path d="M12 5V19"></path>
+                                </svg>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div
+                        class="v365-limit"
+                        id="v365Limit"
+                        role="status"
+                        hidden
+                    >
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.7"
+                            stroke-linecap="round"
+                            aria-hidden="true"
+                        >
+
+                            <circle
+                                cx="12"
+                                cy="12"
+                                r="9"
+                            ></circle>
+
+                            <path d="M12 11V16"></path>
+
+                            <path d="M12 7H12.01"></path>
+
+                        </svg>
+
+                        Maximum available quantity reached.
+
+                    </div>
+
+                    <div
+                        class="v365-total-panel"
+                        id="v365TotalPanel"
+                    >
+
+                        <div class="v365-total-header">
+
+                            <div class="v365-total-label">
+
+                                <span>Subtotal</span>
+
+                                <small id="v365Calculation">
+                                    1 item
+                                </small>
+
+                            </div>
+
+                            <div class="v365-total-value">
+
+                                <output
+                                    id="v365Subtotal"
+                                    aria-live="polite"
+                                    aria-atomic="true"
+                                >
+                                    &#2547;{{ product.price|floatformat:2 }}
+                                </output>
+
+                                <span>BDT</span>
+
+                            </div>
+
+                        </div>
+
+                        <div class="v365-total-note">
+
+                            <span>
+                                Delivery charges excluded
+                            </span>
+
+                            <span id="v365ItemCount">
+                                1 item
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="purchase-buttons v365-buttons">
+
+                        <button
+                            type="submit"
+                            name="action"
+                            value="add_cart"
+                            class="add-cart v365-action"
+                            id="addCart"
+                            disabled
+                        >
+
+                            <span class="v365-button-normal">
+
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.7"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                >
+
+                                    <path d="M5 7H19L21 21H3L5 7Z">
+                                    </path>
+
+                                    <path d="M9 9V5A3 3 0 0 1 15 5V9">
+                                    </path>
+
+                                </svg>
+
+                                Add to Cart
+
+                            </span>
+
+                            <span
+                                class="v365-button-loading"
+                                hidden
+                            >
+
+                                <i class="v365-spinner"></i>
+
+                                Adding...
+
+                            </span>
+
                         </button>
 
-                        <output id="quantityDisplay"
-                                aria-live="polite">
-                            1
-                        </output>
+                        <button
+                            type="submit"
+                            name="action"
+                            value="buy_now"
+                            class="buy-now v365-action"
+                            id="buyNow"
+                            disabled
+                        >
 
-                        <button type="button"
-                                id="plus"
-                                aria-label="Increase quantity">
-                            +
+                            <span class="v365-button-normal">
+
+                                <span>Buy Now</span>
+
+                                <span
+                                    class="v365-button-price"
+                                    id="v365BuyPrice"
+                                ></span>
+
+                                <span
+                                    class="v365-arrow"
+                                    aria-hidden="true"
+                                >
+                                    &#8594;
+                                </span>
+
+                            </span>
+
+                            <span
+                                class="v365-button-loading"
+                                hidden
+                            >
+
+                                <i class="v365-spinner"></i>
+
+                                Preparing checkout...
+
+                            </span>
+
                         </button>
 
                     </div>
 
-                </div>
-
-                <div class="purchase-buttons">
-
-                    <button type="submit"
-                            name="action"
-                            value="add_cart"
-                            class="add-cart"
-                            id="addCart"
-                            disabled>
-
-                        <svg width="18" height="18"
-                             viewBox="0 0 24 24"
-                             fill="none"
-                             stroke="currentColor"
-                             stroke-width="1.7"
-                             aria-hidden="true">
-                            <path d="M5 7h14l2 14H3L5 7Z"/>
-                            <path d="M9 9V5a3 3 0 0 1 6 0v4"/>
-                        </svg>
-
-                        Add to Cart
-
-                    </button>
-
-                    <button type="submit"
-                            name="action"
-                            value="buy_now"
-                            class="buy-now"
-                            id="buyNow"
-                            disabled>
-
-                        Buy Now &rarr;
-
-                    </button>
+                    <div
+                        class="v365-feedback"
+                        id="v365Feedback"
+                        role="status"
+                        aria-live="polite"
+                    ></div>
 
                 </div>
 
-                <noscript>
+<noscript>
                     <p class="error">
                         Please enable JavaScript to select
                         product options and purchase this item.
@@ -2437,80 +2637,12 @@ body.v36-product-page {
 
             </a>
 
-            <div class="accordions">
+            
+            <!-- VGB-PHASE-3-6-6 -->
 
-                <details open>
+            {% include "store/_product_information.html" %}
 
-                    <summary>Product details</summary>
-
-                    <div class="detail-content">
-
-                        {% if product.description %}
-
-                            {{ product.description|linebreaksbr }}
-
-                        {% else %}
-
-                            Part of the Vagabond's everyday
-                            clothing collection.
-
-                        {% endif %}
-
-                    </div>
-
-                </details>
-
-                <details>
-
-                    <summary>Delivery information</summary>
-
-                    <div class="detail-content">
-
-                        <div class="delivery-row">
-
-                            <span>Inside Dhaka</span>
-
-                            <strong>
-                                &#2547;{{ delivery_inside|floatformat:0 }}
-                            </strong>
-
-                        </div>
-
-                        <div class="delivery-row">
-
-                            <span>Outside Dhaka</span>
-
-                            <strong>
-                                &#2547;{{ delivery_outside|floatformat:0 }}
-                            </strong>
-
-                        </div>
-
-                        <p>
-                            Select your delivery area during
-                            checkout to calculate the final total.
-                        </p>
-
-                    </div>
-
-                </details>
-
-                <details>
-
-                    <summary>Payment options</summary>
-
-                    <div class="detail-content">
-
-                        Cash on Delivery and online payment
-                        options are available during checkout.
-
-                    </div>
-
-                </details>
-
-            </div>
-
-        </section>
+</section>
 
     </div>
 
@@ -2843,6 +2975,10 @@ function updateQuantity() {
     minus.disabled = quantity <= 1;
 
     plus.disabled = maximum <= quantity;
+
+    document.dispatchEvent(
+        new CustomEvent("vgb:quantity-updated")
+    );
 
 }
 
@@ -3394,7 +3530,11 @@ installColourThumbnails();
 
 {% include "store/_product_selectors.html" %}
 
+
+{% include "store/_product_purchase.html" %}
+
 </body>
+
 
 
 

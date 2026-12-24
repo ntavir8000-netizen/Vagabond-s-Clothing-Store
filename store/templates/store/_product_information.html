@@ -1,0 +1,1323 @@
+
+{% load l10n %}
+
+<!-- VGB-PHASE-3-6-6-INFORMATION -->
+
+<section
+    class="v366-delivery"
+    id="v366Delivery"
+    aria-labelledby="v366DeliveryTitle"
+    data-inside="{{ delivery_inside|unlocalize }}"
+    data-outside="{{ delivery_outside|unlocalize }}"
+>
+
+    <div class="v366-delivery-heading">
+
+        <div class="v366-icon">
+
+            <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+            >
+
+                <path d="M2 5H15V17H2Z"></path>
+
+                <path d="M15 9H19L22 13V17H15"></path>
+
+                <circle cx="6" cy="18" r="2"></circle>
+
+                <circle cx="18" cy="18" r="2"></circle>
+
+            </svg>
+
+        </div>
+
+        <div>
+
+            <h2 id="v366DeliveryTitle">
+                Estimate your delivery
+            </h2>
+
+            <p>
+                Choose your delivery area to see the total.
+            </p>
+
+        </div>
+
+    </div>
+
+    <fieldset class="v366-areas">
+
+        <legend class="v366-sr-only">
+            Delivery area
+        </legend>
+
+        <label class="v366-area">
+
+            <input
+                type="radio"
+                name="v366_delivery_preview"
+                value="inside"
+                checked
+            >
+
+            <span class="v366-area-card">
+
+                <span class="v366-radio"></span>
+
+                <span class="v366-area-copy">
+
+                    <span>Inside Dhaka</span>
+
+                    <strong>
+                        &#2547;{{ delivery_inside|floatformat:2 }}
+                    </strong>
+
+                </span>
+
+            </span>
+
+        </label>
+
+        <label class="v366-area">
+
+            <input
+                type="radio"
+                name="v366_delivery_preview"
+                value="outside"
+            >
+
+            <span class="v366-area-card">
+
+                <span class="v366-radio"></span>
+
+                <span class="v366-area-copy">
+
+                    <span>Outside Dhaka</span>
+
+                    <strong>
+                        &#2547;{{ delivery_outside|floatformat:2 }}
+                    </strong>
+
+                </span>
+
+            </span>
+
+        </label>
+
+    </fieldset>
+
+    <div class="v366-breakdown">
+
+        <div class="v366-row">
+
+            <span id="v366ProductLabel">
+                Product subtotal
+            </span>
+
+            <strong id="v366Subtotal">
+                &#2547;{{ product.price|floatformat:2 }}
+            </strong>
+
+        </div>
+
+        <div class="v366-row">
+
+            <span id="v366DeliveryLabel">
+                Delivery
+            </span>
+
+            <strong id="v366Fee">
+                &#2547;{{ delivery_inside|floatformat:2 }}
+            </strong>
+
+        </div>
+
+        <div class="v366-total-row">
+
+            <span>Estimated total</span>
+
+            <output
+                id="v366Total"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                Calculating...
+            </output>
+
+        </div>
+
+    </div>
+
+    <p class="v366-disclaimer" id="v366Disclaimer">
+
+        Estimate only. Confirm your delivery area at checkout.
+
+    </p>
+
+</section>
+
+
+<div class="accordions v366-accordions">
+
+    <details class="v366-detail" open>
+
+        <summary>
+
+            <span class="v366-summary-title">
+
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                >
+
+                    <path d="M4 5H20V21H4Z"></path>
+
+                    <path d="M8 3V7M16 3V7"></path>
+
+                    <path d="M8 11H16M8 15H14"></path>
+
+                </svg>
+
+                Product details
+
+            </span>
+
+        </summary>
+
+        <div class="detail-content v366-detail-content">
+
+            <div class="v366-description">
+
+                {% if product.description %}
+
+                    {{ product.description|linebreaksbr }}
+
+                {% else %}
+
+                    Part of the Vagabond's everyday clothing
+                    collection.
+
+                {% endif %}
+
+            </div>
+
+            <dl class="v366-specifications">
+
+                <div>
+
+                    <dt>Category</dt>
+
+                    <dd>
+                        {{ product.get_category_display }}
+                    </dd>
+
+                </div>
+
+                <div id="v366ColourRow" hidden>
+
+                    <dt>Colour</dt>
+
+                    <dd id="v366Colour"></dd>
+
+                </div>
+
+                <div id="v366SizeRow" hidden>
+
+                    <dt>Size</dt>
+
+                    <dd id="v366Size"></dd>
+
+                </div>
+
+                <div id="v366SkuRow" hidden>
+
+                    <dt>SKU</dt>
+
+                    <dd id="v366Sku"></dd>
+
+                </div>
+
+            </dl>
+
+        </div>
+
+    </details>
+
+    <details class="v366-detail">
+
+        <summary>
+
+            <span class="v366-summary-title">
+
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                >
+
+                    <path d="M12 22S4 15 4 9A8 8 0 1 1 20 9C20 15 12 22 12 22Z">
+                    </path>
+
+                    <circle cx="12" cy="9" r="3"></circle>
+
+                </svg>
+
+                Delivery information
+
+            </span>
+
+        </summary>
+
+        <div class="detail-content v366-detail-content">
+
+            <div class="v366-delivery-table">
+
+                <div>
+
+                    <span>Inside Dhaka</span>
+
+                    <strong>
+                        &#2547;{{ delivery_inside|floatformat:2 }}
+                    </strong>
+
+                </div>
+
+                <div>
+
+                    <span>Outside Dhaka</span>
+
+                    <strong>
+                        &#2547;{{ delivery_outside|floatformat:2 }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <p>
+
+                Select your delivery area and provide your
+                complete delivery address during checkout.
+
+            </p>
+
+            <p>
+
+                Your final delivery charge will be included
+                in the checkout total.
+
+            </p>
+
+        </div>
+
+    </details>
+
+    <details class="v366-detail">
+
+        <summary>
+
+            <span class="v366-summary-title">
+
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                >
+
+                    <rect
+                        x="2"
+                        y="5"
+                        width="20"
+                        height="14"
+                        rx="3"
+                    ></rect>
+
+                    <path d="M2 10H22M6 15H10"></path>
+
+                </svg>
+
+                Payment options
+
+            </span>
+
+        </summary>
+
+        <div class="detail-content v366-detail-content">
+
+            <div class="v366-payment-method">
+
+                <span class="v366-payment-symbol">
+                    &#2547;
+                </span>
+
+                <div>
+
+                    <strong>Cash on Delivery</strong>
+
+                    <p>
+                        Pay when your order arrives.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="v366-payment-method">
+
+                <span class="v366-payment-symbol">
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+
+                        <rect
+                            x="3"
+                            y="5"
+                            width="18"
+                            height="14"
+                            rx="2"
+                        ></rect>
+
+                        <path d="M3 10H21"></path>
+
+                    </svg>
+
+                </span>
+
+                <div>
+
+                    <strong>Online payment</strong>
+
+                    <p>
+                        Available through SSLCommerz during
+                        checkout. Currently in sandbox mode.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </details>
+
+</div>
+
+
+<style id="v366InformationStyles">
+
+/* ============================================
+   VAGABOND'S - PHASE 3.6.6
+   DELIVERY AND PRODUCT INFORMATION
+   ============================================ */
+
+.v366-delivery [hidden],
+.v366-accordions [hidden] {
+    display:none !important;
+}
+
+.v366-delivery {
+    position:relative;
+    overflow:hidden;
+    margin-top:27px;
+    padding:23px;
+    border-radius:19px;
+    background:
+        linear-gradient(
+            135deg,
+            #f1f4eb,
+            #f8f7f0
+        );
+    border:1px solid #dfe5d8;
+}
+
+.v366-delivery-heading {
+    display:flex;
+    align-items:flex-start;
+    gap:14px;
+}
+
+.v366-icon {
+    width:45px;
+    height:45px;
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:14px;
+    background:#e0eadc;
+    color:#193e30;
+}
+
+.v366-icon svg {
+    width:24px;
+    height:24px;
+}
+
+.v366-delivery-heading h2 {
+    margin:0;
+    padding:0;
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:24px;
+    font-weight:500;
+    letter-spacing:-.65px;
+    line-height:1.2;
+    color:#193e30;
+}
+
+.v366-delivery-heading p {
+    margin:7px 0 0;
+    padding:0;
+    font-size:13px;
+    line-height:1.6;
+    color:#687a6b;
+}
+
+.v366-sr-only {
+    position:absolute;
+    width:1px;
+    height:1px;
+    overflow:hidden;
+    clip-path:inset(50%);
+    white-space:nowrap;
+}
+
+/* Delivery area selection */
+
+.v366-areas {
+    display:grid;
+    grid-template-columns:
+        repeat(2,minmax(0,1fr));
+    gap:11px;
+    width:100%;
+    min-inline-size:0;
+    padding:0;
+    margin:21px 0;
+    border:0;
+}
+
+.v366-area {
+    display:block;
+    position:relative;
+    min-width:0;
+    cursor:pointer;
+}
+
+.v366-area > input {
+    position:absolute;
+    opacity:0;
+    width:1px;
+    height:1px;
+}
+
+.v366-area-card {
+    display:flex;
+    align-items:center;
+    gap:11px;
+    min-height:80px;
+    height:100%;
+    padding:13px;
+    border:1px solid #dfe3d8;
+    border-radius:13px;
+    background:#fffefa;
+    transition:
+        border-color .25s ease,
+        background .25s ease,
+        box-shadow .25s ease;
+}
+
+.v366-radio {
+    width:17px;
+    height:17px;
+    border-radius:50%;
+    border:1px solid #a5b3a4;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    background:#fff;
+}
+
+.v366-radio::after {
+    content:"";
+    display:block;
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    background:#193e30;
+    opacity:0;
+    transform:scale(.4);
+    transition:
+        opacity .2s ease,
+        transform .2s ease;
+}
+
+.v366-area input:checked + .v366-area-card {
+    border-color:#315c42;
+    background:#e7efe3;
+    box-shadow:inset 0 0 0 .5px #315c42;
+}
+
+.v366-area input:checked + .v366-area-card
+.v366-radio {
+    border-color:#193e30;
+}
+
+.v366-area input:checked + .v366-area-card
+.v366-radio::after {
+    opacity:1;
+    transform:scale(1);
+}
+
+.v366-area input:focus-visible + .v366-area-card {
+    outline:2px solid #b18c55;
+    outline-offset:4px;
+}
+
+.v366-area-copy {
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+    min-width:0;
+}
+
+.v366-area-copy > span {
+    font-size:12px;
+    font-weight:500;
+    color:#526959;
+    line-height:1.4;
+}
+
+.v366-area-copy strong {
+    font-family:Georgia,serif;
+    font-size:21px;
+    font-weight:500;
+    color:#193e30;
+    line-height:1;
+    letter-spacing:-.3px;
+    overflow-wrap:anywhere;
+}
+
+@media(hover:hover) {
+
+    .v366-area:hover .v366-area-card {
+        border-color:#749178;
+    }
+
+}
+
+/* Delivery breakdown */
+
+.v366-breakdown {
+    display:flex;
+    flex-direction:column;
+    gap:13px;
+    padding-top:17px;
+    border-top:1px solid #dce3d6;
+}
+
+.v366-row {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+    color:#647665;
+    font-size:13px;
+    line-height:1.5;
+}
+
+.v366-row strong {
+    font-weight:500;
+    color:#2d4b35;
+    font-variant-numeric:tabular-nums;
+}
+
+.v366-total-row {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+    padding-top:15px;
+    border-top:1px solid #dce3d6;
+}
+
+.v366-total-row > span {
+    color:#193e30;
+    font-size:15px;
+    font-weight:600;
+}
+
+.v366-total-row output {
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:29px;
+    font-weight:500;
+    color:#193e30;
+    line-height:1.2;
+    letter-spacing:-.7px;
+    font-variant-numeric:tabular-nums;
+    overflow-wrap:anywhere;
+}
+
+.v366-total-row output.v366-updated {
+    animation:v366TotalIn .28s ease both;
+}
+
+.v366-disclaimer {
+    margin:16px 0 0;
+    padding:0;
+    color:#6b7969;
+    font-size:11px;
+    line-height:1.65;
+}
+
+/* Information accordions */
+
+.v36-main .information .v366-accordions {
+    margin-top:27px;
+    overflow:hidden;
+    border:1px solid #e3e6dc;
+    border-radius:17px;
+    background:#fffefa;
+}
+
+.v36-main .v366-accordions .v366-detail {
+    margin:0;
+    border:0;
+    border-bottom:1px solid #e5e7df;
+}
+
+.v36-main .v366-accordions .v366-detail:last-child {
+    border-bottom:0;
+}
+
+.v36-main .v366-accordions .v366-detail summary {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    min-height:63px;
+    padding:18px 21px;
+    background:#fffefa;
+    font-family:inherit;
+    font-weight:600;
+    font-size:14px;
+    color:#193e30;
+    cursor:pointer;
+    transition:background .25s ease;
+}
+
+.v36-main .v366-accordions .v366-detail summary:hover {
+    background:#f3f5ee;
+}
+
+.v36-main .v366-accordions .v366-detail[open] summary {
+    background:#f3f5ee;
+}
+
+.v366-summary-title {
+    display:flex;
+    align-items:center;
+    gap:13px;
+}
+
+.v366-summary-title svg {
+    width:21px;
+    height:21px;
+    color:#4e6d55;
+    flex-shrink:0;
+}
+
+.v36-main .v366-accordions .v366-detail-content {
+    padding:20px 21px 23px;
+    margin:0;
+    color:#627365;
+    font-size:14px;
+    line-height:1.8;
+    animation:v366Open .25s ease both;
+}
+
+.v366-detail-content p {
+    margin:0 0 13px;
+    padding:0;
+}
+
+.v366-detail-content p:last-child {
+    margin-bottom:0;
+}
+
+.v366-description {
+    overflow-wrap:anywhere;
+}
+
+.v366-specifications {
+    padding:0;
+    margin:20px 0 0;
+}
+
+.v366-specifications > div {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+    padding:12px 0;
+    border-top:1px solid #e7e9df;
+}
+
+.v366-specifications dt {
+    color:#748074;
+    font-size:13px;
+}
+
+.v366-specifications dd {
+    margin:0;
+    padding:0;
+    color:#193e30;
+    font-weight:600;
+    font-size:13px;
+    overflow-wrap:anywhere;
+}
+
+#v366Sku {
+    font-family:Consolas,monospace;
+    font-size:12px;
+    letter-spacing:.3px;
+}
+
+/* Delivery table */
+
+.v366-delivery-table {
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    margin-bottom:19px;
+    padding:15px 17px;
+    background:#f4f5ef;
+    border-radius:12px;
+}
+
+.v366-delivery-table > div {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+    font-size:13px;
+}
+
+.v366-delivery-table strong {
+    color:#193e30;
+    font-weight:600;
+}
+
+/* Payment options */
+
+.v366-payment-method {
+    display:flex;
+    align-items:flex-start;
+    gap:14px;
+    padding:8px 0;
+}
+
+.v366-payment-method + .v366-payment-method {
+    margin-top:12px;
+    padding-top:18px;
+    border-top:1px solid #e5e8de;
+}
+
+.v366-payment-symbol {
+    width:40px;
+    height:40px;
+    flex-shrink:0;
+    display:grid;
+    place-items:center;
+    background:#e9f0e6;
+    color:#193e30;
+    border-radius:12px;
+    font-size:22px;
+}
+
+.v366-payment-symbol svg {
+    width:22px;
+    height:22px;
+}
+
+.v366-payment-method strong {
+    display:block;
+    font-size:14px;
+    color:#193e30;
+    font-weight:600;
+}
+
+.v366-payment-method p {
+    margin:5px 0 0;
+    font-size:13px;
+    color:#6b7b6c;
+    line-height:1.65;
+}
+
+@keyframes v366Open {
+
+    from {
+        opacity:0;
+        transform:translateY(-5px);
+    }
+
+    to {
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+@keyframes v366TotalIn {
+
+    from {
+        opacity:.5;
+        transform:translateY(3px);
+    }
+
+    to {
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+/* Mobile information */
+
+@media(max-width:600px) {
+
+    .v366-delivery {
+        padding:18px 15px;
+        border-radius:16px;
+        margin-top:22px;
+    }
+
+    .v366-icon {
+        width:40px;
+        height:40px;
+        border-radius:12px;
+    }
+
+    .v366-icon svg {
+        width:22px;
+        height:22px;
+    }
+
+    .v366-delivery-heading {
+        gap:11px;
+    }
+
+    .v366-delivery-heading h2 {
+        font-size:21px;
+    }
+
+    .v366-delivery-heading p {
+        font-size:12px;
+    }
+
+    .v366-areas {
+        gap:8px;
+        margin:18px 0;
+    }
+
+    .v366-area-card {
+        padding:12px 10px;
+        gap:8px;
+        min-height:75px;
+    }
+
+    .v366-radio {
+        width:15px;
+        height:15px;
+    }
+
+    .v366-radio::after {
+        width:8px;
+        height:8px;
+    }
+
+    .v366-area-copy > span {
+        font-size:11px;
+    }
+
+    .v366-area-copy strong {
+        font-size:19px;
+    }
+
+    .v366-total-row output {
+        font-size:25px;
+    }
+
+    .v36-main .v366-accordions .v366-detail summary {
+        min-height:58px;
+        padding:17px 16px;
+    }
+
+    .v36-main .v366-accordions .v366-detail-content {
+        padding:17px 16px;
+        font-size:13px;
+    }
+
+}
+
+@media(max-width:360px) {
+
+    .v366-areas {
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    .v366-detail-content,
+    .v366-total-row output {
+        animation:none !important;
+        transition:none !important;
+    }
+
+}
+
+</style>
+
+
+<script id="v366InformationController">
+
+(() => {
+
+    "use strict";
+
+    function initializeDelivery() {
+
+        const get = id => document.getElementById(id);
+
+        const root = get("v366Delivery");
+
+        const purchase = get("v365Purchase");
+
+        const total = get("v366Total");
+
+        const subtotal = get("v366Subtotal");
+
+        const fee = get("v366Fee");
+
+        const productLabel = get("v366ProductLabel");
+
+        const deliveryLabel = get("v366DeliveryLabel");
+
+        const disclaimer = get("v366Disclaimer");
+
+        if (
+            !root ||
+            !purchase ||
+            !total ||
+            !subtotal ||
+            !fee
+        ) {
+            return;
+        }
+
+        const formatter = new Intl.NumberFormat(
+            "en-US",
+            {
+                minimumFractionDigits:2,
+                maximumFractionDigits:2
+            }
+        );
+
+        function minorUnits(value) {
+
+            const text = String(value || "").trim();
+
+            if (!/^\d+(?:\.\d{1,2})?$/.test(text)) {
+
+                return null;
+
+            }
+
+            const parts = text.split(".");
+
+            const whole = Number(parts[0]);
+
+            const fraction = Number(
+                (parts[1] || "").padEnd(2, "0")
+            );
+
+            const amount = whole * 100 + fraction;
+
+            return Number.isSafeInteger(amount)
+                ? amount
+                : null;
+
+        }
+
+        function money(amount) {
+
+            return "\u09F3" + formatter.format(
+                amount / 100
+            );
+
+        }
+
+        const unit = minorUnits(
+            purchase.dataset.unitPrice
+        );
+
+        const rates = {
+
+            inside:minorUnits(
+                root.dataset.inside
+            ),
+
+            outside:minorUnits(
+                root.dataset.outside
+            )
+
+        };
+
+        let previousTotal = null;
+
+        function updateSpecification(
+            rowId,
+            valueId,
+            value
+        ) {
+
+            const row = get(rowId);
+
+            const valueElement = get(valueId);
+
+            if (!row || !valueElement) {
+                return;
+            }
+
+            const text = String(
+                value || ""
+            ).trim();
+
+            row.hidden = !text;
+
+            valueElement.textContent = text;
+
+        }
+
+        function refreshInformation() {
+
+            const activeArea = root.querySelector(
+                'input[name="v366_delivery_preview"]:checked'
+            );
+
+            const area = activeArea
+                ? activeArea.value
+                : "inside";
+
+            const delivery = rates[area];
+
+            const selection = selectedCombination();
+
+            const currentQuantity = Math.max(
+                1,
+                Number(quantity) || 1
+            );
+
+            updateSpecification(
+                "v366ColourRow",
+                "v366Colour",
+                selectedColor
+            );
+
+            updateSpecification(
+                "v366SizeRow",
+                "v366Size",
+                selectedSize
+            );
+
+            updateSpecification(
+                "v366SkuRow",
+                "v366Sku",
+                selection && selection.stock > 0
+                    ? selection.sku
+                    : ""
+            );
+
+            productLabel.textContent =
+                "Product subtotal (" +
+                currentQuantity +
+                (currentQuantity === 1 ? " item)" : " items)");
+
+            deliveryLabel.textContent =
+                area === "outside"
+                    ? "Outside Dhaka"
+                    : "Inside Dhaka";
+
+            if (
+                unit === null ||
+                delivery === null ||
+                delivery === undefined ||
+                !Number.isSafeInteger(currentQuantity)
+            ) {
+
+                total.textContent = "See checkout";
+
+                disclaimer.textContent =
+                    "Delivery charges will be confirmed at checkout.";
+
+                return;
+
+            }
+
+            const productTotal = unit * currentQuantity;
+
+            const finalTotal = productTotal + delivery;
+
+            if (
+                !Number.isSafeInteger(productTotal) ||
+                !Number.isSafeInteger(finalTotal)
+            ) {
+
+                total.textContent = "See checkout";
+
+                return;
+
+            }
+
+            subtotal.textContent = money(productTotal);
+
+            fee.textContent = money(delivery);
+
+            const anyAvailable = combinations.some(
+                item => item.stock > 0
+            );
+
+            if (!anyAvailable) {
+
+                total.textContent = "Unavailable";
+
+                disclaimer.textContent =
+                    "This product is currently out of stock.";
+
+                return;
+
+            }
+
+            total.textContent = money(finalTotal);
+
+            if (
+                previousTotal !== null &&
+                previousTotal !== finalTotal
+            ) {
+
+                total.classList.remove(
+                    "v366-updated"
+                );
+
+                void total.offsetWidth;
+
+                total.classList.add(
+                    "v366-updated"
+                );
+
+            }
+
+            previousTotal = finalTotal;
+
+            if (!selection || selection.stock <= 0) {
+
+                disclaimer.textContent =
+                    "Preview for one item. Select your options before purchasing.";
+
+            } else {
+
+                disclaimer.textContent =
+                    "Estimate only. Confirm your delivery area at checkout.";
+
+            }
+
+            document.dispatchEvent(
+
+                new CustomEvent(
+                    "vgb:delivery-updated",
+                    {
+                        detail:{
+                            area:area,
+                            quantity:currentQuantity,
+                            subtotal:productTotal,
+                            delivery:delivery,
+                            total:finalTotal
+                        }
+                    }
+                )
+
+            );
+
+        }
+
+        root.querySelectorAll(
+            'input[name="v366_delivery_preview"]'
+        ).forEach(input => {
+
+            input.addEventListener(
+                "change",
+                refreshInformation
+            );
+
+        });
+
+        document.addEventListener(
+            "vgb:purchase-updated",
+            refreshInformation
+        );
+
+        window.addEventListener(
+            "pageshow",
+            refreshInformation
+        );
+
+        refreshInformation();
+
+    }
+
+    if (document.readyState === "loading") {
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            initializeDelivery,
+            {once:true}
+        );
+
+    } else {
+
+        initializeDelivery();
+
+    }
+
+})();
+
+</script>

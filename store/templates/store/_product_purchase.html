@@ -1,0 +1,1007 @@
+
+<!-- VGB-PHASE-3-6-5-PURCHASE -->
+
+<style id="v365PurchaseStyles">
+
+/* ============================================
+   VAGABOND'S - PHASE 3.6.5
+   PREMIUM PURCHASE EXPERIENCE
+   ============================================ */
+
+.v365-purchase {
+    width:100%;
+    min-width:0;
+}
+
+.v365-purchase [hidden] {
+    display:none !important;
+}
+
+/* Quantity */
+
+.v36-main .v365-purchase .v365-quantity-line {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:18px;
+    margin:25px 0 20px;
+}
+
+.v365-quantity-info {
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:6px;
+    min-width:0;
+}
+
+.v36-main .v365-quantity-info .quantity-label {
+    color:#193e30;
+    font-size:15px;
+    font-weight:600;
+    line-height:1.4;
+}
+
+.v365-quantity-hint {
+    color:#748174;
+    font-size:12px;
+    line-height:1.5;
+}
+
+.v36-main .v365-purchase .v365-stepper {
+    display:inline-flex;
+    align-items:center;
+    flex-shrink:0;
+    min-height:55px;
+    padding:4px;
+    border:1px solid #dce2d6;
+    border-radius:15px;
+    background:#fafaf5;
+    box-shadow:0 3px 8px rgba(25,62,48,.025);
+    overflow:visible;
+}
+
+.v36-main .v365-stepper button {
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+    width:46px;
+    height:46px;
+    padding:0;
+    background:#fffefa;
+    border:1px solid #e5e8dd;
+    border-radius:11px;
+    color:#193e30;
+    cursor:pointer;
+    box-shadow:0 2px 5px rgba(25,62,48,.035);
+    transition:
+        background .2s ease,
+        color .2s ease,
+        transform .2s ease,
+        border-color .2s ease;
+}
+
+.v36-main .v365-stepper button svg {
+    width:19px;
+    height:19px;
+    flex-shrink:0;
+}
+
+.v36-main .v365-stepper button:hover:not(:disabled) {
+    background:#193e30;
+    border-color:#193e30;
+    color:#fffefa;
+    transform:translateY(-1px);
+}
+
+.v36-main .v365-stepper button:active:not(:disabled) {
+    transform:scale(.94);
+}
+
+.v36-main .v365-stepper button:disabled {
+    cursor:not-allowed;
+    background:#f0f1ea;
+    color:#abb5a9;
+    border-color:transparent;
+    box-shadow:none;
+}
+
+.v36-main .v365-stepper output {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-width:52px;
+    padding:0 8px;
+    text-align:center;
+    font-family:inherit;
+    font-variant-numeric:tabular-nums;
+    font-size:17px;
+    font-weight:600;
+    color:#193e30;
+}
+
+.v365-limit {
+    display:flex;
+    align-items:center;
+    gap:9px;
+    margin:-5px 0 18px;
+    padding:12px 15px;
+    border-radius:11px;
+    background:#f7f0df;
+    color:#87612a;
+    border:1px solid #ecdfbf;
+    font-size:12px;
+    line-height:1.5;
+    animation:v365FadeIn .25s ease both;
+}
+
+.v365-limit svg {
+    width:18px;
+    height:18px;
+    flex-shrink:0;
+}
+
+/* Dynamic subtotal */
+
+.v365-total-panel {
+    position:relative;
+    overflow:hidden;
+    padding:20px 21px 17px;
+    margin:0 0 19px;
+    border-radius:17px;
+    border:1px solid #dce5d6;
+    background:
+        radial-gradient(
+            circle at 95% 5%,
+            rgba(210,224,202,.5),
+            transparent 55%
+        ),
+        linear-gradient(
+            110deg,
+            #edf2e9,
+            #f5f6ee
+        );
+}
+
+.v365-total-header {
+    position:relative;
+    z-index:1;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:14px;
+}
+
+.v365-total-label {
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+}
+
+.v365-total-label > span {
+    color:#193e30;
+    font-size:15px;
+    font-weight:600;
+}
+
+.v365-total-label small {
+    color:#697c6b;
+    font-size:12px;
+    line-height:1.4;
+    font-variant-numeric:tabular-nums;
+}
+
+.v365-total-value {
+    display:flex;
+    align-items:baseline;
+    flex-wrap:wrap;
+    justify-content:flex-end;
+    gap:7px;
+    min-width:0;
+}
+
+.v365-total-value output {
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:clamp(25px,2.3vw,33px);
+    font-weight:500;
+    color:#193e30;
+    letter-spacing:-.7px;
+    font-variant-numeric:tabular-nums;
+    line-height:1.2;
+    overflow-wrap:anywhere;
+}
+
+.v365-total-value > span {
+    color:#71816f;
+    font-size:10px;
+    font-weight:600;
+    letter-spacing:1px;
+}
+
+.v365-total-note {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:17px;
+    padding-top:13px;
+    border-top:1px solid rgba(49,85,59,.13);
+    color:#697b69;
+    font-size:11px;
+    line-height:1.5;
+}
+
+.v365-total-value output.v365-price-change {
+    animation:v365PriceChange .28s ease both;
+}
+
+/* Purchasing actions */
+
+.v36-main .v365-purchase .v365-buttons {
+    display:grid;
+    grid-template-columns:
+        minmax(0,.92fr)
+        minmax(0,1.18fr);
+    align-items:stretch;
+    gap:12px;
+}
+
+.v36-main .v365-purchase .v365-action {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:60px;
+    min-width:0;
+    padding:15px 13px;
+    border-radius:13px;
+    font-family:inherit;
+    font-size:14px;
+    font-weight:600;
+    line-height:1.35;
+    cursor:pointer;
+    letter-spacing:0;
+    transition:
+        transform .25s ease,
+        background .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease;
+}
+
+.v365-button-normal,
+.v365-button-loading {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:9px;
+}
+
+.v365-button-normal svg {
+    width:20px;
+    height:20px;
+    flex-shrink:0;
+}
+
+.v36-main .v365-purchase .add-cart {
+    border:1.5px solid #193e30;
+    background:#fffefa;
+    color:#193e30;
+}
+
+.v36-main .v365-purchase .buy-now {
+    border:1.5px solid #193e30;
+    background:linear-gradient(
+        120deg,
+        #193e30,
+        #244f3b
+    );
+    color:#fffdf8;
+    box-shadow:0 7px 18px rgba(25,62,48,.15);
+}
+
+.v365-button-price {
+    font-size:13px;
+    font-weight:500;
+    font-variant-numeric:tabular-nums;
+}
+
+.v365-button-price:empty {
+    display:none;
+}
+
+.v365-arrow {
+    display:inline-flex;
+    align-items:center;
+    font-size:19px;
+    line-height:1;
+    transition:transform .25s ease;
+}
+
+@media(hover:hover) and (pointer:fine) {
+
+    .v36-main .v365-purchase .add-cart:hover:not(:disabled) {
+        background:#edf3e9;
+        transform:translateY(-3px);
+        box-shadow:0 8px 18px rgba(25,62,48,.08);
+    }
+
+    .v36-main .v365-purchase .buy-now:hover:not(:disabled) {
+        background:#2b5a42;
+        transform:translateY(-3px);
+        box-shadow:0 12px 25px rgba(25,62,48,.19);
+    }
+
+    .v36-main .v365-purchase .buy-now:hover .v365-arrow {
+        transform:translateX(4px);
+    }
+
+}
+
+.v36-main .v365-purchase .v365-action:disabled {
+    cursor:not-allowed;
+    border-color:#e2e5dc;
+    background:#eff0e9;
+    color:#8b988c;
+    box-shadow:none;
+    transform:none;
+    opacity:1;
+}
+
+.v36-main .v365-purchase .buy-now:disabled {
+    background:#dfe6dc;
+    border-color:#dfe6dc;
+    color:#738475;
+}
+
+.v365-action.is-loading {
+    cursor:wait !important;
+    transform:none !important;
+}
+
+#purchaseForm.v365-submitting .v365-action,
+#purchaseForm.v365-submitting .quantity-control button,
+#purchaseForm.v365-submitting .colour-choice,
+#purchaseForm.v365-submitting .size-choice,
+#purchaseForm.v365-submitting .v364-reset,
+#purchaseForm.v365-submitting .v364-alternative-row button {
+    pointer-events:none;
+}
+
+.v365-spinner {
+    width:18px;
+    height:18px;
+    display:inline-block;
+    border-radius:50%;
+    border:2px solid currentColor;
+    border-right-color:transparent;
+    animation:v365Spin .75s linear infinite;
+}
+
+.v365-feedback {
+    color:#687d69;
+    font-size:12px;
+    line-height:1.6;
+}
+
+.v365-feedback:not(:empty) {
+    margin-top:12px;
+}
+
+.v365-feedback.is-error {
+    color:#a13f36;
+}
+
+.v36-main .v365-action:focus-visible,
+.v36-main .v365-stepper button:focus-visible {
+    outline:2px solid #b28e55;
+    outline-offset:4px;
+}
+
+@keyframes v365Spin {
+
+    to {
+        transform:rotate(360deg);
+    }
+
+}
+
+@keyframes v365FadeIn {
+
+    from {
+        opacity:0;
+        transform:translateY(-4px);
+    }
+
+    to {
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+@keyframes v365PriceChange {
+
+    from {
+        opacity:.55;
+        transform:translateY(3px);
+    }
+
+    to {
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+/* Narrow information panels */
+
+@media(min-width:901px) and (max-width:1150px) {
+
+    .v36-main .v365-purchase .v365-buttons {
+        grid-template-columns:1fr;
+    }
+
+    .v365-total-panel {
+        padding:17px;
+    }
+
+}
+
+/* Mobile purchasing */
+
+@media(max-width:600px) {
+
+    .v36-main .v365-purchase .v365-quantity-line {
+        gap:13px;
+        margin:22px 0 18px;
+    }
+
+    .v36-main .v365-quantity-info .quantity-label {
+        font-size:14px;
+    }
+
+    .v365-quantity-hint {
+        font-size:11px;
+    }
+
+    .v36-main .v365-purchase .v365-stepper {
+        min-height:51px;
+        padding:3px;
+        border-radius:13px;
+    }
+
+    .v36-main .v365-stepper button {
+        width:44px;
+        height:44px;
+        border-radius:10px;
+    }
+
+    .v36-main .v365-stepper output {
+        min-width:43px;
+        font-size:16px;
+    }
+
+    .v365-total-panel {
+        padding:17px 15px 14px;
+        border-radius:15px;
+        margin-bottom:16px;
+    }
+
+    .v365-total-label > span {
+        font-size:14px;
+    }
+
+    .v365-total-label small {
+        font-size:11px;
+    }
+
+    .v365-total-value output {
+        font-size:25px;
+    }
+
+    .v365-total-value > span {
+        font-size:9px;
+    }
+
+    .v365-total-note {
+        font-size:10px;
+        margin-top:13px;
+        padding-top:11px;
+    }
+
+    .v36-main .v365-purchase .v365-buttons {
+        grid-template-columns:1fr;
+        gap:11px;
+    }
+
+    .v36-main .v365-purchase .v365-action {
+        min-height:56px;
+        font-size:15px;
+        padding:14px 17px;
+    }
+
+    .v365-button-price {
+        font-size:14px;
+    }
+
+}
+
+@media(max-width:370px) {
+
+    .v36-main .v365-purchase .v365-quantity-line {
+        align-items:flex-start;
+        flex-direction:column;
+    }
+
+    .v36-main .v365-purchase .v365-stepper {
+        width:100%;
+        justify-content:space-between;
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    .v365-purchase *,
+    .v365-purchase *::before,
+    .v365-purchase *::after {
+        animation:none !important;
+        transition:none !important;
+    }
+
+}
+
+</style>
+
+
+<script id="v365PurchaseController">
+
+(() => {
+
+    "use strict";
+
+    const get = id => document.getElementById(id);
+
+    const form = get("purchaseForm");
+
+    const panel = get("v365Purchase");
+
+    const subtotal = get("v365Subtotal");
+
+    const calculation = get("v365Calculation");
+
+    const itemCount = get("v365ItemCount");
+
+    const buyPrice = get("v365BuyPrice");
+
+    const hint = get("v365QuantityHint");
+
+    const limit = get("v365Limit");
+
+    const feedback = get("v365Feedback");
+
+    const cartButton = get("addCart");
+
+    const buyButton = get("buyNow");
+
+    const actions = [
+        cartButton,
+        buyButton
+    ];
+
+    if (
+        !form ||
+        !panel ||
+        !subtotal ||
+        !cartButton ||
+        !buyButton
+    ) {
+        return;
+    }
+
+    const rawPrice = (
+        panel.dataset.unitPrice || ""
+    ).trim();
+
+    const validPrice = /^\d+(?:\.\d{1,2})?$/.test(
+        rawPrice
+    );
+
+    let unitPrice = null;
+
+    if (validPrice) {
+
+        const parts = rawPrice.split(".");
+
+        const whole = Number(parts[0]);
+
+        const fraction = Number(
+            (parts[1] || "").padEnd(2, "0")
+        );
+
+        const minorUnits = whole * 100 + fraction;
+
+        if (Number.isSafeInteger(minorUnits)) {
+
+            unitPrice = minorUnits;
+
+        }
+
+    }
+
+    const formatter = new Intl.NumberFormat(
+        "en-US",
+        {
+            minimumFractionDigits:2,
+            maximumFractionDigits:2
+        }
+    );
+
+    function money(minorUnits) {
+
+        return "\u09F3" + formatter.format(
+            minorUnits / 100
+        );
+
+    }
+
+    let lastTotal = null;
+
+    let submitting = false;
+
+    function refreshPurchase() {
+
+        if (submitting) {
+            return;
+        }
+
+        const selected = selectedCombination();
+
+        const maximum = selected
+            ? Math.max(0, Number(selected.stock))
+            : 0;
+
+        const validSelection = Boolean(
+            selected && maximum > 0
+        );
+
+        const currentQuantity = Math.max(
+            1,
+            Number(quantity) || 1
+        );
+
+        const atMaximum = Boolean(
+            validSelection &&
+            currentQuantity >= maximum
+        );
+
+        if (!combinations.some(item => item.stock > 0)) {
+
+            hint.textContent = "Currently unavailable";
+
+        } else if (!validSelection) {
+
+            hint.textContent = "Select your options first";
+
+        } else {
+
+            hint.textContent =
+                "Maximum " +
+                maximum +
+                (maximum === 1 ? " unit" : " units");
+
+        }
+
+        limit.hidden = !atMaximum;
+
+        itemCount.textContent =
+            currentQuantity +
+            (currentQuantity === 1 ? " item" : " items");
+
+        if (unitPrice !== null) {
+
+            const total = unitPrice * currentQuantity;
+
+            if (Number.isSafeInteger(total)) {
+
+                subtotal.textContent = money(total);
+
+                calculation.textContent =
+                    money(unitPrice) +
+                    " \u00D7 " +
+                    currentQuantity;
+
+                buyPrice.textContent = validSelection
+                    ? money(total)
+                    : "";
+
+                if (
+                    lastTotal !== null &&
+                    lastTotal !== total
+                ) {
+
+                    subtotal.classList.remove(
+                        "v365-price-change"
+                    );
+
+                    void subtotal.offsetWidth;
+
+                    subtotal.classList.add(
+                        "v365-price-change"
+                    );
+
+                }
+
+                lastTotal = total;
+
+            } else {
+
+                subtotal.textContent = "See checkout";
+
+                calculation.textContent =
+                    "Price confirmed at checkout";
+
+                buyPrice.textContent = "";
+
+            }
+
+        } else {
+
+            calculation.textContent =
+                "Price confirmed at checkout";
+
+            buyPrice.textContent = "";
+
+        }
+
+        document.dispatchEvent(
+
+            new CustomEvent(
+                "vgb:purchase-updated",
+                {
+                    detail:{
+                        quantity:currentQuantity,
+                        maximum:maximum,
+                        valid:validSelection,
+                        subtotal:subtotal.textContent
+                    }
+                }
+            )
+
+        );
+
+    }
+
+    function displayFeedback(text, error = false) {
+
+        feedback.textContent = text;
+
+        feedback.classList.toggle(
+            "is-error",
+            error
+        );
+
+    }
+
+    function beginLoading(button) {
+
+        submitting = true;
+
+        form.classList.add("v365-submitting");
+
+        form.setAttribute("aria-busy", "true");
+
+        actions.forEach(action => {
+
+            action.setAttribute(
+                "aria-disabled",
+                "true"
+            );
+
+        });
+
+        button.classList.add("is-loading");
+
+        const normal = button.querySelector(
+            ".v365-button-normal"
+        );
+
+        const loading = button.querySelector(
+            ".v365-button-loading"
+        );
+
+        normal.hidden = true;
+
+        loading.hidden = false;
+
+        displayFeedback(
+
+            button === cartButton
+
+                ? "Adding your selection to the shopping bag..."
+
+                : "Preparing your checkout..."
+
+        );
+
+        // Do not disable the native submit button.
+        // Django must receive its original action value.
+
+    }
+
+    function restoreControls() {
+
+        submitting = false;
+
+        form.classList.remove(
+            "v365-submitting"
+        );
+
+        form.removeAttribute("aria-busy");
+
+        actions.forEach(button => {
+
+            button.classList.remove(
+                "is-loading"
+            );
+
+            button.removeAttribute(
+                "aria-disabled"
+            );
+
+            button.querySelector(
+                ".v365-button-normal"
+            ).hidden = false;
+
+            button.querySelector(
+                ".v365-button-loading"
+            ).hidden = true;
+
+        });
+
+        displayFeedback("");
+
+        refreshPurchase();
+
+    }
+
+    form.addEventListener(
+        "submit",
+        event => {
+
+            if (event.defaultPrevented) {
+                return;
+            }
+
+            if (submitting) {
+
+                event.preventDefault();
+
+                return;
+
+            }
+
+            const button = event.submitter;
+
+            if (
+                !button ||
+                !actions.includes(button)
+            ) {
+
+                event.preventDefault();
+
+                displayFeedback(
+                    "Choose Add to Cart or Buy Now.",
+                    true
+                );
+
+                return;
+
+            }
+
+            const selected = selectedCombination();
+
+            const requested = Number(
+                get("selectedQuantity").value
+            );
+
+            if (
+                !selected ||
+                selected.stock <= 0 ||
+                !Number.isInteger(requested) ||
+                requested < 1 ||
+                requested > selected.stock ||
+                requested !== quantity ||
+                get("selectedColor").value !== selectedColor ||
+                get("selectedSize").value !== selectedSize ||
+                button.disabled
+            ) {
+
+                event.preventDefault();
+
+                displayFeedback(
+                    "Please check your colour, size and quantity.",
+                    true
+                );
+
+                return;
+
+            }
+
+            beginLoading(button);
+
+            // Recover if another controller cancels submission.
+
+            window.queueMicrotask(() => {
+
+                if (event.defaultPrevented) {
+
+                    restoreControls();
+
+                }
+
+            });
+
+        }
+    );
+
+    form.addEventListener(
+
+        "click",
+
+        event => {
+
+            if (
+                submitting &&
+                event.target.closest("button")
+            ) {
+
+                event.preventDefault();
+
+                event.stopImmediatePropagation();
+
+            }
+
+        },
+
+        true
+
+    );
+
+    document.addEventListener(
+        "vgb:quantity-updated",
+        refreshPurchase
+    );
+
+    document.addEventListener(
+        "vgb:selection-updated",
+        () => {
+
+            if (!submitting) {
+
+                displayFeedback("");
+
+                refreshPurchase();
+
+            }
+
+        }
+    );
+
+    window.addEventListener(
+        "pageshow",
+        () => {
+
+            restoreControls();
+
+        }
+    );
+
+    refreshPurchase();
+
+})();
+
+</script>

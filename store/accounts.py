@@ -583,3 +583,8 @@ urlpatterns = [
     ),
 
 ]
+
+# Customer password recovery
+from .password_reset import reset_patterns
+
+urlpatterns += reset_patterns

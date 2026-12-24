@@ -162,3 +162,13 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 SSLCOMMERZ_STORE_ID = config("SSLCOMMERZ_STORE_ID", default="")
 SSLCOMMERZ_STORE_PASS = config("SSLCOMMERZ_STORE_PASS", default="")
 SSLCOMMERZ_IS_SANDBOX = True
+
+# Phase 1.8 - Customer password recovery
+PASSWORD_RESET_TIMEOUT = 60 * 30
+
+CUSTOMER_RESET_ENABLED = not ON_RENDER
+
+if not ON_RENDER:
+    EMAIL_BACKEND = (
+        "django.core.mail.backends.console.EmailBackend"
+    )

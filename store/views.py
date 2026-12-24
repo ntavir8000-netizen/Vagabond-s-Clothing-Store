@@ -396,6 +396,34 @@ def checkout(request):
     delivery_area = "inside_dhaka"
     payment_method = "cod"
 
+    # Phase 1.7 - initial delivery details only
+
+    if request.method == "GET" and request.user.is_authenticated:
+
+        from .models import CustomerProfile
+
+        profile = CustomerProfile.objects.filter(
+            user=request.user
+        ).first()
+
+        if profile:
+
+            customer_name = (
+                profile.name or customer_name
+            )
+
+            phone = (
+                profile.phone or phone
+            )
+
+            address = (
+                profile.address or address
+            )
+
+            if profile.delivery_area in DELIVERY_FEES:
+
+                delivery_area = profile.delivery_area
+
     if request.method == "POST":
         customer_name = request.POST.get(
             "customer_name", ""

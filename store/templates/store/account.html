@@ -807,6 +807,18 @@
 
                     </form>
 
+                    
+                    {% url 'customer_reset' as recovery_url %}
+                    {% if not register and recovery_url %}
+                        <div style="text-align:right;margin-top:16px;">
+                            <a href="{{ recovery_url }}"
+                               style="color:#214637;font-size:13px;
+                                      font-weight:600;text-decoration:none;">
+                                Forgot your password?
+                            </a>
+                        </div>
+                    {% endif %}
+
                     <div class="switch-account">
 
                         {% if register %}

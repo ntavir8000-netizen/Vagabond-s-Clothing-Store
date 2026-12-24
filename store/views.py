@@ -338,6 +338,10 @@ def home(request):
         {
             "products": products,
             "storefront_gallery": storefront_gallery,
+            "storefront_cart_count": sum(
+                item["quantity"]
+                for item in request.session.get("cart", [])
+            ),
             "search_query": search_query,
             "categories": Product.CATEGORY_CHOICES,
             "selected_category": selected_category,

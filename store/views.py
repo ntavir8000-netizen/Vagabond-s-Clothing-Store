@@ -281,6 +281,143 @@ def build_storefront_gallery(products):
                     "size": "",
                 })
 
+
+        # VGB-PHASE-3-3
+        # Prepare colour-specific product information.
+
+        card_options = []
+
+        if variants:
+
+            grouped_colours = {}
+
+            for variant in variants:
+
+                if not variant.is_active:
+                    continue
+
+                if variant.stock <= 0 or product.stock <= 0:
+                    continue
+
+                colour = (variant.color or "").strip()
+                size = (variant.size or "").strip()
+
+                key = colour.casefold()
+
+                if key not in grouped_colours:
+
+                    grouped_colours[key] = {
+                        "color": colour or "Standard",
+                        "image": "",
+                        "sizes": [],
+                        "stock": 0,
+                        "low_stock": True,
+                        "shared_image": False,
+                    }
+
+                option = grouped_colours[key]
+
+                option["stock"] += variant.stock
+
+                if not variant.is_low_stock:
+                    option["low_stock"] = False
+
+                if size and size not in option["sizes"]:
+                    option["sizes"].append(size)
+
+                photo = image_url(variant.image)
+
+                if photo and not option["image"]:
+                    option["image"] = photo
+
+            card_options = list(grouped_colours.values())
+
+            # Reuse photography from another active size
+            # of the same colour when necessary.
+
+            for option in card_options:
+
+                if option["image"]:
+                    continue
+
+                for variant in variants:
+
+                    if not variant.is_active:
+                        continue
+
+                    variant_colour = (
+                        (variant.color or "").strip()
+                        or "Standard"
+                    )
+
+                    if (
+                        variant_colour.casefold()
+                        != option["color"].casefold()
+                    ):
+                        continue
+
+                    photo = image_url(variant.image)
+
+                    if photo:
+                        option["image"] = photo
+                        break
+
+            # Prefer an available colour with photography.
+
+            card_options.sort(
+                key=lambda option: not bool(option["image"])
+            )
+
+        elif product.stock > 0:
+
+            standard_sizes = list(dict.fromkeys(
+                value.strip()
+                for value in (product.sizes or "").split(",")
+                if value.strip()
+            ))
+
+            standard_colours = list(dict.fromkeys(
+                value.strip()
+                for value in (product.colors or "").split(",")
+                if value.strip()
+            ))
+
+            if not standard_colours:
+                standard_colours = ["Standard"]
+
+            for colour in standard_colours:
+
+                card_options.append({
+                    "color": colour,
+                    "image": main_image,
+                    "sizes": standard_sizes,
+                    "stock": product.stock,
+                    "low_stock": False,
+                    "shared_image": len(standard_colours) > 1,
+                })
+
+        product.card_options = card_options
+
+        product.card_default = (
+            card_options[0] if card_options else None
+        )
+
+        product.card_has_variants = bool(variants)
+
+        product.card_sold_out_image = main_image
+
+        if variants and not card_options:
+
+            product.card_sold_out_image = next(
+                (
+                    image_url(variant.image)
+                    for variant in variants
+                    if variant.is_active and variant.image
+                ),
+                main_image,
+            )
+
+
         if not product.storefront_available:
             continue
 

@@ -1046,6 +1046,32 @@ def sslcommerz_success(request):
     with transaction.atomic():
         locked_order = Order.objects.select_for_update().get(pk=order.pk)
 
+        # VGB_PAYMENT_GUARD_285
+        if (
+            locked_order.status == "cancelled"
+            or locked_order.payment_status not in {
+                "pending",
+                "paid",
+            }
+        ):
+
+            import logging
+
+            logging.getLogger(__name__).warning(
+                "Verified payment requires manual "
+                "reconciliation for order %s",
+                locked_order.pk,
+            )
+
+            return _payment_result(
+                request,
+                locked_order,
+                False,
+                "Your payment needs manual verification. "
+                "Please contact the store before placing "
+                "another order.",
+            )
+
         if locked_order.payment_status != "paid":
             locked_order.payment_status = "paid"
             locked_order.sslcommerz_val_id = val_id
@@ -1137,6 +1163,28 @@ def sslcommerz_ipn(request):
 
     with transaction.atomic():
         locked_order = Order.objects.select_for_update().get(pk=order.pk)
+
+        # VGB_PAYMENT_GUARD_285
+        if (
+            locked_order.status == "cancelled"
+            or locked_order.payment_status not in {
+                "pending",
+                "paid",
+            }
+        ):
+
+            import logging
+
+            logging.getLogger(__name__).warning(
+                "Verified IPN requires manual "
+                "reconciliation for order %s",
+                locked_order.pk,
+            )
+
+            return HttpResponse(
+                "Manual payment reconciliation required.",
+                status=409,
+            )
 
         if locked_order.payment_status != "paid":
             locked_order.payment_status = "paid"

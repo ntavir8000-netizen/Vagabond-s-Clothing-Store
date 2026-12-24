@@ -662,7 +662,1505 @@
 
         }
 
-    </style>
+    
+
+/* PHASE 2.10.2 - AI VARIANT SELECTION */
+
+.ai-variant-option {
+    width: 100%;
+    grid-column: 1 / -1;
+    min-width: 0;
+}
+
+.ai-variant-option label {
+    display: block;
+    color: #244332;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.ai-variant-select {
+    width: 100%;
+    min-height: 44px;
+    border: 1px solid #dce3d8;
+    border-radius: 9px;
+    padding: 11px 12px;
+    background: #fcfdfb;
+    color: #203b2c;
+    font-size: 13px;
+    cursor: pointer;
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease;
+}
+
+.ai-variant-select:focus {
+    outline: 2px solid transparent;
+    border-color: #356847;
+    box-shadow: 0 0 0 3px rgba(38,88,54,.10);
+}
+
+.ai-variant-feedback {
+    font-size: 12px;
+    color: #758174;
+    background: #f1f3ee;
+    padding: 10px 13px;
+    border-radius: 8px;
+    margin-top: 11px;
+    line-height: 1.5;
+}
+
+.ai-variant-feedback.available {
+    background: #e9f4eb;
+    color: #22633b;
+}
+
+.ai-variant-feedback.low {
+    background: #fcf0db;
+    color: #906113;
+}
+
+.ai-photo-notice {
+    font-size: 11px;
+    color: #906b43;
+    margin-top: 8px;
+    line-height: 1.5;
+}
+
+.ai-photo-frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #f2f0e9;
+}
+
+.ai-photo-frame .ai-product-photo {
+    display: block;
+    object-fit: contain;
+    object-position: center;
+    background: #f2f0e9;
+    transition: opacity .25s ease;
+}
+
+.ai-photo-frame [hidden],
+.ai-photo-notice[hidden] {
+    display: none !important;
+}
+
+.ai-photo-placeholder {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 42px;
+    color: #9ca697;
+}
+
+.ai-product-photo.ai-photo-reveal {
+    animation: aiPhotoReveal .35s ease;
+}
+
+@keyframes aiPhotoReveal {
+
+    from {
+        opacity: .15;
+        transform: scale(1.035);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 600px) {
+
+    .ai-variant-select {
+        font-size: 16px;
+        padding: 11px;
+    }
+
+    .ai-variant-feedback {
+        font-size: 12px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ai-product-photo {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
+
+
+
+/* PHASE 2.10.3 - PERSONAL SHOPPING BUDGET */
+
+.vgb-budget-card {
+    background: linear-gradient(
+        135deg,
+        #183b2d,
+        #285640
+    );
+    border-radius: 16px;
+    color: #ffffff;
+    padding: 24px;
+    margin: 22px 0;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 7px 20px rgba(27,61,42,.10);
+    animation: vgbBudgetReveal .4s ease both;
+}
+
+.vgb-budget-card::after {
+    content: "";
+    width: 190px;
+    height: 190px;
+    position: absolute;
+    top: -95px;
+    right: -65px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.vgb-budget-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 23px;
+    font-size: 10px;
+    letter-spacing: 1.8px;
+    font-weight: 600;
+    color: #e5d7bc;
+}
+
+.vgb-budget-status {
+    font-size: 11px;
+    color: #e5f4e8;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.12);
+    padding: 7px 12px;
+    border-radius: 25px;
+    letter-spacing: 0;
+    white-space: nowrap;
+}
+
+.vgb-budget-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(3, minmax(0,1fr));
+    gap: 17px;
+}
+
+.vgb-budget-grid > div {
+    min-width: 0;
+}
+
+.vgb-budget-grid small {
+    display: block;
+    font-size: 12px;
+    color: #c6d9cb;
+    margin-bottom: 7px;
+    line-height: 1.5;
+}
+
+.vgb-budget-grid strong {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: clamp(19px,3vw,27px);
+    font-weight: 400;
+    color: #ffffff;
+    overflow-wrap: anywhere;
+}
+
+.vgb-budget-grid .vgb-remaining strong {
+    color: #dcebbe;
+}
+
+.vgb-budget-track {
+    width: 100%;
+    height: 6px;
+    background: rgba(255,255,255,.17);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 23px;
+}
+
+.vgb-budget-fill {
+    max-width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    background: #d6c19a;
+    animation: vgbBudgetFill .65s ease both;
+    transform-origin: left;
+}
+
+.vgb-budget-note {
+    color: #c3d6c8;
+    margin: 15px 0 0;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+@keyframes vgbBudgetReveal {
+
+    from {
+        opacity: 0;
+        transform: translateY(9px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes vgbBudgetFill {
+
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
+}
+
+@media (max-width: 550px) {
+
+    .vgb-budget-card {
+        padding: 18px;
+    }
+
+    .vgb-budget-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+    }
+
+    .vgb-budget-grid .vgb-remaining {
+        grid-column: 1 / -1;
+        padding-top: 15px;
+        border-top: 1px solid rgba(255,255,255,.15);
+    }
+
+    .vgb-budget-grid strong {
+        font-size: 22px;
+    }
+
+    .vgb-budget-heading {
+        font-size: 9px;
+        letter-spacing: 1.1px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .vgb-budget-card,
+    .vgb-budget-fill {
+        animation: none;
+    }
+
+}
+
+</style>
+
+
+<!-- VGB-PREMIUM-STYLIST-2107 -->
+
+<style>
+
+:root {
+    --primary: #193e30;
+    --primary-hover: #24533f;
+    --background: #f7f5ef;
+    --text: #242923;
+    --muted: #647168;
+    --border: #e0e3da;
+    --light-green: #edf3ed;
+    --vgb-gold: #c5a572;
+    --vgb-paper: #fffdf9;
+    --vgb-shadow: 0 12px 35px rgba(25,62,48,.055);
+}
+
+html {
+    scroll-padding-bottom: 190px;
+}
+
+body {
+    background:
+        radial-gradient(
+            ellipse at 15% 0%,
+            #f0efe6 0%,
+            transparent 42%
+        ),
+        var(--background);
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+button,
+textarea,
+select {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+select:focus-visible {
+    outline: 3px solid #967541;
+    outline-offset: 4px;
+}
+
+.navbar {
+    background: rgba(255,253,249,.96);
+    border-bottom: 1px solid #e7e6dd;
+    padding-top: 19px;
+    padding-bottom: 19px;
+}
+
+.logo {
+    color: var(--primary);
+    font-family: Georgia, serif;
+    letter-spacing: -1.2px;
+}
+
+.nav-links a {
+    transition: color .2s ease;
+}
+
+.nav-links a:hover {
+    color: #84642f;
+}
+
+.container {
+    width: 100%;
+    max-width: 1000px;
+    padding: 32px 30px 45px;
+    margin: auto;
+}
+
+.top-row {
+    margin-bottom: 22px;
+    gap: 12px;
+}
+
+.assistant-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #315642;
+    font-size: 10px;
+    text-transform: uppercase;
+    font-weight: 650;
+    letter-spacing: 2.3px;
+}
+
+.assistant-label::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #387758;
+    box-shadow: 0 0 0 4px #e1ebe1;
+}
+
+.new-chat {
+    border: 1px solid #d4ddd2;
+    border-radius: 50px;
+    background: #fffdf9;
+    padding: 10px 17px;
+    font-size: 13px;
+    color: #193e30;
+    white-space: nowrap;
+    transition: .25s ease;
+}
+
+.new-chat:hover {
+    color: white;
+    background: #193e30;
+    transform: translateY(-2px);
+}
+
+
+/* WELCOME */
+
+.vgb-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    text-align: left;
+    background:
+        radial-gradient(
+            ellipse at 85% 5%,
+            rgba(117,153,111,.21),
+            transparent 60%
+        ),
+        linear-gradient(
+            120deg,
+            #102e24,
+            #1b4434 55%,
+            #27533f
+        );
+    padding: 55px 55px 48px;
+    border-radius: 26px;
+    color: #fffdf9;
+    box-shadow:
+        0 16px 45px rgba(25,62,48,.12);
+    margin: 0 0 35px;
+    animation: vgbEntrance .75s ease both;
+}
+
+.vgb-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 610px;
+}
+
+.vgb-eyebrow {
+    display: flex;
+    gap: 11px;
+    align-items: center;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2.8px;
+    color: #e7cfaa;
+}
+
+.vgb-eyebrow span {
+    width: 29px;
+    height: 1px;
+    background: #c5a572;
+}
+
+.vgb-hero h1 {
+    color: #fffdf9;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(42px,5.5vw,68px);
+    line-height: 1.09;
+    font-weight: 400;
+    letter-spacing: -2.5px;
+    margin: 22px 0 19px;
+    overflow-wrap: anywhere;
+}
+
+.vgb-hero h1 em {
+    color: #e4c99d;
+    font-weight: 400;
+}
+
+.vgb-hero p {
+    max-width: 455px;
+    margin: 0;
+    text-align: left;
+    color: #e1e9e2;
+    font-size: 15px;
+    line-height: 1.85;
+}
+
+.vgb-hero-detail {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 13px;
+    color: #e1e9e2;
+    font-size: 12px;
+}
+
+.vgb-hero-detail span {
+    color: #e3c38b;
+    font-size: 18px;
+}
+
+.vgb-hero-detail i {
+    width: 3px;
+    height: 3px;
+    background: #bcaa87;
+    border-radius: 50%;
+}
+
+.vgb-monogram {
+    position: absolute;
+    top: 48%;
+    right: 7%;
+    transform: translateY(-50%);
+    font-family: Georgia, serif;
+    line-height: 1;
+    font-size: 260px;
+    font-style: italic;
+    color: rgba(229,206,164,.09);
+    user-select: none;
+    pointer-events: none;
+}
+
+.vgb-orbit {
+    position: absolute;
+    border: 1px solid rgba(231,207,168,.17);
+    border-radius: 50%;
+    pointer-events: none;
+    width: 410px;
+    height: 410px;
+    right: -95px;
+    top: -40px;
+    animation: vgbFloat 12s ease-in-out infinite alternate;
+}
+
+.orbit-two {
+    width: 480px;
+    height: 480px;
+    right: -130px;
+    top: -75px;
+    animation-delay: -3s;
+}
+
+.orbit-three {
+    width: 550px;
+    height: 550px;
+    right: -165px;
+    top: -110px;
+    animation-delay: -6s;
+}
+
+
+/* OCCASION CARDS */
+
+.vgb-discover {
+    margin-bottom: 30px;
+}
+
+.vgb-discover-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: baseline;
+    margin-bottom: 15px;
+}
+
+.vgb-discover-heading h2 {
+    margin: 0;
+    color: var(--primary);
+    font-family: Georgia, serif;
+    font-weight: 400;
+    font-size: 26px;
+    letter-spacing: -.6px;
+}
+
+.vgb-discover-heading > span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.suggestions {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 13px;
+    margin: 0;
+}
+
+.suggestion {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #e1e4db;
+    background: #fffdf9;
+    min-width: 0;
+    border-radius: 17px;
+    padding: 20px;
+    transition:
+        transform .3s ease,
+        border-color .3s ease,
+        box-shadow .3s ease,
+        background .3s ease;
+    animation: vgbEntrance .6s ease backwards;
+}
+
+.suggestion:nth-child(2) {
+    animation-delay: .05s;
+}
+
+.suggestion:nth-child(3) {
+    animation-delay: .1s;
+}
+
+.suggestion:nth-child(4) {
+    animation-delay: .15s;
+}
+
+.suggestion:nth-child(5) {
+    animation-delay: .2s;
+}
+
+.suggestion:nth-child(6) {
+    animation-delay: .25s;
+}
+
+.suggestion:hover {
+    transform: translateY(-4px);
+    border-color: #92ac98;
+    box-shadow: 0 12px 25px rgba(25,62,48,.085);
+    background: #fff;
+}
+
+.vgb-number {
+    display: block;
+    color: #8c6c3b;
+    font-size: 11px;
+    letter-spacing: 1px;
+    font-weight: 600;
+    margin-bottom: 13px;
+}
+
+.suggestion strong {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.3;
+    letter-spacing: -.25px;
+    margin-bottom: 5px;
+}
+
+.vgb-description {
+    display: block;
+    font-size: 12px;
+    line-height: 1.55;
+    color: #68736a;
+}
+
+.vgb-arrow {
+    position: absolute;
+    right: 18px;
+    top: 14px;
+    font-size: 20px;
+    font-weight: 400;
+    color: #839689;
+    transition: .3s ease;
+}
+
+.suggestion:hover .vgb-arrow {
+    transform: translate(3px,-3px);
+    color: var(--primary);
+}
+
+
+/* CONVERSATION */
+
+.chat-area {
+    gap: 28px;
+}
+
+.message-row {
+    max-width: 85%;
+    scroll-margin-top: 25px;
+}
+
+.message-row:nth-last-child(-n+2) {
+    animation: vgbEntrance .4s ease both;
+}
+
+.sender {
+    color: #6b766d;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .35px;
+    margin-bottom: 8px;
+}
+
+.assistant .sender {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--primary);
+}
+
+.assistant .sender::before {
+    content: "\2726";
+    color: #a27f47;
+    font-size: 17px;
+}
+
+.bubble {
+    padding: 18px 23px;
+    border-radius: 21px;
+    font-size: 15px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.customer .bubble {
+    background: linear-gradient(
+        125deg,
+        #193e30,
+        #28533f
+    );
+    color: white;
+    border-radius: 21px 21px 5px 21px;
+    box-shadow: 0 6px 16px rgba(25,62,48,.08);
+}
+
+.assistant .bubble {
+    background: #fffdf9;
+    color: #25372c;
+    border: 1px solid #e0e5dc;
+    border-radius: 21px 21px 21px 5px;
+    box-shadow: 0 6px 20px rgba(25,62,48,.035);
+}
+
+.previous-products {
+    color: #62756b;
+    padding: 7px 5px;
+    font-size: 12px;
+}
+
+
+/* RECOMMENDATIONS */
+
+.recommendations {
+    position: relative;
+    background: #fffdf9;
+    padding: 29px;
+    margin: 30px 0 22px;
+    border: 1px solid #dee4da;
+    border-radius: 24px;
+    box-shadow: var(--vgb-shadow);
+    animation: vgbEntrance .55s ease both;
+}
+
+.recommendations h2 {
+    font-family: Georgia, serif;
+    color: var(--primary);
+    font-weight: 400;
+    font-size: 31px;
+    letter-spacing: -.7px;
+    margin-bottom: 5px;
+}
+
+.recommendations h2::before {
+    content: "CURATED FOR YOU";
+    display: block;
+    font-family: "Segoe UI",Arial,sans-serif;
+    font-size: 10px;
+    letter-spacing: 2.2px;
+    font-weight: 650;
+    color: #8c6c3b;
+    margin-bottom: 9px;
+}
+
+.recommendations-description {
+    color: #637269;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 9px;
+}
+
+.product-card {
+    padding: 25px 0;
+    gap: 25px;
+    align-items: flex-start;
+    border-bottom: 1px solid #e7e8e0;
+}
+
+.product-card > a {
+    flex-shrink: 0;
+}
+
+.product-information,
+.option,
+.product-options {
+    min-width: 0;
+}
+
+.product-information {
+    overflow-wrap: anywhere;
+}
+
+.ai-photo-frame {
+    border-radius: 16px;
+    background: #f3f1ea;
+    border: 1px solid #ebe9e1;
+    width: clamp(120px,18vw,190px);
+    aspect-ratio: 4/5;
+}
+
+.ai-photo-frame .ai-product-photo,
+.ai-photo-frame .ai-photo-placeholder {
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+}
+
+.ai-photo-frame .ai-product-photo {
+    object-fit: contain;
+    transition: transform .5s ease,opacity .3s ease;
+}
+
+.ai-photo-frame:hover .ai-product-photo {
+    transform: scale(1.06);
+}
+
+.ai-photo-placeholder {
+    font-family: Georgia,serif;
+    font-size: 45px;
+    font-style: italic;
+    color: #a6ac9e;
+}
+
+.product-name {
+    display: inline-block;
+    font-family: Georgia,serif;
+    font-size: 24px;
+    font-weight: 400;
+    color: #193e30;
+    letter-spacing: -.4px;
+    line-height: 1.35;
+}
+
+.product-price {
+    color: #24533f;
+    font-family: Georgia,serif;
+    font-size: 22px;
+    font-weight: 400;
+}
+
+.stock {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #edf5ed;
+    color: #245c3c;
+    padding: 5px 10px;
+    border-radius: 30px;
+    font-size: 11px;
+    margin: 7px 0;
+}
+
+.option label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #324a3d;
+}
+
+.option select {
+    width: 100%;
+    max-width: 100%;
+    border: 1px solid #d8e0d6;
+    border-radius: 11px;
+    background: #fff;
+    padding: 12px;
+    color: #263b2e;
+}
+
+.vgb-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 8px 0;
+}
+
+.vgb-choice {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    max-width: 100%;
+    min-width: 45px;
+    min-height: 43px;
+    padding: 10px 15px;
+    border: 1px solid #dce2d8;
+    border-radius: 11px;
+    background: #fff;
+    color: #344b3b;
+    font-size: 13px;
+    text-align: left;
+    transition: .23s ease;
+    overflow-wrap: anywhere;
+}
+
+.vgb-choice:hover {
+    border-color: #698873;
+    background: #f2f6ef;
+}
+
+.vgb-choice[aria-pressed="true"] {
+    background: #193e30;
+    border-color: #193e30;
+    color: white;
+    box-shadow: 0 4px 12px rgba(25,62,48,.11);
+}
+
+.vgb-choice[aria-pressed="true"]::after {
+    content: "\2713";
+    color: #e4cd9e;
+}
+
+.vgb-swatch {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 1px solid #cbd0c8;
+}
+
+.vgb-native-select {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    clip-path: inset(50%);
+    overflow: hidden;
+}
+
+.vgb-options:focus-within {
+    border-radius: 10px;
+}
+
+.ai-variant-feedback {
+    background: #edf5ed;
+    color: #28583f;
+    border: 1px solid #e1eddf;
+    padding: 10px 13px;
+    font-size: 12px;
+    border-radius: 10px;
+}
+
+.ai-photo-notice {
+    line-height: 1.5;
+}
+
+
+/* BUDGET */
+
+.vgb-budget-card {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            ellipse at 100% 0%,
+            #38644d,
+            transparent 65%
+        ),
+        linear-gradient(120deg,#123428,#214c39);
+    color: white;
+    border-radius: 20px;
+    padding: 27px;
+    margin: 26px 0;
+    box-shadow: 0 10px 26px rgba(25,62,48,.10);
+}
+
+.vgb-budget-heading {
+    color: #e6d3af;
+    font-size: 11px;
+    letter-spacing: 1.3px;
+}
+
+.vgb-budget-status {
+    border: 1px solid rgba(255,255,255,.19);
+    background: rgba(255,255,255,.10);
+    border-radius: 30px;
+}
+
+.vgb-budget-grid strong {
+    font-family: Georgia,serif;
+    font-weight: 400;
+    font-size: 27px;
+}
+
+.vgb-budget-track {
+    height: 7px;
+    background: rgba(255,255,255,.15);
+    border-radius: 50px;
+    overflow: hidden;
+}
+
+.vgb-budget-fill {
+    transform-origin: left;
+    background: linear-gradient(
+        90deg,
+        #d0ab6d,
+        #efd8ae
+    );
+    border-radius: 50px;
+    animation: vgbBudget 1.1s ease both;
+}
+
+.vgb-budget-note {
+    color: #d9e5db;
+    font-size: 11px;
+}
+
+.total-price {
+    font-family: Georgia,serif;
+    font-size: 24px;
+    color: var(--primary);
+}
+
+.recommendation-footer {
+    gap: 16px;
+}
+
+.purchase-buttons {
+    gap: 10px;
+}
+
+.add-cart,
+.buy-now,
+.send-button {
+    min-height: 47px;
+    padding: 13px 22px;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: .25s ease;
+}
+
+.add-cart {
+    border: 1px solid #193e30;
+    background: transparent;
+    color: #193e30;
+}
+
+.add-cart:hover {
+    background: #eef4ec;
+    transform: translateY(-2px);
+}
+
+.buy-now,
+.send-button {
+    color: #fff;
+    background: #193e30;
+    border: 1px solid #193e30;
+}
+
+.buy-now:hover,
+.send-button:hover {
+    background: #285840;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(25,62,48,.15);
+}
+
+
+/* COMPOSER */
+
+.composer {
+    position: sticky;
+    bottom: 14px;
+    bottom: max(14px,env(safe-area-inset-bottom));
+    z-index: 12;
+    background: rgba(255,253,249,.97);
+    backdrop-filter: blur(18px);
+    border: 1px solid #d9e0d4;
+    box-shadow:
+        0 14px 45px rgba(25,62,48,.10),
+        0 3px 8px rgba(25,62,48,.04);
+    padding: 17px 20px;
+    border-radius: 22px;
+    margin-top: 26px;
+    transition:
+        border-color .25s,
+        box-shadow .25s;
+}
+
+.composer:focus-within {
+    border-color: #72927b;
+    box-shadow: 0 12px 40px rgba(25,62,48,.13);
+}
+
+.composer textarea {
+    min-height: 48px;
+    max-height: 165px;
+    resize: none;
+    font-size: 15px;
+    line-height: 1.65;
+    padding: 4px;
+    overflow-y: auto;
+}
+
+.composer textarea::placeholder {
+    color: #7b877f;
+}
+
+.composer-footer {
+    margin-top: 10px;
+    align-items: center;
+}
+
+.character-count {
+    font-size: 11px;
+    color: #627069;
+}
+
+.send-button {
+    min-width: 110px;
+    border-radius: 40px;
+    padding: 11px 23px;
+}
+
+.send-button:disabled {
+    opacity: .6;
+    transform: none;
+    cursor: wait;
+}
+
+.typing.visible {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 19px;
+    border-radius: 18px;
+    background: #fffdf9;
+    border: 1px solid #e1e6dc;
+    max-width: fit-content;
+    animation: vgbEntrance .3s ease;
+    scroll-margin-bottom: 190px;
+}
+
+.dots span {
+    background: #427459;
+}
+
+.language-note {
+    margin-top: 25px;
+    color: #52695a;
+    font-size: 12px;
+    letter-spacing: .35px;
+}
+
+.privacy-note {
+    font-size: 11px;
+    line-height: 1.8;
+    color: #6f7a72;
+}
+
+.footer {
+    padding-top: 25px;
+    margin-top: 25px;
+    border-top: 1px solid #e3e5dc;
+}
+
+.error-box {
+    border-radius: 15px;
+    line-height: 1.7;
+    scroll-margin-bottom: 190px;
+}
+
+
+/* MOTION */
+
+@keyframes vgbEntrance {
+    from {
+        transform: translateY(12px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes vgbFloat {
+    from {
+        transform: translate(0,0);
+    }
+    to {
+        transform: translate(-13px,9px);
+    }
+}
+
+@keyframes vgbBudget {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
+    }
+}
+
+
+/* MOBILE */
+
+@media(max-width:760px) {
+
+    .container {
+        padding: 24px 18px 35px;
+    }
+
+    .suggestions {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .vgb-hero {
+        padding: 40px 29px;
+    }
+
+    .vgb-hero h1 {
+        font-size: 48px;
+    }
+
+    .vgb-monogram {
+        right: -3%;
+        font-size: 195px;
+    }
+
+    .vgb-discover-heading > span {
+        display: none;
+    }
+
+    .message-row {
+        max-width: 93%;
+    }
+
+    .recommendations {
+        padding: 20px;
+    }
+
+    .product-card {
+        gap: 16px;
+    }
+
+    .product-options {
+        flex-direction: column;
+    }
+
+    .recommendation-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .purchase-buttons {
+        display: flex;
+        width: 100%;
+    }
+
+    .purchase-buttons button {
+        flex: 1;
+        padding: 12px;
+    }
+}
+
+@media(max-width:520px) {
+
+    .container {
+        padding: 20px 13px 30px;
+    }
+
+    .navbar {
+        padding: 16px;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .assistant-label {
+        font-size: 9px;
+        letter-spacing: 1.2px;
+    }
+
+    .new-chat {
+        font-size: 11px;
+        padding: 9px 12px;
+    }
+
+    .vgb-hero {
+        padding: 32px 23px;
+        border-radius: 20px;
+        margin-bottom: 25px;
+    }
+
+    .vgb-eyebrow {
+        font-size: 9px;
+        letter-spacing: 1.7px;
+    }
+
+    .vgb-hero h1 {
+        font-size: clamp(34px,9vw,45px);
+        letter-spacing: -1.4px;
+        margin: 17px 0;
+    }
+
+    .vgb-hero p {
+        font-size: 14px;
+    }
+
+    .vgb-hero-detail {
+        font-size: 10px;
+        gap: 8px;
+        margin-top: 20px;
+    }
+
+    .vgb-monogram {
+        font-size: 145px;
+        opacity: .75;
+    }
+
+    .vgb-discover-heading h2 {
+        font-size: 23px;
+    }
+
+    .suggestions {
+        gap: 10px;
+    }
+
+    .suggestion {
+        padding: 15px 13px;
+        min-height: 130px;
+        border-radius: 15px;
+    }
+
+    .suggestion strong {
+        font-size: 17px;
+    }
+
+    .vgb-description {
+        font-size: 11px;
+    }
+
+    .vgb-arrow {
+        right: 12px;
+        top: 10px;
+        font-size: 17px;
+    }
+
+    .bubble {
+        font-size: 14px;
+        padding: 15px 17px;
+    }
+
+    .recommendations {
+        padding: 17px;
+        border-radius: 19px;
+    }
+
+    .recommendations h2 {
+        font-size: 26px;
+    }
+
+    .product-card {
+        gap: 13px;
+        padding: 20px 0;
+    }
+
+    .product-name {
+        font-size: 19px;
+    }
+
+    .product-price {
+        font-size: 19px;
+    }
+
+    .ai-photo-frame {
+        width: clamp(82px,25vw,120px);
+        border-radius: 12px;
+    }
+
+    .vgb-choice {
+        padding: 9px 11px;
+        min-height: 42px;
+        font-size: 12px;
+    }
+
+    .vgb-options {
+        gap: 6px;
+    }
+
+    .vgb-budget-card {
+        padding: 18px 15px;
+        border-radius: 16px;
+    }
+
+    .vgb-budget-grid {
+        gap: 10px;
+        grid-template-columns: repeat(3,minmax(0,1fr));
+    }
+
+    .vgb-budget-grid > div {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .vgb-budget-grid strong {
+        font-size: clamp(15px,4vw,20px);
+    }
+
+    .vgb-budget-grid span {
+        font-size: 10px;
+    }
+
+    .composer {
+        border-radius: 18px;
+        padding: 14px;
+        bottom: 9px;
+    }
+
+    .composer textarea {
+        font-size: 16px;
+        min-height: 47px;
+        max-height: 125px;
+    }
+
+    .send-button {
+        min-width: 94px;
+        min-height: 44px;
+    }
+
+    .add-cart,
+    .buy-now {
+        font-size: 13px;
+    }
+}
+
+@media(max-width:360px) {
+
+    .vgb-budget-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .product-card {
+        flex-direction: column;
+    }
+
+    .product-information {
+        width: 100%;
+    }
+
+    .ai-photo-frame {
+        width: 140px;
+    }
+
+    .purchase-buttons {
+        flex-direction: column;
+    }
+}
+
+@media(max-height:550px) {
+    .composer {
+        position: relative;
+        bottom: auto;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+</style>
 
 </head>
 
@@ -722,80 +2220,169 @@
 
         {% if not history %}
 
-            <section class="welcome">
+            
+<section class="welcome vgb-hero">
 
-                <div class="assistant-icon">
-                    V
-                </div>
+    <div class="vgb-orbit orbit-one"></div>
+    <div class="vgb-orbit orbit-two"></div>
+    <div class="vgb-orbit orbit-three"></div>
 
-                <h1>
-                    What are you
-                    <br>
-                    looking for?
-                </h1>
+    <div class="vgb-monogram" aria-hidden="true">
+        V
+    </div>
 
-                <p>
-                    Tell me about your occasion, your favourite
-                    colours, your budget or simply what you feel
-                    like wearing. I'll help you find something
-                    from our collection.
-                </p>
+    <div class="vgb-hero-content">
 
-            </section>
+        <div class="vgb-eyebrow">
+            <span></span>
+            YOUR PERSONAL STYLIST
+        </div>
 
-            <div class="suggestions">
+        <h1>
+            {% if user.is_authenticated and user.first_name %}
+                Hello, {{ user.first_name }}.
+                <br>
+                <em>Let's find your style.</em>
+            {% else %}
+                Let's find your
+                <br>
+                <em>signature style.</em>
+            {% endif %}
+        </h1>
 
-                <button
-                    type="button"
-                    class="suggestion"
-                    data-message="I need a casual outfit for university within 2500 taka."
-                >
+        <p>
+            Tell me where you're going, what you love
+            and how much you'd like to spend.
+            I'll find pieces from our collection
+            that work together.
+        </p>
 
-                    <strong>University outfit</strong>
+        <div class="vgb-hero-detail">
+            <span>&#10022;</span>
+            Personalised picks
+            <i></i>
+            Live inventory
+            <i></i>
+            Budget aware
+        </div>
 
-                    Something comfortable for everyday classes.
+    </div>
 
-                </button>
+</section>
 
-                <button
-                    type="button"
-                    class="suggestion"
-                    data-message="I am going to a birthday party. Suggest a stylish outfit within 3000 taka."
-                >
+<div class="vgb-discover">
 
-                    <strong>Birthday party</strong>
+    <div class="vgb-discover-heading">
 
-                    Help me find something stylish.
+        <h2>What are you dressing for?</h2>
 
-                </button>
+        <span>Choose a starting point</span>
 
-                <button
-                    type="button"
-                    class="suggestion"
-                    data-message="I need a smart and elegant outfit for a dinner date. I prefer dark colours."
-                >
+    </div>
 
-                    <strong>Dinner date</strong>
+    <div class="suggestions">
 
-                    Something elegant and simple.
+        <button type="button"
+            class="suggestion"
+            data-message="I need a comfortable and stylish outfit for university within 2500 taka.">
 
-                </button>
+            <span class="vgb-number">01</span>
 
-                <button
-                    type="button"
-                    class="suggestion"
-                    data-message="What can I buy within 1500 taka? Show me your best affordable options."
-                >
+            <strong>University</strong>
 
-                    <strong>Shopping on a budget</strong>
+            <span class="vgb-description">
+                Effortless everyday essentials
+            </span>
 
-                    Find something affordable for me.
+            <span class="vgb-arrow">&#8599;</span>
 
-                </button>
+        </button>
 
-            </div>
+        <button type="button"
+            class="suggestion"
+            data-message="Suggest a relaxed casual outfit for a weekend with friends.">
 
-        {% endif %}
+            <span class="vgb-number">02</span>
+
+            <strong>Casual day out</strong>
+
+            <span class="vgb-description">
+                Relaxed and comfortable
+            </span>
+
+            <span class="vgb-arrow">&#8599;</span>
+
+        </button>
+
+        <button type="button"
+            class="suggestion"
+            data-message="I need an elegant outfit for a dinner date. I prefer darker colours.">
+
+            <span class="vgb-number">03</span>
+
+            <strong>Dinner date</strong>
+
+            <span class="vgb-description">
+                Understated elegance
+            </span>
+
+            <span class="vgb-arrow">&#8599;</span>
+
+        </button>
+
+        <button type="button"
+            class="suggestion"
+            data-message="Help me find a smart and polished outfit for a formal occasion.">
+
+            <span class="vgb-number">04</span>
+
+            <strong>Formal wear</strong>
+
+            <span class="vgb-description">
+                Refined and polished
+            </span>
+
+            <span class="vgb-arrow">&#8599;</span>
+
+        </button>
+
+        <button type="button"
+            class="suggestion"
+            data-message="I am attending a birthday party. Suggest a stylish outfit within 3000 taka.">
+
+            <span class="vgb-number">05</span>
+
+            <strong>Celebrations</strong>
+
+            <span class="vgb-description">
+                Something memorable
+            </span>
+
+            <span class="vgb-arrow">&#8599;</span>
+
+        </button>
+
+        <button type="button"
+            class="suggestion"
+            data-message="What can I buy within 1500 taka? Show me your best affordable options.">
+
+            <span class="vgb-number">06</span>
+
+            <strong>On a budget</strong>
+
+            <span class="vgb-description">
+                Make every taka count
+            </span>
+
+            <span class="vgb-arrow">&#8599;</span>
+
+        </button>
+
+    </div>
+
+</div>
+
+{% endif %}
 
         <section
             class="chat-area"
@@ -875,8 +2462,17 @@
 
                 <p class="recommendations-description">
 
-                    Choose your preferred size and colour
-                    before purchasing your recommended items.
+                    {% if preferences_matched %}
+
+                        We've selected your preferred options.
+                        You can change them before checkout.
+
+                    {% else %}
+
+                        Review your recommended items and
+                        choose any remaining options.
+
+                    {% endif %}
 
                 </p>
 
@@ -884,25 +2480,35 @@
 
                     {% with product=card.product %}
 
-                        <div class="product-card">
+                        <div class="product-card"
+                             data-ai-product="{{ product.pk }}">
 
                             <a href="{% url 'product_detail' product.pk %}">
 
-                                {% if product.image %}
+                                
+                                
+                                <div class="ai-photo-frame">
 
                                     <img
-                                        class="product-image"
-                                        src="{{ product.image.url }}"
+                                        class="product-image ai-product-photo"
+                                        {% if card.display_image %}
+                                            src="{{ card.display_image }}"
+                                        {% else %}
+                                            hidden
+                                        {% endif %}
+                                        data-original="{{ card.display_image }}"
                                         alt="{{ product.name }}"
+                                        data-product-name="{{ product.name }}"
                                     >
 
-                                {% else %}
-
-                                    <div class="image-placeholder">
-                                        No image
+                                    <div
+                                        class="image-placeholder ai-photo-placeholder"
+                                        {% if card.display_image %}hidden{% endif %}
+                                    >
+                                        V
                                     </div>
 
-                                {% endif %}
+                                </div>
 
                             </a>
 
@@ -927,7 +2533,70 @@
 
                                 <div class="product-options">
 
-                                    {% if card.sizes %}
+                                    
+                                    {% if card.has_variants %}
+
+                                        <div class="option ai-variant-option">
+
+                                            <label
+                                                for="variant_{{ product.pk }}"
+                                            >
+                                                Size &amp; Colour
+                                            </label>
+
+                                            <select
+                                                name="variant_{{ product.pk }}"
+                                                id="variant_{{ product.pk }}"
+                                                class="ai-variant-select"
+                                                required
+                                            >
+
+                                                <option value="">
+                                                    Choose an available option
+                                                </option>
+
+                                                {% for variant in card.variants %}
+
+                                                    <option
+                                                        value="{{ variant.sku }}"
+                                                        {% if variant.sku == card.preferred.sku %}selected{% endif %}
+                                                        data-image="{% if variant.matching_photo %}{{ variant.image }}{% endif %}"
+                                                        data-size="{{ variant.size }}"
+                                                        data-color="{{ variant.color }}"
+                                                        data-stock="{{ variant.stock }}"
+                                                        data-low="{{ variant.low_stock|yesno:'1,0' }}"
+                                                        data-photo="{{ variant.matching_photo|yesno:'1,0' }}"
+                                                    >
+                                                        {{ variant.color }}
+                                                        /
+                                                        {{ variant.size }}
+                                                        &mdash;
+                                                        {{ variant.stock }} available
+                                                    </option>
+
+                                                {% endfor %}
+
+                                            </select>
+
+                                            <div
+                                                class="ai-variant-feedback"
+                                                aria-live="polite"
+                                            >
+                                                Select your preferred combination.
+                                            </div>
+
+                                            <div
+                                                class="ai-photo-notice"
+                                                hidden
+                                            >
+                                                Showing the main product image.
+                                            </div>
+
+                                        </div>
+
+                                    {% else %}
+
+{% if card.sizes %}
 
                                         <div class="option">
 
@@ -947,7 +2616,8 @@
 
                                                 {% for size in card.sizes %}
 
-                                                    <option value="{{ size }}">
+                                                    <option value="{{ size }}"
+                                                        {% if size == card.preferred.size %}selected{% endif %}>
                                                         {{ size }}
                                                     </option>
 
@@ -979,7 +2649,8 @@
 
                                                 {% for color in card.colors %}
 
-                                                    <option value="{{ color }}">
+                                                    <option value="{{ color }}"
+                                                        {% if color == card.preferred.color %}selected{% endif %}>
                                                         {{ color }}
                                                     </option>
 
@@ -991,6 +2662,9 @@
 
                                     {% endif %}
 
+                                    {% endif %}
+
+
                                 </div>
 
                             </div>
@@ -1001,7 +2675,80 @@
 
                 {% endfor %}
 
-                <div class="recommendation-footer">
+                
+
+                {% if customer_budget != None %}
+
+                    <section class="vgb-budget-card">
+
+                        <div class="vgb-budget-heading">
+
+                            <span>YOUR OUTFIT BUDGET</span>
+
+                            <span class="vgb-budget-status">
+                                Within budget
+                            </span>
+
+                        </div>
+
+                        <div class="vgb-budget-grid">
+
+                            <div>
+
+                                <small>Your budget</small>
+
+                                <strong>
+                                    &#2547;{{ customer_budget|floatformat:2 }}
+                                </strong>
+
+                            </div>
+
+                            <div>
+
+                                <small>Outfit total</small>
+
+                                <strong>
+                                    &#2547;{{ total|floatformat:2 }}
+                                </strong>
+
+                            </div>
+
+                            <div class="vgb-remaining">
+
+                                <small>Remaining budget</small>
+
+                                <strong>
+                                    &#2547;{{ remaining_budget|floatformat:2 }}
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                        {% if customer_budget > 0 %}
+
+                            <div class="vgb-budget-track">
+
+                                <div
+                                    class="vgb-budget-fill"
+                                    style="width:{% widthratio total customer_budget 100 %}%"
+                                ></div>
+
+                            </div>
+
+                        {% endif %}
+
+                        <p class="vgb-budget-note">
+                            Based on current product prices.
+                            Delivery charges are excluded.
+                        </p>
+
+                    </section>
+
+                {% endif %}
+
+
+<div class="recommendation-footer">
 
                     <div>
 
@@ -1055,7 +2802,7 @@
 
             </div>
 
-            Checking our collection...
+            Finding pieces for you...
 
         </div>
 
@@ -1071,7 +2818,7 @@
                 name="message"
                 id="messageInput"
                 maxlength="1000"
-                rows="4"
+                rows="2"
                 required
                 dir="auto"
                 aria-label="Message the shopping assistant"
@@ -1301,6 +3048,635 @@
         {% endif %}
 
     </script>
+
+
+
+<script>
+
+(function () {
+
+    const selectors = document.querySelectorAll(
+        ".ai-variant-select"
+    );
+
+    selectors.forEach(select => {
+
+        const card = select.closest(
+            ".product-card"
+        );
+
+        if (!card) {
+            return;
+        }
+
+        const image = card.querySelector(
+            ".ai-product-photo"
+        );
+
+        const placeholder = card.querySelector(
+            ".ai-photo-placeholder"
+        );
+
+        const feedback = card.querySelector(
+            ".ai-variant-feedback"
+        );
+
+        const notice = card.querySelector(
+            ".ai-photo-notice"
+        );
+
+        const stockLabel = card.querySelector(
+            ".stock"
+        );
+
+        if (!image || !feedback) {
+            return;
+        }
+
+        let requestNumber = 0;
+
+        function switchPhoto(url, description) {
+
+            const currentRequest = ++requestNumber;
+
+            if (!url) {
+
+                image.hidden = true;
+
+                if (placeholder) {
+                    placeholder.hidden = false;
+                }
+
+                return;
+
+            }
+
+            const preload = new Image();
+
+            preload.onload = function () {
+
+                if (currentRequest !== requestNumber) {
+                    return;
+                }
+
+                image.src = url;
+
+                image.alt = description;
+
+                image.hidden = false;
+
+                if (placeholder) {
+                    placeholder.hidden = true;
+                }
+
+                image.classList.remove(
+                    "ai-photo-reveal"
+                );
+
+                void image.offsetWidth;
+
+                image.classList.add(
+                    "ai-photo-reveal"
+                );
+
+            };
+
+            preload.onerror = function () {
+
+                if (currentRequest !== requestNumber) {
+                    return;
+                }
+
+                image.hidden = true;
+
+                if (placeholder) {
+                    placeholder.hidden = false;
+                }
+
+                if (notice) {
+
+                    notice.hidden = false;
+
+                    notice.textContent =
+                        "Product photograph unavailable.";
+
+                }
+
+            };
+
+            preload.src = url;
+        }
+
+        function refreshSelection() {
+
+            const option =
+                select.options[select.selectedIndex];
+
+            const original =
+                image.dataset.original || "";
+
+            const productName =
+                image.dataset.productName || "";
+
+            if (notice) {
+                notice.hidden = true;
+            }
+
+            if (!option || !option.value) {
+
+                feedback.className =
+                    "ai-variant-feedback";
+
+                feedback.textContent =
+                    "Select your preferred combination.";
+
+                if (stockLabel) {
+                    stockLabel.textContent = "In stock";
+                }
+
+                switchPhoto(
+                    original,
+                    productName
+                );
+
+                return;
+            }
+
+            const stock = Number(
+                option.dataset.stock
+            );
+
+            const size = option.dataset.size;
+
+            const color = option.dataset.color;
+
+            const low =
+                option.dataset.low === "1";
+
+            feedback.className =
+                "ai-variant-feedback " +
+                (low ? "low" : "available");
+
+            feedback.textContent =
+                color + " / " + size +
+                " - " + stock +
+                (low ? " remaining" : " available");
+
+            if (stockLabel) {
+
+                stockLabel.textContent =
+                    low ? "Low stock" : "In stock";
+
+            }
+
+            if (
+                notice &&
+                option.dataset.photo !== "1"
+            ) {
+
+                notice.hidden = false;
+
+                notice.textContent =
+                    "A matching photograph is not available yet.";
+
+            }
+
+            switchPhoto(
+                option.dataset.image || "",
+                option.dataset.photo === "1"
+                    ? productName + " - " + color
+                    : productName
+            );
+        }
+
+        select.addEventListener(
+            "change",
+            refreshSelection
+        );
+
+        // Preserve the validated customer preference.
+        // Unmatched selections remain customer-controlled.
+
+        refreshSelection();
+
+    });
+
+})();
+
+</script>
+
+
+<script>
+
+(function () {
+
+    "use strict";
+
+    const composer = document.getElementById("chatForm");
+
+    const input = document.getElementById("messageInput");
+
+    const reset = document.querySelector(".new-chat");
+
+    const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+
+    /* Automatically resize the message field. */
+
+    if (input && composer) {
+
+        function resizeComposer() {
+
+            input.style.height = "auto";
+
+            const limit = parseFloat(
+                window.getComputedStyle(input).maxHeight
+            ) || 165;
+
+            input.style.height = Math.min(
+                input.scrollHeight + 2,
+                limit
+            ) + "px";
+
+            input.style.overflowY = (
+                input.scrollHeight > limit
+                ? "auto"
+                : "hidden"
+            );
+        }
+
+        input.addEventListener(
+            "input",
+            resizeComposer
+        );
+
+        window.addEventListener(
+            "resize",
+            resizeComposer
+        );
+
+        window.addEventListener(
+            "pageshow",
+            resizeComposer
+        );
+
+        document.querySelectorAll(
+            ".suggestion"
+        ).forEach(function (button) {
+
+            button.addEventListener(
+                "click",
+                function () {
+
+                    requestAnimationFrame(
+                        resizeComposer
+                    );
+                }
+            );
+        });
+
+        resizeComposer();
+    }
+
+
+    /* Confirm before clearing conversation history. */
+
+    if (reset && reset.form) {
+
+        reset.form.addEventListener(
+            "submit",
+            function (event) {
+
+                const approved = window.confirm(
+                    "Start a new styling conversation? " +
+                    "Your current chat will be cleared."
+                );
+
+                if (!approved) {
+                    event.preventDefault();
+                }
+            }
+        );
+    }
+
+
+    /* Colour swatches. */
+
+    const colourMap = {
+
+        black: "#202020",
+        white: "#ffffff",
+        red: "#a92d32",
+        blue: "#3568a5",
+        green: "#3e7150",
+        yellow: "#dfb93b",
+        pink: "#e3a4b8",
+        brown: "#80583f",
+
+        grey: "#9b9e9e",
+        gray: "#9b9e9e",
+
+        navy: "#203653",
+        "navy blue": "#203653",
+
+        beige: "#dfd1b8",
+        cream: "#f6eedb",
+        ivory: "#f7f4e9",
+
+        maroon: "#762837",
+        purple: "#745185",
+        orange: "#d98232",
+
+        olive: "#727749",
+        khaki: "#b5a584",
+        charcoal: "#414644",
+        burgundy: "#6e2336",
+
+        "sky blue": "#90c3e2",
+        "light blue": "#a7cce4",
+        "dark blue": "#263f66",
+
+        mustard: "#bb9224",
+        lavender: "#b4a0cf"
+    };
+
+
+    /* Use original Django form selects as the source of truth. */
+
+    document.querySelectorAll(
+        ".recommendations .option select"
+    ).forEach(function (select) {
+
+        const options = Array.from(
+            select.options
+        ).filter(function (option) {
+
+            return option.value && !option.disabled;
+
+        });
+
+        if (!options.length || options.length > 12) {
+            return;
+        }
+
+        const wrapper = document.createElement("div");
+
+        wrapper.className = "vgb-options";
+
+        wrapper.setAttribute("role", "group");
+
+        const label = select.closest(
+            ".option"
+        ).querySelector("label");
+
+        wrapper.setAttribute(
+            "aria-label",
+            label ? label.textContent.trim() : "Available options"
+        );
+
+        const buttons = [];
+
+        options.forEach(function (option) {
+
+            const button = document.createElement("button");
+
+            button.type = "button";
+
+            button.className = "vgb-choice";
+
+            const isVariant = select.classList.contains(
+                "ai-variant-select"
+            );
+
+            const isColour = select.name.startsWith(
+                "color_"
+            );
+
+            const colour = isVariant
+                ? option.dataset.color
+                : isColour
+                    ? option.value
+                    : "";
+
+            const colourKey = (
+                colour || ""
+            ).trim().toLowerCase();
+
+            if (
+                Object.prototype.hasOwnProperty.call(
+                    colourMap,
+                    colourKey
+                )
+            ) {
+
+                const swatch = document.createElement(
+                    "span"
+                );
+
+                swatch.className = "vgb-swatch";
+
+                swatch.style.backgroundColor = (
+                    colourMap[colourKey]
+                );
+
+                swatch.setAttribute(
+                    "aria-hidden",
+                    "true"
+                );
+
+                button.appendChild(swatch);
+            }
+
+            const text = document.createElement("span");
+
+            if (isVariant) {
+
+                text.textContent = [
+                    option.dataset.color,
+                    option.dataset.size
+                ].filter(Boolean).join(" / ");
+
+                button.title = (
+                    option.dataset.stock || "0"
+                ) + " available";
+
+            } else {
+
+                text.textContent = option.textContent.trim();
+
+            }
+
+            if (!text.textContent) {
+                text.textContent = option.textContent.trim();
+            }
+
+            button.appendChild(text);
+
+            button.setAttribute(
+                "aria-pressed",
+                String(select.value === option.value)
+            );
+
+            button.addEventListener(
+                "click",
+                function () {
+
+                    if (select.disabled || option.disabled) {
+                        return;
+                    }
+
+                    select.value = option.value;
+
+                    select.dispatchEvent(
+                        new Event("input", {
+                            bubbles: true
+                        })
+                    );
+
+                    select.dispatchEvent(
+                        new Event("change", {
+                            bubbles: true
+                        })
+                    );
+
+                    wrapper.removeAttribute("data-invalid");
+                }
+            );
+
+            wrapper.appendChild(button);
+
+            buttons.push({
+                button: button,
+                option: option
+            });
+        });
+
+        function syncButtons() {
+
+            buttons.forEach(function (entry) {
+
+                entry.button.setAttribute(
+                    "aria-pressed",
+                    String(
+                        select.value === entry.option.value
+                    )
+                );
+
+                entry.button.disabled = (
+                    select.disabled ||
+                    entry.option.disabled
+                );
+            });
+        }
+
+        select.addEventListener(
+            "change",
+            syncButtons
+        );
+
+        select.addEventListener(
+            "invalid",
+            function (event) {
+
+                event.preventDefault();
+
+                wrapper.setAttribute(
+                    "data-invalid",
+                    "true"
+                );
+
+                let notice = wrapper.nextElementSibling;
+
+                if (
+                    !notice ||
+                    !notice.classList.contains("vgb-validation")
+                ) {
+
+                    notice = document.createElement("div");
+
+                    notice.className = "vgb-validation";
+
+                    notice.setAttribute(
+                        "role",
+                        "alert"
+                    );
+
+                    notice.style.color = "#a43c32";
+                    notice.style.fontSize = "12px";
+                    notice.style.marginTop = "5px";
+
+                    notice.textContent = (
+                        "Please select an available option."
+                    );
+
+                    wrapper.insertAdjacentElement(
+                        "afterend",
+                        notice
+                    );
+                }
+
+                const firstInvalid = select.form.querySelector(
+                    "select:invalid"
+                );
+
+                if (firstInvalid === select) {
+
+                    buttons[0].button.focus();
+
+                    wrapper.scrollIntoView({
+                        behavior: reduceMotion ? "auto" : "smooth",
+                        block: "center"
+                    });
+                }
+            }
+        );
+
+        select.addEventListener(
+            "change",
+            function () {
+
+                if (select.validity.valid) {
+
+                    const notice = wrapper.nextElementSibling;
+
+                    if (
+                        notice &&
+                        notice.classList.contains("vgb-validation")
+                    ) {
+                        notice.remove();
+                    }
+                }
+            }
+        );
+
+        select.insertAdjacentElement(
+            "afterend",
+            wrapper
+        );
+
+        select.classList.add("vgb-native-select");
+
+        select.tabIndex = -1;
+
+        select.setAttribute(
+            "aria-hidden",
+            "true"
+        );
+
+        syncButtons();
+
+        window.addEventListener(
+            "pageshow",
+            syncButtons
+        );
+
+    });
+
+})();
+
+</script>
 
 </body>
 

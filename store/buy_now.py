@@ -12,6 +12,8 @@ from django.views.decorators.http import (
 )
 
 from .models import Product
+
+from .ai_catalogue import resolve_ai_selection
 from .outfits import (
     OUTFIT_SIGNATURE_SALT,
     OUTFIT_EXPIRY_SECONDS,
@@ -132,40 +134,25 @@ def buy_now(request):
                 "Please review your recommendations again.",
             )
 
-        selected_size = request.POST.get(
-            f"size_{product_id}",
-            "",
-        ).strip()
+        selection = resolve_ai_selection(
+            product,
+            request.POST,
+        )
 
-        selected_color = request.POST.get(
-            f"color_{product_id}",
-            "",
-        ).strip()
-
-        available_sizes = options(product.sizes)
-
-        available_colors = options(product.colors)
-
-        if selected_size not in (available_sizes or [""]):
+        if not selection:
 
             return buy_now_error(
                 request,
-                f"Please select a valid size for {product.name}.",
+                (
+                    f"The selected option for {product.name} "
+                    "is unavailable. Please choose another "
+                    "available option."
+                ),
             )
 
-        if selected_color not in (available_colors or [""]):
+        selected_size = selection["size"]
 
-            return buy_now_error(
-                request,
-                f"Please select a valid colour for {product.name}.",
-            )
-
-        if product.stock < 1:
-
-            return buy_now_error(
-                request,
-                f"{product.name} is currently out of stock.",
-            )
+        selected_color = selection["color"]
 
         direct_items.append(
             {

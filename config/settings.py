@@ -172,3 +172,24 @@ if not ON_RENDER:
     EMAIL_BACKEND = (
         "django.core.mail.backends.console.EmailBackend"
     )
+
+
+# ==========================================================
+# PHASE 2.11.4.2 - PRODUCTION SECURITY
+# ==========================================================
+
+if ON_RENDER:
+
+    # Initial HSTS rollout for one hour.
+    SECURE_HSTS_SECONDS = 3600
+
+    # Keep broader HSTS policies disabled during testing.
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = False
+    SECURE_HSTS_PRELOAD = False
+
+    # HTTPS redirects are handled by Render.
+
+    MIDDLEWARE = [
+        "config.security_middleware.BrowserPermissionsMiddleware",
+        *MIDDLEWARE,
+    ]

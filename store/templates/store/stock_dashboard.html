@@ -1,546 +1,905 @@
 {% extends "admin/index.html" %}
 {% load stock_alerts %}
 
-
 {% block coltype %}colM{% endblock %}
-
 
 {% block sidebar %}{% endblock %}
 
-
 {% block extrastyle %}
 
-    {{ block.super }}
-
-    <style>
-
-        /* Main dashboard layout */
-
-        body.dashboard #content {
-            width: auto;
-            max-width: 1100px;
-            margin-right: 0;
-            box-sizing: border-box;
-        }
-
-        body.dashboard #content-main {
-            width: 100%;
-            float: none;
-        }
-
-        body.dashboard #content-related {
-            display: none;
-        }
-
-        body.dashboard .module {
-            margin-bottom: 24px;
-        }
-
-        /* Inventory notification panel */
-
-        .inventory-panel {
-            width: 100%;
-            margin: 0 0 24px 0;
-            background: var(--body-bg);
-            border: 1px solid var(--hairline-color);
-            border-radius: 10px;
-            overflow: hidden;
-            box-sizing: border-box;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
-        }
-
-        .inventory-panel * {
-            box-sizing: border-box;
-        }
-
-        .inventory-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            padding: 15px 18px;
-            background: var(--primary);
-            color: #ffffff;
-        }
-
-        .inventory-title {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 15px;
-            font-weight: 600;
-            color: #ffffff;
-        }
-
-        .inventory-icon {
-            font-size: 18px;
-            line-height: 1;
-        }
-
-        .inventory-count {
-            background: rgba(255, 255, 255, 0.2);
-            color: #ffffff;
-            border-radius: 20px;
-            padding: 4px 12px;
-            font-size: 12px;
-            font-weight: 600;
-            white-space: nowrap;
-        }
-
-        .inventory-description {
-            padding: 12px 18px;
-            font-size: 13px;
-            line-height: 1.6;
-            color: var(--body-quiet-color);
-            background: var(--darkened-bg);
-            border-bottom: 1px solid var(--hairline-color);
-        }
-
-        /* Inventory table layout */
-
-        .inventory-grid {
-            display: grid;
-            grid-template-columns:
-                minmax(0, 1fr)
-                140px
-                150px
-                100px;
-            align-items: center;
-            gap: 16px;
-            padding: 15px 18px;
-        }
-
-        .inventory-column-header {
-            background: var(--darkened-bg);
-            border-bottom: 1px solid var(--hairline-color);
-            color: var(--body-quiet-color);
-            font-size: 11px;
-            font-weight: 600;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-        }
-
-        .inventory-column-header > div {
-            white-space: nowrap;
-            word-break: normal;
-            overflow-wrap: normal;
-        }
-
-        .inventory-product-row {
-            border-bottom: 1px solid var(--hairline-color);
-            transition: background 0.2s;
-        }
-
-        .inventory-product-row:last-child {
-            border-bottom: none;
-        }
-
-        .inventory-product-row:hover {
-            background: var(--darkened-bg);
-        }
-
-        .inventory-product {
-            min-width: 0;
-            font-size: 14px;
-            font-weight: 600;
-            overflow-wrap: anywhere;
-        }
-
-        .inventory-product a {
-            color: var(--link-fg);
-            text-decoration: none;
-        }
-
-        .inventory-product a:hover {
-            text-decoration: underline;
-        }
-
-        .inventory-quantity {
-            display: flex;
-            align-items: baseline;
-            gap: 5px;
-            white-space: nowrap;
-        }
-
-        .inventory-number {
-            font-size: 17px;
-            font-weight: 700;
-            color: var(--body-fg);
-        }
-
-        .inventory-unit {
-            font-size: 12px;
-            color: var(--body-quiet-color);
-        }
-
-        /* Stock status badges */
-
-        .inventory-badge {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 7px;
-            padding: 6px 11px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 600;
-            white-space: nowrap;
-            line-height: 1.3;
-        }
-
-        .inventory-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            display: inline-block;
-            flex-shrink: 0;
-        }
-
-        .inventory-low {
-            background: #fff4ce;
-            color: #805b00;
-        }
-
-        .inventory-low .inventory-dot {
-            background: #d6a000;
-        }
-
-        .inventory-critical {
-            background: #ffead9;
-            color: #a64000;
-        }
-
-        .inventory-critical .inventory-dot {
-            background: #ed7100;
-        }
-
-        .inventory-empty {
-            background: #fde4e4;
-            color: #b42323;
-        }
-
-        .inventory-empty .inventory-dot {
-            background: #dc2626;
-        }
-
-        /* Restock button */
-
-        .inventory-panel .inventory-restock {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            background: #417690;
-            color: #ffffff;
-            border-radius: 6px;
-            padding: 8px 16px;
-            font-size: 12px;
-            font-weight: 600;
-            text-decoration: none;
-            white-space: nowrap;
-            transition: background 0.2s;
-        }
-
-        .inventory-panel .inventory-restock:hover {
-            background: #2f586d;
-            color: #ffffff;
-            text-decoration: none;
-        }
-
-        .inventory-panel .inventory-restock:focus-visible {
-            outline: 3px solid #d6a000;
-            outline-offset: 3px;
-        }
-
-        .inventory-body {
-            max-height: 350px;
-            overflow-y: auto;
-        }
-
-        /* Inventory footer */
-
-        .inventory-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            padding: 12px 18px;
-            background: var(--darkened-bg);
-            border-top: 1px solid var(--hairline-color);
-            color: var(--body-quiet-color);
-            font-size: 12px;
-        }
-
-        .inventory-footer a {
-            color: var(--link-fg);
-            font-weight: 600;
-            text-decoration: none;
-        }
-
-        .inventory-footer a:hover {
-            text-decoration: underline;
-        }
-
-        .inventory-mobile-label {
-            display: none;
-        }
-
-        /* Mobile responsiveness */
-
-        @media (max-width: 767px) {
-
-            body.dashboard #content {
-                max-width: 100%;
-                width: auto;
-                margin-right: 0;
-            }
-
-            .inventory-panel {
-                max-width: 100%;
-                margin-bottom: 20px;
-            }
-
-            .inventory-header {
-                padding: 14px;
-            }
-
-            .inventory-title {
-                font-size: 14px;
-            }
-
-            .inventory-description {
-                padding: 12px 14px;
-                font-size: 12px;
-            }
-
-            .inventory-column-header {
-                display: none;
-            }
-
-            .inventory-product-row {
-                grid-template-columns: 1fr auto;
-                gap: 12px;
-                padding: 16px 14px;
-            }
-
-            .inventory-product {
-                grid-column: 1 / -1;
-                font-size: 15px;
-            }
-
-            .inventory-quantity {
-                grid-column: 1;
-            }
-
-            .inventory-status {
-                grid-column: 2;
-                justify-self: end;
-            }
-
-            .inventory-action {
-                grid-column: 1 / -1;
-            }
-
-            .inventory-panel .inventory-restock {
-                width: 100%;
-                padding: 10px;
-            }
-
-            .inventory-mobile-label {
-                display: inline;
-                font-size: 12px;
-                color: var(--body-quiet-color);
-            }
-
-            .inventory-footer {
-                padding: 12px 14px;
-            }
-
-        }
-
-    </style>
+{{ block.super }}
+
+<style>
+
+body.dashboard {
+    --vg-green: #193e30;
+    --vg-green-light: #285742;
+    --vg-ivory: #f6f5ef;
+    --vg-border: #e2e7df;
+    --vg-ink: #25382e;
+    --vg-muted: #69786e;
+    background: var(--vg-ivory);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body.dashboard #header {
+    background: #183b2e;
+    padding: 19px 38px;
+    color: #ffffff;
+}
+
+body.dashboard #branding a,
+body.dashboard #branding #site-name {
+    font-family: Georgia, serif;
+    color: #f4e9d7;
+    font-size: 25px;
+    font-weight: normal;
+    letter-spacing: -.5px;
+}
+
+body.dashboard #user-tools,
+body.dashboard #user-tools a,
+body.dashboard #logout-form button {
+    color: #ffffff;
+}
+
+body.dashboard #content {
+    width: auto;
+    max-width: 1320px;
+    box-sizing: border-box;
+    padding: 32px 38px;
+    margin: 0 auto;
+}
+
+body.dashboard #content > h1 {
+    font-family: Georgia, serif;
+    font-size: 34px;
+    font-weight: normal;
+    letter-spacing: -.8px;
+    color: #20392c;
+    margin-bottom: 25px;
+}
+
+body.dashboard #content-main {
+    width: 100%;
+    float: none;
+}
+
+body.dashboard #content-related {
+    display: none;
+}
+
+body.dashboard #content-main .module {
+    border: 1px solid var(--vg-border);
+    border-radius: 15px;
+    background: #fff;
+    overflow: hidden;
+    margin-bottom: 22px;
+}
+
+body.dashboard #content-main .module table {
+    width: 100%;
+}
+
+body.dashboard #content-main .module caption {
+    background: #214638;
+    color: #ffffff;
+    padding: 16px 20px;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+body.dashboard #content-main .module caption a {
+    color: white;
+}
+
+body.dashboard #content-main .module th,
+body.dashboard #content-main .module td {
+    padding: 15px 20px;
+    background: white;
+    border-bottom: 1px solid #edf0eb;
+}
+
+body.dashboard #content-main .module tbody a {
+    color: #28543f;
+}
+
+.vg-alert-panel {
+    border-radius: 20px;
+    background: #ffffff;
+    border: 1px solid #e1e6de;
+    box-shadow: 0 6px 24px rgba(29,57,40,.05);
+    overflow: hidden;
+    margin-bottom: 30px;
+    color: #25382e;
+    animation: vg-enter .45s ease-out both;
+}
+
+.vg-alert-panel * {
+    box-sizing: border-box;
+}
+
+@keyframes vg-enter {
+
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.vg-alert-header {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 28px 30px;
+    background: linear-gradient(
+        120deg,
+        #17392c,
+        #28553f
+    );
+}
+
+.vg-alert-header::after {
+    content: "";
+    position: absolute;
+    right: -55px;
+    top: -105px;
+    width: 250px;
+    height: 250px;
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.vg-heading {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.vg-icon {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: rgba(255,255,255,.11);
+    border: 1px solid rgba(255,255,255,.14);
+    color: #edddbc;
+    flex-shrink: 0;
+}
+
+.vg-heading h2 {
+    font-family: Georgia, serif;
+    font-size: 26px;
+    font-weight: normal;
+    background: transparent;
+    text-transform: none;
+    letter-spacing: -.4px;
+    color: #ffffff;
+    padding: 0;
+    margin: 0 0 6px;
+}
+
+.vg-heading p {
+    color: #d5e4d9;
+    font-size: 13px;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.vg-alert-count {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: rgba(255,255,255,.13);
+    padding: 11px 17px;
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 30px;
+    color: #ffffff;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.vg-alert-count strong {
+    font-size: 17px;
+}
+
+.vg-alert-body {
+    padding: 25px 28px;
+}
+
+.vg-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.vg-summary-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 20px 22px;
+    border-radius: 14px;
+    border: 1px solid transparent;
+    transition: transform .2s ease;
+}
+
+.vg-summary-card:hover {
+    transform: translateY(-3px);
+}
+
+.vg-summary-card span {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.vg-summary-card strong {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: normal;
+}
+
+.vg-empty {
+    color: #ac3535;
+    background: #fdf0ef;
+    border-color: #f4d9d7;
+}
+
+.vg-critical {
+    color: #a95613;
+    background: #fff4e8;
+    border-color: #f6dfc4;
+}
+
+.vg-low {
+    color: #805d0d;
+    background: #fcf8e8;
+    border-color: #f0e5bb;
+}
+
+.vg-table-wrap {
+    overflow-x: auto;
+    border: 1px solid #e6ebe4;
+    border-radius: 13px;
+}
+
+.vg-alert-table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+    background: #ffffff;
+}
+
+.vg-alert-table thead th {
+    background: #f4f6f2;
+    color: #68776d;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+    padding: 16px;
+    border: none;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.vg-alert-table tbody td {
+    padding: 19px 16px;
+    border-bottom: 1px solid #edf0ec;
+    vertical-align: middle;
+    color: #263a2e;
+    font-size: 13px;
+}
+
+.vg-alert-table tbody tr {
+    background: white;
+    transition: background .2s ease;
+}
+
+.vg-alert-table tbody tr:hover {
+    background: #f8faf7;
+}
+
+.vg-alert-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.vg-product-name {
+    font-size: 14px;
+    color: #234a36;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.vg-sku {
+    display: inline-block;
+    font-family: Consolas, monospace;
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: 7px;
+    background: #eef3ed;
+    color: #3a5e48;
+    border: 1px solid #e1e9df;
+    padding: 4px 8px;
+    border-radius: 5px;
+    white-space: nowrap;
+}
+
+.vg-variant {
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.vg-standard {
+    color: #748176;
+    font-size: 12px;
+}
+
+.vg-quantity {
+    font-size: 21px;
+    font-weight: 700;
+    color: #233b2e;
+}
+
+.vg-unit {
+    font-size: 12px;
+    color: #748176;
+}
+
+.vg-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 11px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    border-radius: 30px;
+}
+
+.vg-status::before {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: currentColor;
+    border-radius: 50%;
+}
+
+.vg-alert-table a.vg-restock {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    background: #214638;
+    color: #ffffff;
+    padding: 10px 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background .2s ease;
+}
+
+.vg-alert-table a.vg-restock:hover {
+    background: #123426;
+}
+
+.vg-healthy {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 21px;
+    border-radius: 13px;
+    border: 1px solid #d9e9dc;
+    background: #f0f8f1;
+}
+
+.vg-healthy-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #dcefe0;
+    color: #23653e;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.vg-healthy strong {
+    display: block;
+    color: #245838;
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.vg-healthy p {
+    color: #52735c;
+    font-size: 13px;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.vg-alert-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+    color: #748176;
+    font-size: 12px;
+}
+
+.vg-alert-footer a {
+    color: #214638;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.vg-alert-footer a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 767px) {
+
+    body.dashboard #content {
+        padding: 20px 14px;
+    }
+
+    body.dashboard #header {
+        padding: 16px;
+    }
+
+    body.dashboard #content > h1 {
+        font-size: 28px;
+    }
+
+    .vg-alert-header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 22px 18px;
+    }
+
+    .vg-heading {
+        gap: 12px;
+    }
+
+    .vg-heading h2 {
+        font-size: 22px;
+    }
+
+    .vg-heading p {
+        font-size: 12px;
+    }
+
+    .vg-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    .vg-alert-body {
+        padding: 15px;
+    }
+
+    .vg-summary {
+        gap: 9px;
+    }
+
+    .vg-summary-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 13px 10px;
+    }
+
+    .vg-summary-card span {
+        font-size: 11px;
+    }
+
+    .vg-summary-card strong {
+        font-size: 27px;
+    }
+
+    .vg-alert-table,
+    .vg-alert-table tbody,
+    .vg-alert-table tr,
+    .vg-alert-table td {
+        display: block;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .vg-alert-table thead {
+        display: none;
+    }
+
+    .vg-alert-table tbody tr {
+        padding: 15px;
+        border-bottom: 1px solid #e3e9e1;
+    }
+
+    .vg-alert-table tbody td {
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 9px 0;
+        gap: 15px;
+    }
+
+    .vg-alert-table tbody td::before {
+        content: attr(data-label);
+        font-size: 12px;
+        font-weight: 600;
+        color: #748176;
+    }
+
+    .vg-alert-table tbody td:first-child {
+        display: block;
+    }
+
+    .vg-alert-table tbody td:first-child::before {
+        display: none;
+    }
+
+    .vg-alert-table a.vg-restock {
+        width: 100%;
+    }
+
+    .vg-alert-table tbody td:last-child::before {
+        display: none;
+    }
+
+    .vg-healthy {
+        align-items: flex-start;
+        padding: 16px;
+    }
+
+    .vg-alert-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .vg-alert-panel {
+        animation: none;
+    }
+
+    .vg-summary-card {
+        transition: none;
+    }
+
+    .vg-summary-card:hover {
+        transform: none;
+    }
+}
+
+</style>
 
 {% endblock %}
 
 
 {% block content_title %}
 
-    {{ block.super }}
+{{ block.super }}
 
-    {% if perms.store.view_product or perms.store.change_product %}
+{% if perms.store.view_product or perms.store.change_product %}
 
-        {% stock_alerts as alerts %}
+    {% if perms.store.view_productvariant or perms.store.change_productvariant %}
 
-        {% if alerts %}
+        {% inventory_notifications as alerts %}
 
-            <section
-                class="inventory-panel"
-                aria-label="Inventory alerts"
-            >
+        <section class="vg-alert-panel">
 
-                <div class="inventory-header">
+            <div class="vg-alert-header">
 
-                    <div class="inventory-title">
+                <div class="vg-heading">
 
-                        <span class="inventory-icon">
-                            🔔
-                        </span>
+                    <div class="vg-icon">
 
-                        <span>
-                            Inventory Alerts
-                        </span>
+                        <svg
+                            width="26"
+                            height="26"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.7"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+                            <path d="M10 21a2 2 0 0 0 4 0"/>
+                        </svg>
 
                     </div>
 
-                    <span class="inventory-count">
+                    <div>
 
-                        {{ alerts|length }}
-                        Product{{ alerts|length|pluralize }}
+                        <h2>Inventory Notifications</h2>
 
-                    </span>
+                        <p>
+                            Monitor stock levels and manage
+                            replenishment across your store.
+                        </p>
 
-                </div>
-
-                <div class="inventory-description">
-
-                    The following products are running low
-                    on stock and may need restocking.
+                    </div>
 
                 </div>
 
-                <div class="inventory-grid inventory-column-header">
+                <div class="vg-alert-count">
 
-                    <div>Product</div>
+                    <strong>{{ alerts.total }}</strong>
 
-                    <div>Stock Left</div>
-
-                    <div>Status</div>
-
-                    <div>Action</div>
+                    Alert{{ alerts.total|pluralize }}
 
                 </div>
 
-                <div class="inventory-body">
+            </div>
 
-                    {% for item in alerts %}
+            <div class="vg-alert-body">
 
-                        <div class="inventory-grid inventory-product-row">
+                <div class="vg-summary">
 
-                            <div class="inventory-product">
+                    <div class="vg-summary-card vg-empty">
 
-                                <a href="{% url 'admin:store_product_change' item.pk %}">
+                        <span>Out of stock</span>
 
-                                    {{ item.name }}
+                        <strong>{{ alerts.empty }}</strong>
 
-                                </a>
+                    </div>
 
-                            </div>
+                    <div class="vg-summary-card vg-critical">
 
-                            <div class="inventory-quantity">
+                        <span>Critical stock</span>
 
-                                <span class="inventory-mobile-label">
+                        <strong>{{ alerts.critical }}</strong>
 
-                                    Stock left:
+                    </div>
 
-                                </span>
+                    <div class="vg-summary-card vg-low">
 
-                                <span class="inventory-number">
+                        <span>Low stock</span>
 
-                                    {{ item.stock }}
+                        <strong>{{ alerts.low }}</strong>
 
-                                </span>
+                    </div>
 
-                                <span class="inventory-unit">
+                </div>
 
-                                    pc{{ item.stock|pluralize }}
+                {% if alerts.total %}
 
-                                </span>
+                    <div class="vg-table-wrap">
 
-                            </div>
+                        <table class="vg-alert-table">
 
-                            <div class="inventory-status">
+                            <thead>
 
-                                {% if item.stock <= 0 %}
+                                <tr>
 
-                                    <span class="inventory-badge inventory-empty">
+                                    <th>Product / SKU</th>
 
-                                        <span class="inventory-dot"></span>
+                                    <th>Variant</th>
 
-                                        Out of stock
+                                    <th>Stock left</th>
 
-                                    </span>
+                                    <th>Alert at</th>
 
-                                {% elif item.stock <= 2 %}
+                                    <th>Status</th>
 
-                                    <span class="inventory-badge inventory-critical">
+                                    <th>Action</th>
 
-                                        <span class="inventory-dot"></span>
+                                </tr>
 
-                                        Critical
+                            </thead>
 
-                                    </span>
+                            <tbody>
 
-                                {% else %}
+                                {% for item in alerts.items %}
 
-                                    <span class="inventory-badge inventory-low">
+                                    <tr>
 
-                                        <span class="inventory-dot"></span>
+                                        <td data-label="Product">
 
-                                        Low stock
+                                            <div>
 
-                                    </span>
+                                                <div class="vg-product-name">
+                                                    {{ item.product_name }}
+                                                </div>
 
-                                {% endif %}
+                                                {% if item.has_variant %}
 
-                            </div>
+                                                    <span class="vg-sku">
+                                                        {{ item.sku }}
+                                                    </span>
 
-                            <div class="inventory-action">
+                                                {% endif %}
 
-                                <a
-                                    href="{% url 'admin:store_product_change' item.pk %}"
-                                    class="inventory-restock"
-                                >
+                                            </div>
 
-                                    {% if perms.store.change_product %}
+                                        </td>
 
-                                        Restock
+                                        <td data-label="Variant">
 
-                                    {% else %}
+                                            {% if item.has_variant %}
 
-                                        View
+                                                <span class="vg-variant">
+                                                    {{ item.size }}
+                                                    /
+                                                    {{ item.color }}
+                                                </span>
 
-                                    {% endif %}
+                                            {% else %}
 
-                                </a>
+                                                <span class="vg-standard">
+                                                    Standard product
+                                                </span>
 
-                            </div>
+                                            {% endif %}
+
+                                        </td>
+
+                                        <td data-label="Stock left">
+
+                                            <div>
+
+                                                <span class="vg-quantity">
+                                                    {{ item.stock }}
+                                                </span>
+
+                                                <span class="vg-unit">
+                                                    pc{{ item.stock|pluralize }}
+                                                </span>
+
+                                            </div>
+
+                                        </td>
+
+                                        <td data-label="Alert at">
+
+                                            {{ item.threshold }} pcs
+
+                                        </td>
+
+                                        <td data-label="Status">
+
+                                            {% if item.severity == "empty" %}
+
+                                                <span class="vg-status vg-empty">
+                                                    Out of stock
+                                                </span>
+
+                                            {% elif item.severity == "critical" %}
+
+                                                <span class="vg-status vg-critical">
+                                                    Critical
+                                                </span>
+
+                                            {% else %}
+
+                                                <span class="vg-status vg-low">
+                                                    Low stock
+                                                </span>
+
+                                            {% endif %}
+
+                                        </td>
+
+                                        <td data-label="Action">
+
+                                            <a
+                                                class="vg-restock"
+                                                href="{% url 'admin:store_product_change' item.product_id %}{% if item.has_variant %}#variants-group{% endif %}"
+                                            >
+
+                                                {% if perms.store.change_product %}
+
+                                                    {% if not item.has_variant or perms.store.change_productvariant %}
+
+                                                        Restock &rarr;
+
+                                                    {% else %}
+
+                                                        View &rarr;
+
+                                                    {% endif %}
+
+                                                {% else %}
+
+                                                    View &rarr;
+
+                                                {% endif %}
+
+                                            </a>
+
+                                        </td>
+
+                                    </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                {% else %}
+
+                    <div class="vg-healthy">
+
+                        <div class="vg-healthy-icon">
+
+                            <svg
+                                width="23"
+                                height="23"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path d="M5 12l4 4L19 6"/>
+                            </svg>
 
                         </div>
 
-                    {% endfor %}
+                        <div>
 
-                </div>
+                            <strong>
+                                No stock alerts
+                            </strong>
 
-                <div class="inventory-footer">
+                            <p>
+                                No active variants or standard
+                                products currently require restocking
+                                under their configured thresholds.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                {% endif %}
+
+                <div class="vg-alert-footer">
 
                     <span>
-
-                        Stock alert threshold: 5 pieces
-
+                        Alerts are updated whenever this page loads.
                     </span>
 
                     <a href="{% url 'admin:store_product_changelist' %}">
-
-                        View all products →
-
+                        Manage inventory &rarr;
                     </a>
 
                 </div>
 
-            </section>
+            </div>
 
-        {% endif %}
+        </section>
 
     {% endif %}
+
+{% endif %}
 
 {% endblock %}

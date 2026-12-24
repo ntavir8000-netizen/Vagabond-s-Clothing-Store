@@ -1,0 +1,1140 @@
+{% if can_view_orders and sales_charts %}
+
+{{ sales_charts|json_script:"v43ChartData" }}
+
+<style>
+
+.v43-chart,
+.v43-chart * {
+    box-sizing: border-box;
+}
+
+.v43-chart {
+    width: 100%;
+    min-width: 0;
+    background: #fffefa;
+    border: 1px solid #dfe6db;
+    padding: 27px;
+    margin: 26px 0;
+    border-radius: 20px;
+    box-shadow: 0 7px 22px rgba(23,62,48,.045);
+    color: #193e30;
+}
+
+.v43-chart .v43-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.v43-chart .v43-eyebrow {
+    color: #8b6c3d;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.v43-chart .v43-eyebrow::before {
+    content: "";
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: #b69258;
+}
+
+.v43-chart .v43-heading h3 {
+    margin: 9px 0 0;
+    padding: 0;
+    font-family: Georgia,serif;
+    font-size: 29px;
+    line-height: 1.2;
+    font-weight: 400;
+    background: transparent;
+    color: #193e30;
+    text-transform: none;
+    letter-spacing: -.7px;
+}
+
+.v43-chart .v43-switch {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px;
+    gap: 4px;
+    border-radius: 12px;
+    background: #edf1e8;
+    border: 1px solid #e0e6da;
+}
+
+.v43-chart .v43-switch button {
+    min-height: 37px;
+    border: 0;
+    padding: 9px 16px;
+    color: #536c59;
+    background: transparent;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .22s ease;
+}
+
+.v43-chart .v43-switch button[aria-pressed="true"] {
+    background: #193e30;
+    color: #fffefa;
+    box-shadow: 0 4px 10px rgba(23,62,48,.14);
+}
+
+.v43-chart button:focus-visible,
+.v43-chart summary:focus-visible {
+    outline: 3px solid #ac8550;
+    outline-offset: 3px;
+}
+
+.v43-chart .v43-summary {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 14px;
+    margin-bottom: 25px;
+}
+
+.v43-chart .v43-stat {
+    padding: 19px;
+    min-width: 0;
+    border-radius: 15px;
+    background: #f3f5ee;
+    border: 1px solid #e3e9de;
+}
+
+.v43-chart .v43-stat.primary {
+    background: linear-gradient(
+        120deg,
+        #123629,
+        #28543e
+    );
+    border-color: #204935;
+}
+
+.v43-chart .v43-stat small {
+    display: block;
+    color: #657769;
+    font-size: 11px;
+    margin-bottom: 12px;
+}
+
+.v43-chart .v43-stat.primary small {
+    color: #d6e2d6;
+}
+
+.v43-chart .v43-stat strong {
+    display: block;
+    font-family: Georgia,serif;
+    font-size: clamp(23px,3vw,33px);
+    font-weight: 400;
+    line-height: 1.2;
+    color: #234b36;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+
+.v43-chart .v43-stat.primary strong {
+    color: #fffdf5;
+}
+
+.v43-chart .v43-stat .v43-positive {
+    color: #287243;
+}
+
+.v43-chart .v43-stat .v43-negative {
+    color: #a34343;
+}
+
+.v43-chart .v43-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 19px;
+}
+
+.v43-chart .v43-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 17px;
+    color: #617364;
+    font-size: 12px;
+}
+
+.v43-chart .v43-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.v43-chart .v43-legend i {
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    background: #24543c;
+}
+
+.v43-chart .v43-legend .previous {
+    background: #d1b78a;
+}
+
+.v43-chart .v43-period {
+    font-size: 12px;
+    color: #586d5c;
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+.v43-chart .v43-scroll {
+    overflow-x: auto;
+    padding: 7px 5px 13px;
+    scrollbar-width: thin;
+    scrollbar-color: #c8d5c4 transparent;
+}
+
+.v43-chart .v43-graph {
+    position: relative;
+    display: grid;
+    height: 272px;
+    min-width: 440px;
+    align-items: stretch;
+    border-bottom: 1px solid #c8d4c4;
+    background:
+        repeating-linear-gradient(
+            to top,
+            transparent 0,
+            transparent calc(25% - 1px),
+            #e7ece3 calc(25% - 1px),
+            #e7ece3 25%
+        );
+}
+
+.v43-chart .v43-group {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 5px;
+    position: relative;
+    min-width: 0;
+    height: 100%;
+    width: 100%;
+    padding: 0 6px;
+    cursor: pointer;
+    border: 0;
+    background: transparent;
+    border-radius: 9px 9px 0 0;
+}
+
+.v43-chart .v43-group:hover,
+.v43-chart .v43-group:focus-visible {
+    background: rgba(31,79,54,.055);
+}
+
+.v43-chart .v43-bar {
+    display: block;
+    width: 34%;
+    max-width: 34px;
+    border-radius: 6px 6px 0 0;
+    transform-origin: bottom;
+    animation: v43Grow .5s ease both;
+}
+
+.v43-chart .v43-bar.current {
+    background: linear-gradient(
+        to top,
+        #173d2e,
+        #3e7451
+    );
+}
+
+.v43-chart .v43-bar.previous {
+    background: linear-gradient(
+        to top,
+        #c1a16d,
+        #e0c99f
+    );
+}
+
+.v43-chart .v43-group:hover .v43-bar.current {
+    background: #21543b;
+}
+
+@keyframes v43Grow {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
+}
+
+.v43-chart .v43-labels {
+    display: grid;
+    min-width: 440px;
+    margin-top: 11px;
+    gap: 0;
+}
+
+.v43-chart .v43-labels span {
+    text-align: center;
+    color: #637667;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.v43-chart .v43-tooltip {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    width: 220px;
+    padding: 15px;
+    border-radius: 13px;
+    color: #fffefa;
+    background: #163b2c;
+    box-shadow: 0 13px 28px rgba(16,45,32,.22);
+    pointer-events: none;
+    font-size: 12px;
+    line-height: 1.8;
+    white-space: pre-line;
+}
+
+.v43-chart .v43-tooltip.visible {
+    display: block;
+}
+
+.v43-chart .v43-empty {
+    padding: 18px;
+    background: #f1f4eb;
+    border-radius: 12px;
+    text-align: center;
+    color: #647568;
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+
+.v43-chart [hidden] {
+    display: none !important;
+}
+
+.v43-chart .v43-note {
+    color: #68796c;
+    font-size: 11px;
+    line-height: 1.75;
+    margin: 16px 0 0;
+}
+
+.v43-chart .v43-data {
+    margin-top: 17px;
+    border-top: 1px solid #e2e8de;
+    padding-top: 15px;
+}
+
+.v43-chart .v43-data summary {
+    cursor: pointer;
+    color: #315640;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.v43-chart .v43-table-wrap {
+    overflow-x: auto;
+}
+
+.v43-chart .v43-data table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.v43-chart .v43-data th,
+.v43-chart .v43-data td {
+    background: transparent;
+    border-bottom: 1px solid #e4e9df;
+    color: #36523f;
+    padding: 12px;
+    font-size: 12px;
+    text-align: left;
+}
+
+.v43-chart .v43-data th {
+    background: #f0f3eb;
+}
+
+@media(max-width:767px) {
+
+    .v43-chart {
+        padding: 18px 15px;
+        border-radius: 17px;
+    }
+
+    .v43-chart .v43-heading {
+        align-items: flex-start;
+        gap: 17px;
+    }
+
+    .v43-chart .v43-heading h3 {
+        font-size: 26px;
+    }
+
+    .v43-chart .v43-switch {
+        width: 100%;
+        display: flex;
+    }
+
+    .v43-chart .v43-switch button {
+        flex: 1;
+        min-height: 43px;
+        padding: 10px 9px;
+    }
+
+    .v43-chart .v43-summary {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .v43-chart .v43-stat {
+        padding: 15px;
+    }
+
+    .v43-chart .v43-stat.primary {
+        grid-column: 1/-1;
+    }
+
+    .v43-chart .v43-stat.primary strong {
+        font-size: 34px;
+    }
+
+    .v43-chart .v43-stat strong {
+        font-size: 24px;
+    }
+
+    .v43-chart .v43-graph {
+        height: 235px;
+    }
+
+    .v43-chart .v43-controls {
+        gap: 17px;
+    }
+
+    .v43-chart .v43-legend {
+        font-size: 11px;
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    .v43-chart * {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
+
+</style>
+
+
+<section
+    class="v43-chart"
+    id="v43SalesChart"
+    aria-label="Sales and order trends"
+>
+
+    <div class="v43-heading">
+
+        <div>
+
+            <div class="v43-eyebrow">
+                Business performance
+            </div>
+
+            <h3>Sales &amp; order trends</h3>
+
+        </div>
+
+        <div
+            class="v43-switch"
+            role="group"
+            aria-label="Chart period"
+        >
+
+            <button
+                type="button"
+                data-v43-period="daily"
+                aria-pressed="true"
+            >Daily</button>
+
+            <button
+                type="button"
+                data-v43-period="weekly"
+                aria-pressed="false"
+            >Weekly</button>
+
+            <button
+                type="button"
+                data-v43-period="monthly"
+                aria-pressed="false"
+            >Monthly</button>
+
+        </div>
+
+    </div>
+
+
+    <div class="v43-summary" aria-live="polite">
+
+        <div class="v43-stat primary">
+
+            <small id="v43CurrentLabel">
+                Current period
+            </small>
+
+            <strong id="v43Current">
+                &mdash;
+            </strong>
+
+        </div>
+
+        <div class="v43-stat">
+
+            <small>Previous period</small>
+
+            <strong id="v43Previous">
+                &mdash;
+            </strong>
+
+        </div>
+
+        <div class="v43-stat">
+
+            <small>Change</small>
+
+            <strong id="v43Change">
+                &mdash;
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <div class="v43-controls">
+
+        <div
+            class="v43-switch"
+            role="group"
+            aria-label="Chart metric"
+        >
+
+            <button
+                type="button"
+                data-v43-metric="orders"
+                aria-pressed="true"
+            >Orders</button>
+
+            <button
+                type="button"
+                data-v43-metric="revenue"
+                aria-pressed="false"
+            >Revenue</button>
+
+        </div>
+
+        <div class="v43-legend">
+
+            <span>
+                <i></i>
+                Current period
+            </span>
+
+            <span>
+                <i class="previous"></i>
+                Previous period
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="v43-period"
+        id="v43PeriodDescription"
+    ></div>
+
+    <div
+        class="v43-empty"
+        id="v43Empty"
+        hidden
+    ></div>
+
+    <div class="v43-scroll">
+
+        <div
+            class="v43-graph"
+            id="v43Graph"
+        ></div>
+
+        <div
+            class="v43-labels"
+            id="v43Labels"
+        ></div>
+
+    </div>
+
+
+    <div
+        class="v43-tooltip"
+        id="v43Tooltip"
+        role="tooltip"
+    ></div>
+
+
+    <details class="v43-data">
+
+        <summary>View exact chart values</summary>
+
+        <div class="v43-table-wrap">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Period starting</th>
+
+                        <th>Current</th>
+
+                        <th>Previous period starting</th>
+
+                        <th>Previous</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="v43TableBody"></tbody>
+
+            </table>
+
+        </div>
+
+    </details>
+
+
+    <p class="v43-note">
+
+        Bangladesh time. Cancelled orders are excluded.
+        Revenue includes delivery fees from orders currently
+        marked as paid, grouped by order creation date.
+        The current day, week or month may be incomplete.
+
+    </p>
+
+    <noscript>
+        Enable JavaScript to view interactive charts.
+    </noscript>
+
+</section>
+
+
+<script>
+
+(function () {
+
+    "use strict";
+
+    const root = document.getElementById(
+        "v43SalesChart"
+    );
+
+    const source = document.getElementById(
+        "v43ChartData"
+    );
+
+    if (!root || !source) {
+        return;
+    }
+
+    const data = JSON.parse(
+        source.textContent
+    );
+
+    let period = "daily";
+    let metric = "orders";
+
+    const graph = document.getElementById("v43Graph");
+
+    const labels = document.getElementById("v43Labels");
+
+    const tooltip = document.getElementById("v43Tooltip");
+
+    const table = document.getElementById("v43TableBody");
+
+    const empty = document.getElementById("v43Empty");
+
+
+    function format(value) {
+
+        const number = Number(value);
+
+        if (metric === "revenue") {
+
+            return "\u09F3" + number.toLocaleString(
+                "en-BD",
+                {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                }
+            );
+        }
+
+        return number.toLocaleString("en-BD");
+    }
+
+
+    function dateLabel(value) {
+
+        return new Date(
+            value + "T00:00:00Z"
+        ).toLocaleDateString(
+
+            "en-GB",
+
+            {
+                day: "numeric",
+                month: "short",
+                year: "numeric",
+                timeZone: "UTC"
+            }
+
+        );
+    }
+
+
+    function hideTooltip() {
+
+        tooltip.classList.remove("visible");
+    }
+
+
+    function showTooltip(button, text) {
+
+        tooltip.textContent = text;
+
+        tooltip.classList.add("visible");
+
+        const box = button.getBoundingClientRect();
+
+        const width = tooltip.offsetWidth;
+
+        const height = tooltip.offsetHeight;
+
+        let left = box.left + box.width / 2 - width / 2;
+
+        left = Math.max(
+            8,
+            Math.min(
+                left,
+                window.innerWidth - width - 8
+            )
+        );
+
+        let top = box.top - height - 10;
+
+        if (top < 8) {
+
+            top = Math.min(
+                box.bottom + 10,
+                window.innerHeight - height - 8
+            );
+        }
+
+        tooltip.style.left = left + "px";
+
+        tooltip.style.top = Math.max(
+            8,
+            top
+        ) + "px";
+    }
+
+
+    function addCell(row, value) {
+
+        const cell = document.createElement("td");
+
+        cell.textContent = value;
+
+        row.appendChild(cell);
+    }
+
+
+    function render() {
+
+        hideTooltip();
+
+        const selected = data[period];
+
+        const rows = selected.rows;
+
+        const current = Number(
+            selected.current[metric]
+        );
+
+        const previous = Number(
+            selected.previous[metric]
+        );
+
+        document.getElementById(
+            "v43CurrentLabel"
+        ).textContent = metric === "revenue"
+            ? "Collected revenue"
+            : "Orders received";
+
+        document.getElementById(
+            "v43Current"
+        ).textContent = format(current);
+
+        document.getElementById(
+            "v43Previous"
+        ).textContent = format(previous);
+
+        const change = document.getElementById(
+            "v43Change"
+        );
+
+        change.className = "";
+
+        if (previous === 0) {
+
+            change.textContent = current > 0
+                ? "New activity"
+                : "\u2014";
+
+        } else {
+
+            const percent = (
+                (current - previous)
+                / previous
+            ) * 100;
+
+            change.textContent = (
+                percent > 0 ? "+" : ""
+            ) + percent.toFixed(1) + "%";
+
+            if (percent > 0) {
+                change.className = "v43-positive";
+            }
+
+            if (percent < 0) {
+                change.className = "v43-negative";
+            }
+        }
+
+        document.getElementById(
+            "v43PeriodDescription"
+        ).textContent =
+
+            dateLabel(selected.start)
+
+            + " - "
+
+            + dateLabel(selected.end)
+
+            + "  \u00B7  Compared with "
+
+            + dateLabel(selected.previous_start)
+
+            + " - "
+
+            + dateLabel(selected.previous_end);
+
+
+        graph.replaceChildren();
+
+        labels.replaceChildren();
+
+        table.replaceChildren();
+
+
+        const columns = (
+            "repeat(" + rows.length + ",minmax(0,1fr))"
+        );
+
+        graph.style.gridTemplateColumns = columns;
+
+        labels.style.gridTemplateColumns = columns;
+
+        const width = Math.max(
+            440,
+            rows.length * 57
+        );
+
+        graph.style.minWidth = width + "px";
+
+        labels.style.minWidth = width + "px";
+
+
+        const values = rows.flatMap(function (row) {
+
+            return [
+                Number(row[metric]),
+                Number(row["previous_" + metric])
+            ];
+        });
+
+        const maximum = Math.max(1, ...values);
+
+        const hasActivity = values.some(function (value) {
+            return value > 0;
+        });
+
+        empty.hidden = hasActivity;
+
+        if (!hasActivity) {
+
+            empty.textContent = metric === "revenue"
+
+                ? "No paid order revenue in these periods."
+
+                : "No eligible orders in these periods.";
+        }
+
+
+        rows.forEach(function (row) {
+
+            const currentValue = Number(
+                row[metric]
+            );
+
+            const previousValue = Number(
+                row["previous_" + metric]
+            );
+
+            const button = document.createElement(
+                "button"
+            );
+
+            button.type = "button";
+
+            button.className = "v43-group";
+
+            const description =
+
+                dateLabel(row.date)
+
+                + "\nCurrent: "
+
+                + format(currentValue)
+
+                + "\n"
+
+                + dateLabel(row.previous_date)
+
+                + "\nPrevious: "
+
+                + format(previousValue);
+
+
+            button.setAttribute(
+                "aria-label",
+                description
+            );
+
+
+            function createBar(value, type) {
+
+                const bar = document.createElement(
+                    "span"
+                );
+
+                bar.className = "v43-bar " + type;
+
+                bar.style.height = (
+                    value / maximum * 92
+                ) + "%";
+
+                if (value > 0) {
+                    bar.style.minHeight = "3px";
+                }
+
+                bar.setAttribute(
+                    "aria-hidden",
+                    "true"
+                );
+
+                button.appendChild(bar);
+            }
+
+
+            createBar(previousValue, "previous");
+
+            createBar(currentValue, "current");
+
+
+            button.addEventListener(
+                "mouseenter",
+                function () {
+                    showTooltip(button, description);
+                }
+            );
+
+            button.addEventListener(
+                "mouseleave",
+                hideTooltip
+            );
+
+            button.addEventListener(
+                "focus",
+                function () {
+                    showTooltip(button, description);
+                }
+            );
+
+            button.addEventListener(
+                "blur",
+                hideTooltip
+            );
+
+            button.addEventListener(
+                "click",
+                function () {
+                    showTooltip(button, description);
+                }
+            );
+
+            graph.appendChild(button);
+
+
+            const label = document.createElement(
+                "span"
+            );
+
+            label.textContent = row.label;
+
+            labels.appendChild(label);
+
+
+            const tr = document.createElement("tr");
+
+            addCell(tr, dateLabel(row.date));
+
+            addCell(tr, format(currentValue));
+
+            addCell(tr, dateLabel(row.previous_date));
+
+            addCell(tr, format(previousValue));
+
+            table.appendChild(tr);
+
+        });
+
+
+        root.querySelectorAll(
+            "[data-v43-period]"
+        ).forEach(function (button) {
+
+            button.setAttribute(
+                "aria-pressed",
+                String(
+                    button.dataset.v43Period === period
+                )
+            );
+        });
+
+
+        root.querySelectorAll(
+            "[data-v43-metric]"
+        ).forEach(function (button) {
+
+            button.setAttribute(
+                "aria-pressed",
+                String(
+                    button.dataset.v43Metric === metric
+                )
+            );
+        });
+
+    }
+
+
+    root.querySelectorAll(
+        "[data-v43-period]"
+    ).forEach(function (button) {
+
+        button.addEventListener(
+            "click",
+            function () {
+
+                period = button.dataset.v43Period;
+
+                render();
+            }
+        );
+    });
+
+
+    root.querySelectorAll(
+        "[data-v43-metric]"
+    ).forEach(function (button) {
+
+        button.addEventListener(
+            "click",
+            function () {
+
+                metric = button.dataset.v43Metric;
+
+                render();
+            }
+        );
+    });
+
+
+    window.addEventListener(
+        "resize",
+        hideTooltip
+    );
+
+    window.addEventListener(
+        "scroll",
+        hideTooltip,
+        true
+    );
+
+    document.addEventListener(
+        "keydown",
+        function (event) {
+
+            if (event.key === "Escape") {
+                hideTooltip();
+            }
+        }
+    );
+
+    document.addEventListener(
+        "pointerdown",
+        function (event) {
+
+            if (!graph.contains(event.target)) {
+                hideTooltip();
+            }
+        }
+    );
+
+    render();
+
+})();
+
+</script>
+
+{% endif %}

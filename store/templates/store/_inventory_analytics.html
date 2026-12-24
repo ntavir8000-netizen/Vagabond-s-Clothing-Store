@@ -1,0 +1,880 @@
+{% if inventory_analytics %}
+
+{% with stock=inventory_analytics %}
+
+<style>
+
+.v45-inventory,
+.v45-inventory * {
+    box-sizing: border-box;
+}
+
+.v45-inventory {
+    width: 100%;
+    min-width: 0;
+    margin: 29px 0 24px;
+    padding: 27px;
+    background: #fffefa;
+    border: 1px solid #dfe5da;
+    border-radius: 20px;
+    color: #193e30;
+    box-shadow: 0 7px 20px rgba(23,62,48,.04);
+}
+
+.v45-inventory .v45-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 17px;
+    margin-bottom: 23px;
+}
+
+.v45-inventory .v45-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #8c6e40;
+    font-size: 10px;
+    letter-spacing: 1.6px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.v45-inventory .v45-eyebrow::before {
+    content: "";
+    width: 24px;
+    height: 1px;
+    background: #b69460;
+}
+
+.v45-inventory .v45-heading h3 {
+    margin: 9px 0 0;
+    padding: 0;
+    font-family: Georgia,serif;
+    font-size: 29px;
+    font-weight: 400;
+    letter-spacing: -.7px;
+    background: transparent;
+    color: #193e30;
+    text-transform: none;
+}
+
+.v45-inventory .v45-manage {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    min-height: 44px;
+    padding: 12px 18px;
+    background: #193e30;
+    color: #fffefa !important;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 11px;
+    text-decoration: none;
+    transition: .25s;
+}
+
+.v45-inventory .v45-manage:hover {
+    transform: translateY(-2px);
+    background: #29583f;
+}
+
+.v45-inventory .v45-manage:focus-visible {
+    outline: 3px solid #b28b50;
+    outline-offset: 4px;
+}
+
+/* Inventory summary */
+
+.v45-inventory .v45-overview {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1fr;
+    gap: 15px;
+    margin-bottom: 19px;
+}
+
+.v45-inventory .v45-main-card {
+    position: relative;
+    min-width: 0;
+    padding: 24px;
+    overflow: hidden;
+    border-radius: 17px;
+    background: #f3f5ee;
+    border: 1px solid #e0e7dc;
+}
+
+.v45-inventory .v45-main-card.featured {
+    isolation: isolate;
+    background:
+        radial-gradient(
+            circle at 100% 0,
+            rgba(133,166,124,.24),
+            transparent 55%
+        ),
+        linear-gradient(
+            115deg,
+            #103426,
+            #25503a
+        );
+    border-color: #214735;
+}
+
+.v45-inventory .v45-main-card.featured::after {
+    content: "";
+    width: 220px;
+    height: 220px;
+    border: 1px solid rgba(232,207,161,.15);
+    border-radius: 50%;
+    position: absolute;
+    right: -85px;
+    bottom: -155px;
+    box-shadow:
+        0 0 0 22px rgba(255,255,255,.02),
+        0 0 0 45px rgba(255,255,255,.02);
+    z-index: -1;
+}
+
+.v45-inventory .v45-main-card small {
+    display: block;
+    color: #596f5f;
+    font-size: 11px;
+    letter-spacing: .65px;
+    line-height: 1.5;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.v45-inventory .v45-main-card.featured small {
+    color: #e3cb9f;
+}
+
+.v45-inventory .v45-main-card strong {
+    display: block;
+    margin: 15px 0 10px;
+    font-family: Georgia,serif;
+    font-size: clamp(26px,3.2vw,39px);
+    font-weight: 400;
+    letter-spacing: -.8px;
+    color: #1d4532;
+    overflow-wrap: anywhere;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+.v45-inventory .v45-main-card.featured strong {
+    color: #fffef7;
+}
+
+.v45-inventory .v45-main-card p {
+    margin: 0;
+    padding: 0;
+    font-size: 12px;
+    color: #637668;
+    line-height: 1.65;
+}
+
+.v45-inventory .v45-main-card.featured p {
+    color: #d8e4d8;
+}
+
+.v45-inventory .v45-health-track {
+    width: 100%;
+    height: 7px;
+    overflow: hidden;
+    border-radius: 100px;
+    background: #dfe8dc;
+    margin: 13px 0;
+}
+
+.v45-inventory .v45-health-fill {
+    height: 100%;
+    border-radius: 100px;
+    background: linear-gradient(
+        90deg,
+        #245b3d,
+        #82a775
+    );
+    transform-origin: left;
+    animation: v45Grow .85s ease both;
+}
+
+/* Stock status */
+
+.v45-inventory .v45-status-grid {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 13px;
+    margin-bottom: 24px;
+}
+
+.v45-inventory .v45-status {
+    min-width: 0;
+    padding: 19px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    background: var(--v45-bg);
+    border: 1px solid var(--v45-border);
+    border-radius: 15px;
+    transition:
+        transform .25s,
+        box-shadow .25s;
+}
+
+.v45-inventory .v45-status:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 19px rgba(23,62,48,.06);
+}
+
+.v45-inventory .v45-status.healthy {
+    --v45-bg: #edf5ea;
+    --v45-border: #d9e9d6;
+    --v45-color: #28623d;
+}
+
+.v45-inventory .v45-status.low {
+    --v45-bg: #fcf6e7;
+    --v45-border: #eee1bd;
+    --v45-color: #8a691e;
+}
+
+.v45-inventory .v45-status.critical {
+    --v45-bg: #fff0e5;
+    --v45-border: #f2d8bf;
+    --v45-color: #a05d20;
+}
+
+.v45-inventory .v45-status.empty {
+    --v45-bg: #fceded;
+    --v45-border: #efd5d5;
+    --v45-color: #a13f43;
+}
+
+.v45-inventory .v45-status span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--v45-color);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.v45-inventory .v45-status span::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--v45-color);
+    flex-shrink: 0;
+}
+
+.v45-inventory .v45-status strong {
+    font-family: Georgia,serif;
+    font-weight: 400;
+    font-size: 32px;
+    line-height: 1;
+    color: var(--v45-color);
+}
+
+/* Category distribution */
+
+.v45-inventory .v45-lower {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 17px;
+}
+
+.v45-inventory .v45-panel {
+    min-width: 0;
+    background: #fafbf6;
+    border: 1px solid #e0e6da;
+    border-radius: 17px;
+    padding: 23px;
+}
+
+.v45-inventory .v45-panel h4 {
+    margin: 0 0 21px;
+    padding: 0;
+    color: #214734;
+    font-family: Georgia,serif;
+    font-size: 23px;
+    font-weight: 400;
+    line-height: 1.3;
+    text-transform: none;
+    background: transparent;
+    letter-spacing: -.5px;
+}
+
+.v45-inventory .v45-category {
+    margin-bottom: 20px;
+}
+
+.v45-inventory .v45-category:last-child {
+    margin-bottom: 0;
+}
+
+.v45-inventory .v45-category-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 8px;
+}
+
+.v45-inventory .v45-category-heading strong {
+    color: #244c35;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.v45-inventory .v45-category-heading span {
+    color: #5b715f;
+    font-size: 12px;
+}
+
+.v45-inventory .v45-category-track {
+    width: 100%;
+    overflow: hidden;
+    background: #e5ebdf;
+    height: 10px;
+    border-radius: 100px;
+}
+
+.v45-inventory .v45-category-fill {
+    height: 100%;
+    max-width: 100%;
+    background: linear-gradient(
+        90deg,
+        #24523b,
+        #71946c
+    );
+    border-radius: 100px;
+    transform-origin: left;
+    animation: v45Grow .85s ease both;
+}
+
+.v45-inventory .v45-category:nth-of-type(2) .v45-category-fill {
+    background: linear-gradient(
+        90deg,
+        #886d42,
+        #d2b883
+    );
+}
+
+.v45-inventory .v45-category:nth-of-type(3) .v45-category-fill {
+    background: linear-gradient(
+        90deg,
+        #405f7e,
+        #8ca8bf
+    );
+}
+
+.v45-inventory .v45-category:nth-of-type(4) .v45-category-fill {
+    background: linear-gradient(
+        90deg,
+        #70567d,
+        #b69ac4
+    );
+}
+
+.v45-inventory .v45-category-caption {
+    margin-top: 6px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 7px;
+    color: #68796b;
+    font-size: 11px;
+}
+
+/* Variant breakdown */
+
+.v45-inventory .v45-breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.v45-inventory .v45-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #e0e6da;
+}
+
+.v45-inventory .v45-row:first-child {
+    padding-top: 0;
+}
+
+.v45-inventory .v45-row:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.v45-inventory .v45-row span {
+    color: #526b59;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.v45-inventory .v45-row strong {
+    color: #1d4a32;
+    font-size: 20px;
+    font-weight: 400;
+    font-family: Georgia,serif;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.v45-inventory .v45-note {
+    margin: 18px 0 0;
+    color: #68796b;
+    font-size: 11px;
+    line-height: 1.75;
+}
+
+@keyframes v45Grow {
+
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
+
+}
+
+@media(max-width:1050px) {
+
+    .v45-inventory .v45-overview {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .v45-inventory .v45-main-card.featured {
+        grid-column: 1/-1;
+    }
+
+    .v45-inventory .v45-lower {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media(max-width:767px) {
+
+    .v45-inventory {
+        padding: 18px 15px;
+        border-radius: 17px;
+    }
+
+    .v45-inventory .v45-heading h3 {
+        font-size: 25px;
+    }
+
+    .v45-inventory .v45-overview {
+        gap: 11px;
+    }
+
+    .v45-inventory .v45-main-card {
+        padding: 18px;
+    }
+
+    .v45-inventory .v45-main-card strong {
+        font-size: 27px;
+    }
+
+    .v45-inventory .v45-main-card.featured strong {
+        font-size: 36px;
+    }
+
+    .v45-inventory .v45-status-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 10px;
+    }
+
+    .v45-inventory .v45-status {
+        padding: 15px;
+    }
+
+    .v45-inventory .v45-status strong {
+        font-size: 29px;
+    }
+
+    .v45-inventory .v45-panel {
+        padding: 18px;
+    }
+
+    .v45-inventory .v45-panel h4 {
+        font-size: 21px;
+    }
+
+}
+
+@media(max-width:410px) {
+
+    .v45-inventory .v45-overview {
+        grid-template-columns: 1fr;
+    }
+
+    .v45-inventory .v45-manage {
+        width: 100%;
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    .v45-inventory * {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
+
+</style>
+
+
+<section
+    class="v45-inventory"
+    id="v45InventoryAnalytics"
+    aria-label="Inventory analytics"
+>
+
+    <div class="v45-heading">
+
+        <div>
+
+            <div class="v45-eyebrow">
+                Stock intelligence
+            </div>
+
+            <h3>Inventory analytics</h3>
+
+        </div>
+
+        <a
+            class="v45-manage"
+            href="{% url 'admin:store_product_changelist' %}"
+        >
+            Manage inventory
+            <span>&#8599;</span>
+        </a>
+
+    </div>
+
+
+    <div class="v45-overview">
+
+        <div
+            class="v45-main-card featured"
+            id="v45TotalUnits"
+        >
+
+            <small>Total inventory units</small>
+
+            <strong>
+                {{ stock.units }}
+            </strong>
+
+            <p>
+                Standard products and active variants
+            </p>
+
+        </div>
+
+
+        <div
+            class="v45-main-card"
+            id="v45RetailValue"
+        >
+
+            <small>Inventory retail value</small>
+
+            <strong>
+                &#2547;{{ stock.retail_value|floatformat:"2g" }}
+            </strong>
+
+            <p>
+                Based on current selling prices
+            </p>
+
+        </div>
+
+
+        <div
+            class="v45-main-card"
+            id="v45StockHealth"
+        >
+
+            <small>Inventory health</small>
+
+            <strong>
+
+                {% if stock.records %}
+
+                    {{ stock.health_rate|floatformat:1 }}%
+
+                {% else %}
+
+                    &mdash;
+
+                {% endif %}
+
+            </strong>
+
+            <div
+                class="v45-health-track"
+                role="progressbar"
+                aria-label="Healthy inventory records"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="{{ stock.health_rate|floatformat:'2u' }}"
+            >
+
+                <div
+                    class="v45-health-fill"
+                    style="width:{{ stock.health_rate|floatformat:'2u' }}%"
+                ></div>
+
+            </div>
+
+            <p>
+                {{ stock.healthy }} of {{ stock.records }}
+                records above their alert thresholds
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="v45-status-grid"
+        id="v45StockStatus"
+    >
+
+        <div class="v45-status healthy">
+
+            <span>Healthy stock</span>
+
+            <strong>
+                {{ stock.healthy }}
+            </strong>
+
+        </div>
+
+        <div class="v45-status low">
+
+            <span>Low stock</span>
+
+            <strong>
+                {{ stock.low }}
+            </strong>
+
+        </div>
+
+        <div class="v45-status critical">
+
+            <span>Critical stock</span>
+
+            <strong>
+                {{ stock.critical }}
+            </strong>
+
+        </div>
+
+        <div class="v45-status empty">
+
+            <span>Out of stock</span>
+
+            <strong>
+                {{ stock.empty }}
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <div class="v45-lower">
+
+        <div
+            class="v45-panel"
+            id="v45CategoryDistribution"
+        >
+
+            <h4>Stock by category</h4>
+
+            {% for group in stock.categories %}
+
+                <div class="v45-category">
+
+                    <div class="v45-category-heading">
+
+                        <strong>
+                            {{ group.label }}
+                        </strong>
+
+                        <span>
+
+                            {{ group.units }} units
+
+                            &middot;
+
+                            {{ group.share|floatformat:1 }}%
+
+                        </span>
+
+                    </div>
+
+                    <div
+                        class="v45-category-track"
+                        role="progressbar"
+                        aria-label="{{ group.label }} inventory share"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                        aria-valuenow="{{ group.share|floatformat:'2u' }}"
+                    >
+
+                        <div
+                            class="v45-category-fill"
+                            style="width:{{ group.share|floatformat:'2u' }}%"
+                        ></div>
+
+                    </div>
+
+                    <div class="v45-category-caption">
+
+                        <span>
+
+                            {{ group.records }}
+                            inventory record{{ group.records|pluralize }}
+
+                        </span>
+
+                        <span>
+
+                            &#2547;{{ group.value|floatformat:"2g" }}
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <p>No inventory categories available.</p>
+
+            {% endfor %}
+
+        </div>
+
+
+        <div
+            class="v45-panel"
+            id="v45VariantBreakdown"
+        >
+
+            <h4>Inventory breakdown</h4>
+
+            <div class="v45-breakdown">
+
+                <div class="v45-row">
+
+                    <span>Standard products</span>
+
+                    <strong>
+                        {{ stock.standard_products }}
+                    </strong>
+
+                </div>
+
+                <div class="v45-row">
+
+                    <span>Standard product units</span>
+
+                    <strong>
+                        {{ stock.standard_units }}
+                    </strong>
+
+                </div>
+
+                <div class="v45-row">
+
+                    <span>Active variants</span>
+
+                    <strong>
+                        {{ stock.active_variants }}
+                    </strong>
+
+                </div>
+
+                <div class="v45-row">
+
+                    <span>Active variant units</span>
+
+                    <strong>
+                        {{ stock.variant_units }}
+                    </strong>
+
+                </div>
+
+                <div class="v45-row">
+
+                    <span>Inactive variants</span>
+
+                    <strong>
+                        {{ stock.inactive_variants }}
+                    </strong>
+
+                </div>
+
+                <div class="v45-row">
+
+                    <span>Excluded inactive units</span>
+
+                    <strong>
+                        {{ stock.inactive_units }}
+                    </strong>
+
+                </div>
+
+                <div class="v45-row">
+
+                    <span>Records requiring attention</span>
+
+                    <strong>
+                        {{ stock.alerts }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <p class="v45-note">
+
+        Inventory includes standard products and active variants,
+        including products hidden from the storefront.
+        Inactive variant units are excluded.
+        Retail value uses current selling prices.
+        Stock status counts represent inventory records.
+
+    </p>
+
+</section>
+
+{% endwith %}
+
+{% endif %}

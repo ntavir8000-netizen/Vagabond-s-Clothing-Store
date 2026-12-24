@@ -72,6 +72,10 @@ def business_overview(context):
 
         result["finance"] = build_financial_overview(orders)
 
+        from store.sales_charts import build_sales_charts
+
+        result["sales_charts"] = build_sales_charts(orders)
+
         result["stats"] = orders.aggregate(
 
             total=Count("pk"),
@@ -206,6 +210,20 @@ def business_overview(context):
     if can_view_products:
 
         products = product_admin.get_queryset(request)
+
+        if (
+            user.has_perm("store.view_productvariant")
+            or user.has_perm("store.change_productvariant")
+        ):
+
+            from store.inventory_analytics import (
+                build_inventory_analytics,
+            )
+
+            result["inventory_analytics"] = (
+                build_inventory_analytics(products)
+            )
+
 
         result["available_products"] = (
             products.filter(

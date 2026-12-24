@@ -2618,24 +2618,37 @@ body.v36-product-page {
 
             </form>
 
-            <a class="stylist-link"
-               href="{% url 'style_me' %}">
+            
+            <!-- VGB-PHASE-3-6-9 -->
 
-                <div>
+            <a
+                class="stylist-link v369-entry"
+                id="v369StyleProduct"
+                data-product-id="{{ product.pk }}"
+                data-stylist-url="{% url 'style_me' %}"
+                href="{% url 'style_me' %}?product={{ product.pk }}"
+            >
 
-                    <strong>
-                        &#10022; Need styling advice?
-                    </strong>
+                <span class="v369-entry-icon">
+                    &#10022;
+                </span>
 
-                    <small>
-                        Discover outfit ideas with our AI stylist.
+                <span class="v369-entry-content">
+
+                    <strong>Style this piece</strong>
+
+                    <small id="v369EntryDescription">
+                        Ask our AI stylist to complete your outfit.
                     </small>
 
-                </div>
+                </span>
 
-                <span class="arrow">&rarr;</span>
+                <span class="v369-entry-arrow">
+                    &#8599;
+                </span>
 
             </a>
+
 
             
             <!-- VGB-PHASE-3-6-6 -->
@@ -3543,6 +3556,224 @@ installColourThumbnails();
 <!-- VGB-PHASE-3-6-8 -->
 
 {% include "store/_mobile_purchase_bar.html" %}
+
+
+<style id="v369ProductStyles">
+
+.v36-main .information .v369-entry {
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:flex-start;
+    gap:15px;
+    overflow:hidden;
+    margin-top:20px;
+    padding:20px;
+    border:1px solid #d8e2d3;
+    border-radius:16px;
+    background:linear-gradient(
+        115deg,
+        #edf2e7,
+        #f4f4ea
+    );
+    text-decoration:none;
+    color:#193e30;
+    transition:
+        background .3s ease,
+        border-color .3s ease,
+        transform .3s ease;
+}
+
+.v36-main .information .v369-entry:hover {
+    transform:translateY(-3px);
+    background:#e5eee0;
+    border-color:#a6b99f;
+}
+
+.v369-entry-icon {
+    display:grid;
+    place-items:center;
+    width:47px;
+    height:47px;
+    flex-shrink:0;
+    border-radius:14px;
+    color:#e1c597;
+    background:#193e30;
+    font-size:25px;
+    transition:transform .45s ease;
+}
+
+.v369-entry:hover .v369-entry-icon {
+    transform:rotate(12deg);
+}
+
+.v369-entry-content {
+    display:flex;
+    flex:1;
+    flex-direction:column;
+    gap:5px;
+    min-width:0;
+}
+
+.v369-entry-content strong {
+    color:#193e30;
+    font-family:Georgia,serif;
+    font-size:21px;
+    font-weight:500;
+    letter-spacing:-.4px;
+    line-height:1.2;
+}
+
+.v369-entry-content small {
+    display:block;
+    color:#647767;
+    font-size:12px;
+    line-height:1.6;
+    overflow-wrap:anywhere;
+}
+
+.v369-entry-arrow {
+    flex-shrink:0;
+    font-size:24px;
+    color:#193e30;
+}
+
+@media(max-width:600px) {
+
+    .v36-main .information .v369-entry {
+        padding:16px 14px;
+        gap:12px;
+    }
+
+    .v369-entry-icon {
+        width:41px;
+        height:41px;
+        font-size:22px;
+    }
+
+    .v369-entry-content strong {
+        font-size:19px;
+    }
+
+    .v369-entry-content small {
+        font-size:12px;
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    .v369-entry,
+    .v369-entry * {
+        transition:none !important;
+        animation:none !important;
+    }
+
+}
+
+</style>
+
+<script id="v369ProductController">
+
+(() => {
+
+    "use strict";
+
+    const link = document.getElementById(
+        "v369StyleProduct"
+    );
+
+    const description = document.getElementById(
+        "v369EntryDescription"
+    );
+
+    if (!link || !description) {
+        return;
+    }
+
+    function updateStylistLink() {
+
+        const url = new URL(
+            link.dataset.stylistUrl,
+            window.location.origin
+        );
+
+        const available = combinations.some(
+            item => item.stock > 0
+        );
+
+        if (!available) {
+
+            link.href = url.pathname;
+
+            description.textContent =
+                "Ask our stylist for available alternatives.";
+
+            return;
+
+        }
+
+        url.searchParams.set(
+            "product",
+            link.dataset.productId
+        );
+
+        const parts = [];
+
+        if (selectedColor) {
+
+            url.searchParams.set(
+                "color",
+                selectedColor
+            );
+
+            parts.push(selectedColor);
+
+        }
+
+        if (selectedSize) {
+
+            url.searchParams.set(
+                "size",
+                selectedSize
+            );
+
+            parts.push("Size " + selectedSize);
+
+        }
+
+        link.href = url.pathname + url.search;
+
+        if (parts.length) {
+
+            description.textContent =
+                parts.join(" / ") +
+                " \u00B7 Discover matching pieces.";
+
+        } else {
+
+            description.textContent =
+                "Ask our AI stylist to complete your outfit.";
+
+        }
+
+    }
+
+    document.addEventListener(
+        "vgb:selection-updated",
+        updateStylistLink
+    );
+
+    window.addEventListener(
+        "pageshow",
+        updateStylistLink
+    );
+
+    updateStylistLink();
+
+})();
+
+</script>
 
 </body>
 

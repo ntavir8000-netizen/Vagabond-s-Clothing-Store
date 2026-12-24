@@ -313,7 +313,12 @@ def available_products():
     return available_ai_products()
 
 
-def ask_gemini(history, message, products):
+def ask_gemini(
+    history,
+    message,
+    products,
+    product_context=None,
+):
     """
     Send the conversation and product catalogue to Gemini.
     """
@@ -369,6 +374,29 @@ def ask_gemini(history, message, products):
         "catalogue": catalogue,
     }
 
+    product_context_instruction = ""
+
+    if product_context:
+
+        from .ai_product_context import (
+            PRODUCT_CONTEXT_INSTRUCTIONS,
+            gemini_product_context,
+        )
+
+        if product_context["id"] not in catalogue_ids:
+
+            raise ValueError(
+                "Current product is unavailable."
+            )
+
+        conversation_data["current_product"] = (
+            gemini_product_context(product_context)
+        )
+
+        product_context_instruction = (
+            PRODUCT_CONTEXT_INSTRUCTIONS
+        )
+
     payload = {
         "system_instruction": {
             "parts": [
@@ -377,6 +405,7 @@ def ask_gemini(history, message, products):
                         SYSTEM_PROMPT
                         + "\n\n"
                         + ALTERNATIVE_INSTRUCTIONS
+                        + product_context_instruction
                         + "\n\nREQUIRED RESPONSE LANGUAGE:\n"
                         + language_instruction
                         + "\nApply this language to the reply "
@@ -734,6 +763,16 @@ def show_chat(
     )
 
     context = {
+        "stylist_product": getattr(
+            request,
+            "_vgb_stylist_product",
+            None,
+        ),
+        "stylist_context_warning": getattr(
+            request,
+            "_vgb_context_warning",
+            "",
+        ),
         "history": history,
         "draft": draft,
         "error": error,
@@ -769,6 +808,16 @@ def style_me(request):
         [],
     )
 
+    from .ai_product_context import resolve_product_context
+
+    current_product, context_warning = (
+        resolve_product_context(request.GET)
+    )
+
+    request._vgb_stylist_product = current_product
+
+    request._vgb_context_warning = context_warning
+
     if request.method == "GET":
 
         return show_chat(
@@ -791,6 +840,18 @@ def style_me(request):
         "message",
         "",
     ).strip()
+
+    if context_warning and request.GET.get("product"):
+
+        return show_chat(
+            request,
+            history,
+            draft=message[:MAX_MESSAGE_LENGTH],
+            error=(
+                "Please remove the unavailable product "
+                "or choose another product before sending."
+            ),
+        )
 
     if not message:
 
@@ -839,6 +900,38 @@ def style_me(request):
         if build_ai_product(product) is not None
     }
 
+    if current_product:
+
+        contextual_id = current_product["id"]
+
+        if contextual_id not in products:
+
+            contextual_product = available_products().filter(
+                pk=contextual_id
+            ).first()
+
+            if (
+                contextual_product is None
+                or build_ai_product(contextual_product) is None
+            ):
+
+                return show_chat(
+                    request,
+                    history,
+                    draft=message,
+                    error=(
+                        "This product is no longer available."
+                    ),
+                )
+
+            if len(products) >= 250:
+
+                products.pop(
+                    next(reversed(products))
+                )
+
+            products[contextual_id] = contextual_product
+
     if not products:
 
         return show_chat(
@@ -853,11 +946,22 @@ def style_me(request):
 
     try:
 
-        reply, product_ids, budget, preferences = ask_gemini(
-            history,
-            message,
-            products,
-        )
+        if current_product:
+
+            reply, product_ids, budget, preferences = ask_gemini(
+                history,
+                message,
+                products,
+                product_context=current_product,
+            )
+
+        else:
+
+            reply, product_ids, budget, preferences = ask_gemini(
+                history,
+                message,
+                products,
+            )
 
     except (
         requests.RequestException,
@@ -912,6 +1016,12 @@ def style_me(request):
     request.session[CHAT_SESSION_KEY] = history
 
     request.session.modified = True
+
+    if current_product:
+
+        return redirect(
+            current_product["chat_url"]
+        )
 
     return redirect("style_me")
 

@@ -1,0 +1,523 @@
+
+<!-- VGB-STYLIST-PRODUCT-CONTEXT -->
+
+{% if stylist_product %}
+
+<section
+    class="v369-context"
+    id="v369Context"
+    aria-labelledby="v369ContextTitle"
+>
+
+    <div class="v369-context-heading">
+
+        <span>
+            &#10022; Styling this piece
+        </span>
+
+        <a
+            class="v369-remove"
+            href="{% url 'style_me' %}"
+        >
+            Remove &times;
+        </a>
+
+    </div>
+
+    <div class="v369-product">
+
+        <a
+            class="v369-photo"
+            href="{{ stylist_product.product_url }}"
+            aria-label="Return to {{ stylist_product.name }}"
+        >
+
+            <span>V</span>
+
+            {% if stylist_product.image %}
+
+                <img
+                    src="{{ stylist_product.image }}"
+                    alt="{{ stylist_product.name }}"
+                    loading="lazy"
+                    decoding="async"
+                >
+
+            {% endif %}
+
+        </a>
+
+        <div class="v369-product-info">
+
+            <h2 id="v369ContextTitle">
+
+                <a href="{{ stylist_product.product_url }}">
+                    {{ stylist_product.name }}
+                </a>
+
+            </h2>
+
+            <div class="v369-selection">
+
+                {% if stylist_product.color %}
+
+                    <span>{{ stylist_product.color }}</span>
+
+                {% endif %}
+
+                {% if stylist_product.size %}
+
+                    <span>Size {{ stylist_product.size }}</span>
+
+                {% endif %}
+
+                <span class="v369-stock">
+                    In stock
+                </span>
+
+            </div>
+
+            <strong class="v369-price">
+                &#2547;{{ stylist_product.price_bdt|floatformat:2 }}
+            </strong>
+
+        </div>
+
+    </div>
+
+    <p class="v369-description">
+
+        Your stylist can use this piece when recommending
+        outfits, colours and matching items.
+
+    </p>
+
+    <div class="v369-prompts">
+
+        <button
+            type="button"
+            data-v369-prompt="Complete an outfit around this piece."
+        >
+            Complete the outfit
+        </button>
+
+        <button
+            type="button"
+            data-v369-prompt="What colours and clothing would match this piece?"
+        >
+            Find matching pieces
+        </button>
+
+        <button
+            type="button"
+            data-v369-prompt="Can I wear this to university? Suggest a suitable outfit."
+        >
+            University look
+        </button>
+
+        <button
+            type="button"
+            data-v369-prompt="Build a complete outfit including this piece within a total budget of BDT "
+        >
+            Set a budget
+        </button>
+
+    </div>
+
+</section>
+
+{% elif stylist_context_warning %}
+
+<div
+    class="v369-warning"
+    id="v369Warning"
+    role="alert"
+>
+
+    <p>{{ stylist_context_warning }}</p>
+
+    <a href="{% url 'style_me' %}">
+        Continue without this product
+    </a>
+
+</div>
+
+{% endif %}
+
+
+<style id="v369ContextStyles">
+
+.v369-context {
+    padding:22px;
+    margin:18px 0;
+    border:1px solid #d9e3d5;
+    border-radius:20px;
+    background:
+        radial-gradient(
+            circle at 98% 0,
+            rgba(199,216,191,.35),
+            transparent 45%
+        ),
+        linear-gradient(
+            125deg,
+            #f5f7ef,
+            #fffefa
+        );
+    box-shadow:0 9px 25px rgba(25,62,48,.04);
+}
+
+.v369-context-heading {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-bottom:18px;
+}
+
+.v369-context-heading > span {
+    color:#8c7042;
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:1.6px;
+    text-transform:uppercase;
+}
+
+.v369-remove {
+    display:inline-flex;
+    align-items:center;
+    min-height:36px;
+    padding:0 11px;
+    border-radius:30px;
+    border:1px solid #dce3d6;
+    background:#fffefa;
+    color:#586d5c;
+    font-size:12px;
+    font-weight:500;
+    text-decoration:none;
+    transition:background .2s ease;
+}
+
+.v369-remove:hover {
+    background:#f3e9e4;
+    color:#924a3c;
+}
+
+.v369-product {
+    display:flex;
+    align-items:center;
+    gap:18px;
+}
+
+.v369-photo {
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:100px;
+    height:120px;
+    flex-shrink:0;
+    overflow:hidden;
+    border-radius:14px;
+    background:#eaece1;
+    text-decoration:none;
+}
+
+.v369-photo > span {
+    font-family:Georgia,serif;
+    font-size:47px;
+    font-style:italic;
+    color:#98a790;
+}
+
+.v369-photo img {
+    position:absolute;
+    inset:0;
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.v369-product-info {
+    flex:1;
+    min-width:0;
+}
+
+.v369-product-info h2 {
+    margin:0;
+    padding:0;
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:25px;
+    font-weight:500;
+    letter-spacing:-.6px;
+    line-height:1.2;
+    color:#193e30;
+    overflow-wrap:anywhere;
+}
+
+.v369-product-info h2 a {
+    color:inherit;
+    text-decoration:none;
+}
+
+.v369-selection {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:7px;
+    margin:12px 0;
+}
+
+.v369-selection span {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:27px;
+    padding:5px 10px;
+    border-radius:7px;
+    font-size:12px;
+    font-weight:500;
+    background:#fffefa;
+    color:#48614d;
+    border:1px solid #dfe6d9;
+}
+
+.v369-selection .v369-stock {
+    background:#e4efe1;
+    color:#396345;
+    border-color:#d3e4ce;
+}
+
+.v369-price {
+    display:block;
+    font-family:Georgia,serif;
+    font-size:25px;
+    font-weight:500;
+    color:#193e30;
+    line-height:1.2;
+}
+
+.v369-description {
+    margin:17px 0;
+    padding:0;
+    color:#647767;
+    font-size:14px;
+    line-height:1.7;
+}
+
+.v369-prompts {
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:9px;
+    padding-top:17px;
+    border-top:1px solid #e0e6da;
+}
+
+.v369-prompts button {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:10px 15px;
+    min-height:43px;
+    border-radius:30px;
+    border:1px solid #d5dfd0;
+    background:#fffefa;
+    color:#193e30;
+    font-family:inherit;
+    font-size:13px;
+    font-weight:500;
+    cursor:pointer;
+    transition:
+        background .23s ease,
+        color .23s ease,
+        border-color .23s ease;
+}
+
+.v369-prompts button:hover {
+    background:#193e30;
+    color:#fffefa;
+    border-color:#193e30;
+}
+
+.v369-context button:focus-visible,
+.v369-context a:focus-visible {
+    outline:2px solid #af8a52;
+    outline-offset:4px;
+}
+
+.v369-warning {
+    padding:18px 20px;
+    margin:18px 0;
+    background:#faf1e2;
+    color:#805e2c;
+    border:1px solid #ecdfc7;
+    border-radius:15px;
+    font-size:14px;
+    line-height:1.7;
+}
+
+.v369-warning p {
+    margin:0 0 10px;
+}
+
+.v369-warning a {
+    color:#193e30;
+    font-weight:600;
+}
+
+@media(max-width:600px) {
+
+    .v369-context {
+        margin:14px 0;
+        padding:17px;
+        border-radius:16px;
+    }
+
+    .v369-context-heading {
+        margin-bottom:15px;
+        gap:8px;
+    }
+
+    .v369-context-heading > span {
+        font-size:10px;
+        letter-spacing:1.2px;
+    }
+
+    .v369-product {
+        gap:14px;
+    }
+
+    .v369-photo {
+        width:82px;
+        height:105px;
+        border-radius:12px;
+    }
+
+    .v369-product-info h2 {
+        font-size:21px;
+    }
+
+    .v369-price {
+        font-size:22px;
+    }
+
+    .v369-selection {
+        gap:5px;
+        margin:10px 0;
+    }
+
+    .v369-selection span {
+        padding:5px 8px;
+        font-size:11px;
+    }
+
+    .v369-description {
+        font-size:13px;
+    }
+
+    .v369-prompts {
+        gap:7px;
+    }
+
+    .v369-prompts button {
+        font-size:12px;
+        min-height:44px;
+        padding:9px 13px;
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    .v369-context *,
+    .v369-entry * {
+        transition:none !important;
+        animation:none !important;
+    }
+
+}
+
+</style>
+
+
+<script id="v369ContextController">
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const context = document.getElementById(
+        "v369Context"
+    );
+
+    const input = document.getElementById(
+        "messageInput"
+    );
+
+    if (!context || !input) {
+        return;
+    }
+
+    const photo = context.querySelector(
+        ".v369-photo img"
+    );
+
+    if (photo) {
+
+        function removeBrokenPhoto() {
+            photo.remove();
+        }
+
+        photo.addEventListener(
+            "error",
+            removeBrokenPhoto
+        );
+
+        if (
+            photo.complete &&
+            photo.naturalWidth === 0
+        ) {
+
+            removeBrokenPhoto();
+
+        }
+
+    }
+
+    context.querySelectorAll(
+        "[data-v369-prompt]"
+    ).forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            const prompt = button.dataset.v369Prompt || "";
+
+            input.value = prompt;
+
+            input.dispatchEvent(
+                new Event("input", {
+                    bubbles:true
+                })
+            );
+
+            input.focus();
+
+            input.setSelectionRange(
+                input.value.length,
+                input.value.length
+            );
+
+            input.scrollIntoView({
+                block:"nearest",
+                behavior:window.matchMedia(
+                    "(prefers-reduced-motion: reduce)"
+                ).matches ? "auto" : "smooth"
+            });
+
+        });
+
+    });
+
+});
+
+</script>

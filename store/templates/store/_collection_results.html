@@ -15,7 +15,7 @@
 
         <a
             class="v34-clear-all"
-            href="{% url 'home' %}#products"
+            href="{{ collection_url }}#products"
             data-clear-filters
         >
             Clear all
@@ -250,7 +250,38 @@
                 
 {% empty %}
 
-    <div class="v34-empty">
+    
+{% if collection and not collection_total %}
+
+    <div class="v34-empty v35-empty">
+
+        <div class="v35-empty-monogram">
+            V
+        </div>
+
+        <span class="v35-empty-label">
+            {{ collection.title }}
+        </span>
+
+        <h3>A new collection awaits.</h3>
+
+        <p>
+            There are no pieces in this collection right now.
+            Explore the rest of our store in the meantime.
+        </p>
+
+        <a
+            class="v34-reset"
+            href="{% url 'home' %}#products"
+        >
+            Explore all pieces &#8594;
+        </a>
+
+    </div>
+
+{% else %}
+
+<div class="v34-empty">
 
         <div class="v34-empty-mark">
             V
@@ -273,7 +304,7 @@
         {% endif %}
 
         <a
-            href="{% url 'home' %}#products"
+            href="{{ collection_url }}#products"
             class="v34-reset"
             data-clear-filters
         >
@@ -281,6 +312,10 @@
         </a>
 
     </div>
+
+
+
+{% endif %}
 
 {% endfor %}
             </div>

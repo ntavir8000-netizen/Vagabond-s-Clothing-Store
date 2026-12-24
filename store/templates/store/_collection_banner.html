@@ -1,0 +1,172 @@
+
+<!-- VGB-PHASE-3-5-BANNER -->
+
+<div class="v35-shell">
+
+    <nav class="v35-breadcrumb" aria-label="Breadcrumb">
+
+        <a href="{% url 'home' %}">
+            Home
+        </a>
+
+        <span aria-hidden="true">/</span>
+
+        <a href="{% url 'home' %}#products">
+            Shop
+        </a>
+
+        <span aria-hidden="true">/</span>
+
+        <span aria-current="page">
+            {{ collection.title }}
+        </span>
+
+    </nav>
+
+    <section
+        class="v35-banner v35-{{ collection.theme }}"
+        aria-labelledby="v35-title"
+    >
+
+        <div class="v35-copy">
+
+            <div class="v35-copy-inner">
+
+                <div class="v35-eyebrow">
+
+                    <i aria-hidden="true"></i>
+
+                    Collection {{ collection.number }}
+
+                    <span>/</span>
+
+                    {{ collection.title }}
+
+                </div>
+
+                <h1 id="v35-title">
+
+                    {{ collection.headline }}
+
+                    <em>{{ collection.accent }}</em>
+
+                </h1>
+
+                <p class="v35-description">
+                    {{ collection.description }}
+                </p>
+
+                <div class="v35-actions">
+
+                    {% if collection_total %}
+
+                        <a
+                            class="v35-shop-button"
+                            href="#products"
+                        >
+                            Explore {{ collection.title }}
+                            <span>&#8594;</span>
+                        </a>
+
+                    {% else %}
+
+                        <a
+                            class="v35-shop-button"
+                            href="{% url 'home' %}#products"
+                        >
+                            Shop all pieces
+                            <span>&#8594;</span>
+                        </a>
+
+                    {% endif %}
+
+                    <span class="v35-count">
+
+                        {{ collection_total }}
+                        piece{{ collection_total|pluralize }}
+
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="v35-ring v35-ring-one"></div>
+
+            <div class="v35-ring v35-ring-two"></div>
+
+        </div>
+
+        <div class="v35-photography">
+
+            {% if collection_photo %}
+
+                <a
+                    class="v35-photo-link"
+                    href="{% url 'product_detail' collection_photo.product.id %}"
+                >
+
+                    <img
+                        src="{{ collection_photo.image }}"
+                        alt="{{ collection_photo.product.name }}"
+                        fetchpriority="high"
+                        decoding="async"
+                    >
+
+                    <div class="v35-photo-shade"></div>
+
+                    <div class="v35-photo-caption">
+
+                        <span>Featured piece</span>
+
+                        <strong>
+                            {{ collection_photo.product.name }}
+                        </strong>
+
+                        <small>
+
+                            &#2547;{{ collection_photo.product.price|floatformat:2 }}
+
+                            {% if collection_photo.color %}
+
+                                &nbsp; / &nbsp;
+                                {{ collection_photo.color }}
+
+                            {% endif %}
+
+                        </small>
+
+                    </div>
+
+                    <span
+                        class="v35-photo-arrow"
+                        aria-hidden="true"
+                    >
+                        &#8599;
+                    </span>
+
+                </a>
+
+            {% else %}
+
+                <div class="v35-brand-art" aria-hidden="true">
+
+                    <div class="v35-art-circle">
+
+                        <span>V</span>
+
+                    </div>
+
+                    <p>Vagabond's</p>
+
+                    <small>Wear your own way</small>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+</div>

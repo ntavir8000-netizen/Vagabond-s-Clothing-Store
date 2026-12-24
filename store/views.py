@@ -441,13 +441,37 @@ def build_storefront_gallery(products):
     return products, gallery
 
 
-def home(request):
+def home(request, category_slug=None):
+
+    from django.db.models import Count
+    from django.urls import reverse
 
     from .storefront_filters import filter_storefront
+    from .collections_data import get_collection
+
+    collection = None
 
     queryset = Product.objects.filter(
         available=True
     ).order_by("id")
+
+    params = request.GET.copy()
+
+    if category_slug is not None:
+
+        collection = get_collection(
+            category_slug,
+            Product.CATEGORY_CHOICES,
+        )
+
+        queryset = queryset.filter(
+            category=category_slug
+        )
+
+        # Collection URLs determine their own category.
+        # Query parameters cannot override the collection.
+
+        params.pop("category", None)
 
     products, storefront_gallery = build_storefront_gallery(
         queryset
@@ -455,17 +479,39 @@ def home(request):
 
     context = filter_storefront(
         products,
-        request.GET,
+        params,
         Product.CATEGORY_CHOICES,
     )
 
+    collection_url = (
+        collection["url"]
+        if collection
+        else reverse("home")
+    )
+
     context.update({
+
         "storefront_gallery": storefront_gallery,
+
         "storefront_cart_count": sum(
             item["quantity"]
             for item in request.session.get("cart", [])
         ),
+
         "categories": Product.CATEGORY_CHOICES,
+
+        "collection": collection,
+
+        "collection_url": collection_url,
+
+        "collection_total": len(products),
+
+        "collection_photo": (
+            storefront_gallery[0]
+            if storefront_gallery
+            else None
+        ),
+
     })
 
     if request.GET.get("_collection") == "1":
@@ -475,6 +521,39 @@ def home(request):
             "store/_collection_results.html",
             context,
         )
+
+    category_counts = {
+
+        row["category"]: row["total"]
+
+        for row in Product.objects.filter(
+            available=True
+        ).values(
+            "category"
+        ).annotate(
+            total=Count("pk")
+        )
+
+    }
+
+    context["collection_links"] = [
+
+        {
+            "slug": slug,
+            "label": label,
+
+            "url": reverse(
+                "collection",
+                kwargs={"category_slug": slug},
+            ),
+
+            "count": category_counts.get(slug, 0),
+
+            "current": slug == category_slug,
+        }
+
+        for slug, label in Product.CATEGORY_CHOICES
+    ]
 
     return render(
         request,

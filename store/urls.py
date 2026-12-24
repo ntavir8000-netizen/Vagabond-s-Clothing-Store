@@ -5,6 +5,15 @@ from . import outfits, tracking, views, buy_now
 
 urlpatterns = [
 
+    # Phase 3.5 - Dedicated category collections
+
+    path(
+        "collections/<slug:category_slug>/",
+        views.home,
+        name="collection",
+    ),
+
+
     # Homepage
 
     path(

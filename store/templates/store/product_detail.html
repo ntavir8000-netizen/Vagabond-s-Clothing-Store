@@ -2677,6 +2677,10 @@ body.v36-product-page {
         &copy; {% now "Y" %} Vagabond's Clothing Store
     </span>
 
+    <nav aria-label="Customer care" style="display:flex;flex-wrap:wrap;gap:16px;font-size:14px">
+        <style>footer nav[aria-label="Customer care"] a {color:#fffef7;text-underline-offset:4px}</style>
+        {% include "store/_info_links.html" %}
+    </nav>
 </footer>
 
 {{ inventory|json_script:"inventoryData" }}

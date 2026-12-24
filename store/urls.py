@@ -5,7 +5,12 @@ from . import outfits, tracking, views, buy_now
 
 from . import product_reviews
 
+from .store_info import store_info
+
 urlpatterns = [
+    path("about/", store_info, {"page": "about"}, name="about_us"),
+    path("contact/", store_info, {"page": "contact"}, name="contact_us"),
+    path("returns/", store_info, {"page": "returns"}, name="returns_exchanges"),
 
     path(
         "product/<int:product_id>/review/",

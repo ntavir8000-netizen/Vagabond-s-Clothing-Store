@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }} | Vagabond's</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f6ef;color:#183e31;font:16px/1.65 Arial,sans-serif}
+a{color:inherit;text-underline-offset:4px}
+a:focus-visible{outline:3px solid #b78c45;outline-offset:4px}
+.navigation{display:flex;justify-content:space-between}
+.info{max-width:1110px;margin:auto;padding:24px clamp(16px,4vw,44px) 64px}
+.crumb{font-size:14px;margin-bottom:20px}
+.crest{background:radial-gradient(circle at 95% 90%,#37604a,transparent 52%),#103629;color:#fffdf5;border-radius:22px;padding:clamp(26px,6vw,68px);position:relative;overflow:hidden;isolation:isolate}
+.crest:after{content:"V";font:italic 310px Georgia;position:absolute;right:6%;top:-85px;opacity:.07;z-index:-1}
+.crest small{font:bold 11px Arial;letter-spacing:2px;color:#e5c899}
+.crest h1{font:normal clamp(35px,6vw,68px)/1.06 Georgia;margin:18px 0;letter-spacing:-.04em}
+.crest p{max-width:52ch;margin:0;color:#edf1e9}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin:22px 0}
+.tiles section{padding:clamp(20px,3vw,34px);background:#fffef9;border:1px solid #e2e3d8;border-radius:18px;overflow-wrap:anywhere}
+.tiles h2{font:normal 28px Georgia;margin:0 0 12px}
+.tiles p{color:#42564f;margin:8px 0 18px}
+.tiles a{display:inline-block;padding:9px 0;font-weight:bold}
+.tiles .cta{background:#194433;color:white;border-radius:9px;padding:12px 20px;text-decoration:none}
+.info-end{background:#102f25;color:#fffef7;padding:36px 6%;display:flex;align-items:center;flex-wrap:wrap;gap:12px 26px;font-size:14px}
+.info-end strong{font:bold 24px Georgia;margin-right:auto}
+.info-end a{padding:8px 0}
+</style>
+{% include "store/_storefront_navigation_styles.html" %}
+</head>
+<body>
+{% include "store/_storefront_navigation.html" with product_navigation=True %}
+<main class="info">
+<nav class="crumb" aria-label="Breadcrumb"><a href="{% url 'home' %}">Home</a> &nbsp; / &nbsp; {{ title }}</nav>
+<div class="crest">
+<small>VAGABOND'S &nbsp; / &nbsp; {% if page == 'about' %}THE BRAND{% else %}CUSTOMER CARE{% endif %}</small>
+<h1>{{ title }}</h1>
+{% if page == 'about' %}<p>Everyday clothing for the way you live, from the first lecture of the morning to a late dinner with friends.</p>
+{% elif page == 'contact' %}<p>Choosing a size or checking on an order? Get in touch with Vagabond's.</p>
+{% else %}<p>Check the conditions below before sending an item back.</p>{% endif %}
+</div>
+<div class="tiles">
+{% if page == 'about' %}
+<section><h2>Why Vagabond's?</h2><p>We like the pieces you reach for again and again. A favourite T-shirt can feel different with a change of colour, a looser fit or a new pairing.</p><p>Our shop shows the sizes available in each colour so you can choose a piece that suits you.</p><a class="cta" href="{% url 'home' %}#products">Shop the collection &rarr;</a></section>
+<section><h2>Start with your plans</h2><p>Tell our AI stylist where you're headed, which colours you like and how much you'd like to spend. It suggests pieces from our collection.</p><a href="{% url 'style_me' %}">Try Style Me &rarr;</a></section>
+{% elif page == 'contact' %}
+<section><h2>Get in touch</h2>
+{% if email %}<div><a href="mailto:{{ email }}">{{ email }}</a></div>{% endif %}
+{% if whatsapp %}<div><a href="https://wa.me/{{ whatsapp }}">WhatsApp +{{ whatsapp }}</a></div>{% endif %}
+{% if hours %}<p><strong>Support hours</strong><br>{{ hours }}</p>{% endif %}
+{% if address %}<address>{{ address }}</address>{% endif %}
+</section>
+<section><h2>Already ordered?</h2><p>Use your order number and checkout phone number to check your delivery. If you contact us, include the order number and the item name. Keep passwords and payment codes private.</p><a class="cta" href="{% url 'track_order' %}">Track my order &rarr;</a><br><a href="{% url 'returns_exchanges' %}">Read our return policy</a></section>
+{% else %}
+{% for heading, text in policy %}<section><h2>{{ heading }}</h2><p>{{ text|linebreaksbr }}</p></section>{% endfor %}
+<section><h2>Contact us about an item</h2><p>Tell us your order number, which item you received and what you would like us to help with. Please wait for the return address and instructions before shipping anything.</p><a class="cta" href="{% url 'contact_us' %}">Contact us &rarr;</a></section>
+{% endif %}
+</div>
+</main>
+<footer class="info-end"><strong>Vagabond's</strong>{% include "store/_info_links.html" %}</footer>
+{% include "store/_storefront_navigation_script.html" %}
+</body>
+</html>

@@ -1367,3 +1367,9 @@ class RestockAdmin(admin.ModelAdmin):
                 "admin:store_restock_changelist"
             )
 
+
+# =====================================================
+# PHASE 6.5.3 - PRODUCT REVIEW MODERATION
+# =====================================================
+
+from . import review_admin

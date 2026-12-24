@@ -3,7 +3,16 @@ from django.urls import path, include
 from . import outfits, tracking, views, buy_now
 
 
+from . import product_reviews
+
 urlpatterns = [
+
+    path(
+        "product/<int:product_id>/review/",
+        product_reviews.submit_product_review,
+        name="submit_product_review",
+    ),
+
 
     # Phase 3.5 - Dedicated category collections
 

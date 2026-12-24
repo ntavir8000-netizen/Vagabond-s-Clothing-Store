@@ -627,3 +627,240 @@ class Restock(models.Model):
             f"{self.item.product_name}"
         )
 
+
+# =====================================================
+# PHASE 6.5.1 - PRODUCT REVIEW SYSTEM
+# =====================================================
+
+from django.core.exceptions import ValidationError
+
+from django.core.validators import (
+    MinLengthValidator,
+    MaxLengthValidator,
+    MinValueValidator,
+    MaxValueValidator,
+)
+
+from django.db.models import Q
+
+
+class ProductReviewQuerySet(models.QuerySet):
+
+    def approved(self):
+        return self.filter(status="approved")
+
+    def pending(self):
+        return self.filter(status="pending")
+
+    def rejected(self):
+        return self.filter(status="rejected")
+
+    def for_product(self, product):
+        return self.filter(product=product)
+
+    def for_customer(self, customer):
+        return self.filter(customer=customer)
+
+
+class ProductReview(models.Model):
+
+    class Status(models.TextChoices):
+
+        PENDING = "pending", "Pending"
+
+        APPROVED = "approved", "Approved"
+
+        REJECTED = "rejected", "Rejected"
+
+
+    customer = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="product_reviews",
+    )
+
+    product = models.ForeignKey(
+        Product,
+        on_delete=models.CASCADE,
+        related_name="reviews",
+    )
+
+    rating = models.PositiveSmallIntegerField(
+        validators=[
+            MinValueValidator(1),
+            MaxValueValidator(5),
+        ],
+        help_text="Choose a rating between 1 and 5.",
+    )
+
+    title = models.CharField(
+        max_length=150,
+        blank=True,
+        default="",
+        help_text="Optional review heading.",
+    )
+
+    comment = models.TextField(
+        max_length=2000,
+        validators=[
+            MinLengthValidator(10),
+            MaxLengthValidator(2000),
+        ],
+        help_text="Write between 10 and 2000 characters.",
+    )
+
+    status = models.CharField(
+        max_length=20,
+        choices=Status.choices,
+        default=Status.PENDING,
+        db_index=True,
+    )
+
+    moderated_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="moderated_product_reviews",
+    )
+
+    moderated_at = models.DateTimeField(
+        null=True,
+        blank=True,
+    )
+
+    rejection_reason = models.CharField(
+        max_length=500,
+        blank=True,
+        default="",
+        help_text="Internal moderation explanation.",
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+    )
+
+    updated_at = models.DateTimeField(
+        auto_now=True,
+    )
+
+    objects = ProductReviewQuerySet.as_manager()
+
+
+    class Meta:
+
+        ordering = [
+            "-created_at",
+            "-pk",
+        ]
+
+        verbose_name = "Product review"
+
+        verbose_name_plural = "Product reviews"
+
+        constraints = [
+
+            models.UniqueConstraint(
+                fields=["customer", "product"],
+                name="vgb_unique_customer_review",
+            ),
+
+            models.CheckConstraint(
+                condition=(
+                    Q(rating__gte=1)
+                    & Q(rating__lte=5)
+                ),
+                name="vgb_review_rating_1_to_5",
+            ),
+
+            models.CheckConstraint(
+                condition=Q(
+                    status__in=[
+                        "pending",
+                        "approved",
+                        "rejected",
+                    ]
+                ),
+                name="vgb_review_valid_status",
+            ),
+
+        ]
+
+        indexes = [
+
+            models.Index(
+                fields=[
+                    "product",
+                    "status",
+                    "-created_at",
+                ],
+                name="vgb_review_product_status",
+            ),
+
+            models.Index(
+                fields=[
+                    "status",
+                    "-created_at",
+                ],
+                name="vgb_review_moderation",
+            ),
+
+        ]
+
+
+    def clean(self):
+
+        super().clean()
+
+        self.title = (self.title or "").strip()
+
+        self.comment = (self.comment or "").strip()
+
+        self.rejection_reason = (
+            self.rejection_reason or ""
+        ).strip()
+
+        errors = {}
+
+        if len(self.comment) < 10:
+
+            errors["comment"] = (
+                "Please write at least 10 characters."
+            )
+
+        if (
+            self.moderated_by_id
+            and self.customer_id
+            and self.moderated_by_id == self.customer_id
+        ):
+
+            errors["moderated_by"] = (
+                "A customer cannot moderate their own review."
+            )
+
+        if errors:
+            raise ValidationError(errors)
+
+
+    @property
+    def is_approved(self):
+        return self.status == self.Status.APPROVED
+
+
+    @property
+    def is_pending(self):
+        return self.status == self.Status.PENDING
+
+
+    @property
+    def is_rejected(self):
+        return self.status == self.Status.REJECTED
+
+
+    def __str__(self):
+
+        return (
+            f"{self.product.name} - "
+            f"{self.rating}/5 - "
+            f"{self.get_status_display()}"
+        )

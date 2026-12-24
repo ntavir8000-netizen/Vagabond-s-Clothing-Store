@@ -1,0 +1,1075 @@
+<!-- VAGABOND PHASE 6.5.2 -->
+
+<style>
+
+.v652-reviews,
+.v652-reviews * {
+    box-sizing: border-box;
+}
+
+.v652-reviews {
+    width: 100%;
+    min-width: 0;
+    margin: 48px 0 35px;
+    padding: 34px;
+    border-radius: 22px;
+    background: #fffefa;
+    border: 1px solid #dfe5d9;
+    box-shadow: 0 9px 26px rgba(25,62,48,.045);
+    color: #193e30;
+    scroll-margin-top: 100px;
+}
+
+.v652-reviews .v652-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 25px;
+}
+
+.v652-reviews .v652-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-size: 10px;
+    color: #8e6d3f;
+    font-weight: 600;
+    letter-spacing: 1.7px;
+    text-transform: uppercase;
+}
+
+.v652-reviews .v652-eyebrow::before {
+    content: "";
+    width: 26px;
+    height: 1px;
+    background: #b79866;
+}
+
+.v652-reviews .v652-heading h2 {
+    font-family: Georgia,serif;
+    font-size: clamp(30px,4vw,42px);
+    font-weight: 400;
+    line-height: 1.18;
+    letter-spacing: -1.3px;
+    color: #193e30;
+    padding: 0;
+    margin: 12px 0;
+}
+
+.v652-reviews .v652-heading em {
+    color: #927345;
+    font-weight: 400;
+}
+
+.v652-reviews .v652-heading p {
+    max-width: 560px;
+    color: #647568;
+    font-size: 14px;
+    line-height: 1.75;
+    margin: 0;
+}
+
+.v652-reviews .v652-monogram {
+    width: 67px;
+    height: 67px;
+    flex: 0 0 67px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: #9b8052;
+    border: 1px solid #e5d8bf;
+    background: #f7f2e7;
+    font-family: Georgia,serif;
+    font-style: italic;
+    font-size: 38px;
+}
+
+/* Guest state */
+
+.v652-reviews .v652-guest {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    background: #f1f4eb;
+    border: 1px solid #e0e8d9;
+    border-radius: 16px;
+    padding: 25px;
+}
+
+.v652-reviews .v652-guest strong {
+    display: block;
+    margin-bottom: 6px;
+    color: #214735;
+    font-family: Georgia,serif;
+    font-size: 22px;
+    font-weight: 400;
+}
+
+.v652-reviews .v652-guest p {
+    margin: 0;
+    color: #67786a;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+/* Buttons */
+
+.v652-reviews .v652-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    min-height: 49px;
+    padding: 14px 24px;
+    border-radius: 11px;
+    background: #193e30;
+    color: #fffefa;
+    border: 1px solid #193e30;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        background .25s,
+        transform .25s,
+        box-shadow .25s;
+}
+
+.v652-reviews .v652-button:hover {
+    background: #28583f;
+    color: #fffefa;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 19px rgba(25,62,48,.15);
+}
+
+.v652-reviews .v652-button:disabled {
+    opacity: .65;
+    cursor: progress;
+    transform: none;
+}
+
+/* Review form */
+
+.v652-reviews .v652-form {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.v652-reviews .v652-rating-panel {
+    margin: 0 0 23px;
+    padding: 24px;
+    background: #f8f7ef;
+    border: 1px solid #e4e6d9;
+    border-radius: 16px;
+    min-width: 0;
+}
+
+.v652-reviews .v652-rating-panel legend {
+    color: #31513c;
+    padding: 0 7px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.v652-reviews .v652-rating-line {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 21px;
+}
+
+.v652-reviews .v652-stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.v652-reviews .v652-star {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 48px;
+    margin: 0;
+    padding: 0;
+    cursor: pointer;
+    border-radius: 9px;
+}
+
+.v652-reviews .v652-star input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.v652-reviews .v652-star svg {
+    width: 36px;
+    height: 36px;
+    fill: #e2e5d9;
+    stroke: #c9cfbf;
+    stroke-width: 1.1px;
+    pointer-events: none;
+    transition:
+        transform .2s,
+        fill .2s,
+        stroke .2s;
+}
+
+.v652-reviews .v652-star.selected svg,
+.v652-reviews .v652-star input:checked + svg {
+    fill: #d7aa52;
+    stroke: #bd8d35;
+}
+
+.v652-reviews .v652-star:hover svg {
+    transform: translateY(-3px) scale(1.1);
+}
+
+.v652-reviews .v652-star:focus-within {
+    outline: 2px solid #a9854f;
+    outline-offset: 3px;
+}
+
+.v652-reviews .v652-rating-text {
+    color: #72572f;
+    font-family: Georgia,serif;
+    font-size: 19px;
+    font-weight: 400;
+}
+
+/* Text inputs */
+
+.v652-reviews .v652-field {
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 22px;
+}
+
+.v652-reviews .v652-label {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+    color: #31513d;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.v652-reviews .v652-optional {
+    color: #778477;
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.v652-reviews .v652-field input,
+.v652-reviews .v652-field textarea {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 15px 17px;
+    color: #233e2e;
+    background: #fffefa;
+    border: 1px solid #d6dfd1;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1.65;
+    transition:
+        border-color .2s,
+        box-shadow .2s;
+}
+
+.v652-reviews .v652-field input:focus,
+.v652-reviews .v652-field textarea:focus {
+    border-color: #76997b;
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(33,84,54,.06);
+}
+
+.v652-reviews .v652-field textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.v652-reviews .v652-field input::placeholder,
+.v652-reviews .v652-field textarea::placeholder {
+    color: #899287;
+}
+
+.v652-reviews .v652-counter {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 9px;
+    color: #68796b;
+    font-size: 12px;
+}
+
+.v652-reviews .v652-counter .warning {
+    color: #a05f20;
+    font-weight: 600;
+}
+
+.v652-reviews .v652-error {
+    color: #9a3737;
+    background: #fff1ed;
+    border: 1px solid #efd7cd;
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-size: 13px;
+    line-height: 1.65;
+    margin-top: 10px;
+}
+
+.v652-reviews .v652-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding-top: 21px;
+    border-top: 1px solid #e2e7dc;
+}
+
+.v652-reviews .v652-notice {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    max-width: 430px;
+    color: #647568;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.v652-reviews .v652-notice svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    color: #52735b;
+}
+
+/* Submission status */
+
+.v652-reviews .v652-status {
+    padding: 24px;
+    border: 1px solid #e6dfca;
+    border-radius: 16px;
+    background: #fcf7e9;
+    color: #79591c;
+}
+
+.v652-reviews .v652-status.approved {
+    background: #edf5ea;
+    border-color: #d8e9d5;
+    color: #255e37;
+}
+
+.v652-reviews .v652-status.rejected {
+    background: #fff1ee;
+    border-color: #efd7cf;
+    color: #993d39;
+}
+
+.v652-reviews .v652-status strong {
+    display: block;
+    font-family: Georgia,serif;
+    font-size: 24px;
+    font-weight: 400;
+    margin-bottom: 10px;
+}
+
+.v652-reviews .v652-status p {
+    margin: 0;
+    font-size: 13px;
+    color: inherit;
+    line-height: 1.7;
+}
+
+.v652-reviews .v652-submitted {
+    margin-top: 19px;
+    padding-top: 17px;
+    border-top: 1px solid rgba(45,73,44,.13);
+}
+
+.v652-reviews .v652-submitted b {
+    display: block;
+    color: #806229;
+    margin-bottom: 8px;
+    font-size: 15px;
+}
+
+.v652-reviews .v652-submitted-comment {
+    color: #3a5141;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.v652-reviews .v652-submitted-date {
+    display: block;
+    margin-top: 13px;
+    color: #68776a;
+    font-size: 11px;
+}
+
+.v652-reviews .v652-button:focus-visible {
+    outline: 3px solid #b28c51;
+    outline-offset: 4px;
+}
+
+@media(max-width:700px) {
+
+    .v652-reviews {
+        padding: 21px 17px;
+        border-radius: 17px;
+        margin: 32px 0;
+    }
+
+    .v652-reviews .v652-heading {
+        gap: 12px;
+    }
+
+    .v652-reviews .v652-heading h2 {
+        font-size: 31px;
+    }
+
+    .v652-reviews .v652-heading p {
+        font-size: 13px;
+    }
+
+    .v652-reviews .v652-monogram {
+        width: 44px;
+        height: 44px;
+        flex-basis: 44px;
+        font-size: 26px;
+    }
+
+    .v652-reviews .v652-guest {
+        padding: 19px 16px;
+    }
+
+    .v652-reviews .v652-guest strong {
+        font-size: 21px;
+    }
+
+    .v652-reviews .v652-rating-panel {
+        padding: 18px 11px;
+    }
+
+    .v652-reviews .v652-rating-line {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .v652-reviews .v652-stars {
+        gap: 2px;
+        width: 100%;
+    }
+
+    .v652-reviews .v652-star {
+        width: 20%;
+        max-width: 48px;
+        height: 46px;
+    }
+
+    .v652-reviews .v652-star svg {
+        width: 31px;
+        height: 31px;
+        max-width: 100%;
+    }
+
+    .v652-reviews .v652-field input,
+    .v652-reviews .v652-field textarea {
+        font-size: 16px;
+    }
+
+    .v652-reviews .v652-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .v652-reviews .v652-button {
+        width: 100%;
+        min-height: 52px;
+    }
+
+    .v652-reviews .v652-status {
+        padding: 19px 16px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    .v652-reviews * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+</style>
+
+
+<section
+    class="v652-reviews"
+    id="customer-reviews"
+    aria-label="Write a product review"
+>
+
+    <div class="v652-heading">
+
+        <div>
+
+            <div class="v652-eyebrow">
+                Customer reviews
+            </div>
+
+            <h2>
+                Share your <em>experience.</em>
+            </h2>
+
+            <p>
+                Tell us about the fit, fabric and comfort.
+                Your feedback helps others choose their
+                next favourite piece.
+            </p>
+
+        </div>
+
+        <div
+            class="v652-monogram"
+            aria-hidden="true"
+        >
+            V
+        </div>
+
+    </div>
+
+
+    {% if not user.is_authenticated %}
+
+        <div
+            class="v652-guest"
+            id="v652Guest"
+        >
+
+            <div>
+
+                <strong>Have something to share?</strong>
+
+                <p>
+                    Sign in to leave a review for this product.
+                </p>
+
+            </div>
+
+            <a
+                href="{{ review_login_url }}"
+                class="v652-button"
+            >
+                Sign in to review
+                <span>&#8594;</span>
+            </a>
+
+        </div>
+
+
+    {% elif customer_review %}
+
+        <div
+            class="v652-status {{ customer_review.status }}"
+            id="v652ReviewStatus"
+            role="status"
+        >
+
+            {% if customer_review.is_pending %}
+
+                <strong>Thank you for your review.</strong>
+
+                <p>
+                    Your review has been submitted and is
+                    awaiting approval.
+                </p>
+
+            {% elif customer_review.is_approved %}
+
+                <strong>Your review has been approved.</strong>
+
+                <p>
+                    Thank you for sharing your experience.
+                </p>
+
+            {% else %}
+
+                <strong>Your review was not approved.</strong>
+
+                <p>
+                    Your review has not been published.
+                </p>
+
+            {% endif %}
+
+
+            <div class="v652-submitted">
+
+                <b>
+                    Your rating:
+                    {{ customer_review.rating }}/5
+                </b>
+
+                {% if customer_review.title %}
+
+                    <p dir="auto">
+                        {{ customer_review.title }}
+                    </p>
+
+                {% endif %}
+
+                <div
+                    class="v652-submitted-comment"
+                    dir="auto"
+                >{{ customer_review.comment }}</div>
+
+                <small class="v652-submitted-date">
+
+                    Submitted
+                    {{ customer_review.created_at|date:"d M Y" }}
+
+                </small>
+
+            </div>
+
+        </div>
+
+
+    {% else %}
+
+        <form
+            class="v652-form"
+            id="v652ReviewForm"
+            method="post"
+            action="{% url 'submit_product_review' product.pk %}#customer-reviews"
+        >
+
+            {% csrf_token %}
+
+
+            {% for error in product_review_form.non_field_errors %}
+
+                <div class="v652-error" role="alert">
+                    {{ error }}
+                </div>
+
+            {% endfor %}
+
+
+            <fieldset class="v652-rating-panel">
+
+                <legend>Your rating *</legend>
+
+                <div class="v652-rating-line">
+
+                    <div class="v652-stars">
+
+                        {% for value,label in product_review_form.fields.rating.choices %}
+
+                            <label
+                                class="v652-star"
+                                data-v652-star="{{ value }}"
+                            >
+
+                                <input
+                                    type="radio"
+                                    name="rating"
+                                    value="{{ value }}"
+                                    aria-label="{{ label }}"
+                                    required
+                                    {% if product_review_form.rating.value|stringformat:"s" == value|stringformat:"s" %}
+                                        checked
+                                    {% endif %}
+                                >
+
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    aria-hidden="true"
+                                >
+                                    <path
+                                        d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2Z"
+                                    />
+                                </svg>
+
+                            </label>
+
+                        {% endfor %}
+
+                    </div>
+
+                    <span
+                        class="v652-rating-text"
+                        id="v652RatingText"
+                        aria-live="polite"
+                    >
+                        Select your rating
+                    </span>
+
+                </div>
+
+                {% for error in product_review_form.rating.errors %}
+
+                    <div class="v652-error" role="alert">
+                        {{ error }}
+                    </div>
+
+                {% endfor %}
+
+            </fieldset>
+
+
+            <div class="v652-field">
+
+                <label
+                    for="v652Title"
+                    class="v652-label"
+                >
+
+                    Review title
+
+                    <span class="v652-optional">
+                        Optional
+                    </span>
+
+                </label>
+
+                <input
+                    type="text"
+                    name="title"
+                    id="v652Title"
+                    maxlength="150"
+                    dir="auto"
+                    value="{{ product_review_form.title.value|default_if_none:'' }}"
+                    placeholder="Give your review a short title"
+                >
+
+                {% for error in product_review_form.title.errors %}
+
+                    <div class="v652-error" role="alert">
+                        {{ error }}
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+
+            <div class="v652-field">
+
+                <label
+                    for="v652Comment"
+                    class="v652-label"
+                >
+                    Your review *
+                </label>
+
+                <textarea
+                    name="comment"
+                    id="v652Comment"
+                    minlength="10"
+                    maxlength="2000"
+                    rows="5"
+                    required
+                    dir="auto"
+                    placeholder="How did it fit? What did you like about the fabric and quality?"
+                >{{ product_review_form.comment.value|default_if_none:'' }}</textarea>
+
+                <div class="v652-counter">
+
+                    <span>Minimum 10 characters</span>
+
+                    <span id="v652Counter">
+                        0 / 2000
+                    </span>
+
+                </div>
+
+                {% for error in product_review_form.comment.errors %}
+
+                    <div class="v652-error" role="alert">
+                        {{ error }}
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+
+            <div class="v652-actions">
+
+                <div class="v652-notice">
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        aria-hidden="true"
+                    >
+                        <path
+                            d="M12 3L4 6V12C4 17 8 20 12 22C16 20 20 17 20 12V6Z"
+                        />
+                        <path d="M8 12L11 15L16 9"/>
+                    </svg>
+
+                    <span>
+                        Reviews are checked before publication.
+                        Please avoid sharing personal information.
+                    </span>
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="v652-button"
+                    id="v652Submit"
+                >
+                    Submit review
+                    <span>&#8594;</span>
+                </button>
+
+            </div>
+
+        </form>
+
+    {% endif %}
+
+</section>
+
+
+<script>
+
+(function () {
+
+    "use strict";
+
+    const form = document.getElementById(
+        "v652ReviewForm"
+    );
+
+    if (!form) {
+        return;
+    }
+
+    const stars = Array.from(
+        form.querySelectorAll("[data-v652-star]")
+    );
+
+    const ratingText = document.getElementById(
+        "v652RatingText"
+    );
+
+    const comment = document.getElementById(
+        "v652Comment"
+    );
+
+    const counter = document.getElementById(
+        "v652Counter"
+    );
+
+    const submit = document.getElementById(
+        "v652Submit"
+    );
+
+    const descriptions = [
+
+        "Select your rating",
+
+        "Poor",
+
+        "Fair",
+
+        "Good",
+
+        "Very good",
+
+        "Excellent",
+
+    ];
+
+    function selectedRating() {
+
+        const selected = form.querySelector(
+            'input[name="rating"]:checked'
+        );
+
+        return selected
+            ? Number(selected.value)
+            : 0;
+    }
+
+
+    function paint(value) {
+
+        stars.forEach(function (star) {
+
+            star.classList.toggle(
+                "selected",
+
+                Number(
+                    star.dataset.v652Star
+                ) <= value
+            );
+
+        });
+
+        ratingText.textContent = descriptions[value];
+
+    }
+
+
+    stars.forEach(function (star) {
+
+        const radio = star.querySelector("input");
+
+        star.addEventListener(
+            "mouseenter",
+            function () {
+
+                paint(
+                    Number(star.dataset.v652Star)
+                );
+
+            }
+        );
+
+        star.addEventListener(
+            "mouseleave",
+            function () {
+
+                paint(selectedRating());
+
+            }
+        );
+
+        radio.addEventListener(
+            "change",
+            function () {
+
+                paint(selectedRating());
+
+            }
+        );
+
+    });
+
+
+    function updateCounter() {
+
+        const count = comment.value.length;
+
+        counter.textContent = count + " / 2000";
+
+        counter.classList.toggle(
+            "warning",
+            count >= 1800
+        );
+
+        if (
+            comment.value.length > 0
+            && comment.value.trim().length < 10
+        ) {
+
+            comment.setCustomValidity(
+                "Please write at least 10 characters."
+            );
+
+        } else {
+
+            comment.setCustomValidity("");
+
+        }
+    }
+
+
+    comment.addEventListener(
+        "input",
+        updateCounter
+    );
+
+
+    form.addEventListener(
+        "submit",
+        function (event) {
+
+            updateCounter();
+
+            if (!form.checkValidity()) {
+
+                event.preventDefault();
+
+                form.reportValidity();
+
+                return;
+            }
+
+            if (submit.disabled) {
+
+                event.preventDefault();
+
+                return;
+            }
+
+            submit.disabled = true;
+
+            submit.textContent = "Submitting...";
+
+        }
+    );
+
+
+    window.addEventListener(
+        "pageshow",
+        function () {
+
+            submit.disabled = false;
+
+            submit.textContent = "Submit review \u2192";
+
+        }
+    );
+
+
+    paint(selectedRating());
+
+    updateCounter();
+
+    const error = form.querySelector(
+        ".v652-error"
+    );
+
+    if (error) {
+
+        error.scrollIntoView({
+
+            block: "center",
+
+            behavior: "auto",
+
+        });
+    }
+
+})();
+
+</script>

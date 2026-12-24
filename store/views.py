@@ -658,7 +658,9 @@ def product_inventory_options(product):
     }
 
 
-def product_detail(request, product_id):
+def product_detail(request, product_id, review_form=None):
+
+    from .product_reviews import review_context
 
     product = get_object_or_404(
         Product,
@@ -691,6 +693,7 @@ def product_detail(request, product_id):
             "product": product,
             "inventory": inventory,
             "product_recommendations": product_recommendations,
+            **review_context(request, product, review_form),
             "sizes": inventory["sizes"],
             "colors": inventory["colors"],
             "stock_error": (

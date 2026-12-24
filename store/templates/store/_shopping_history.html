@@ -1,0 +1,57 @@
+<style>
+.v68{margin:28px 0;padding:clamp(16px,3vw,32px);border:1px solid #dedfd5;background:#fffef9;color:#183f33;border-radius:20px;scroll-margin-top:90px}
+.v68 h2{font:normal 30px Georgia,serif;margin:5px 0 12px}
+.v68 p,.v68 small{font-size:14px;color:#52665d;line-height:1.6;margin:4px 0}
+.v68 article{display:grid;grid-template-columns:72px minmax(0,1fr) auto;align-items:center;gap:16px;padding:20px 0;border-top:1px solid #dedfd5;overflow-wrap:anywhere}
+.v68 figure{margin:0;background:#eeeee6;border-radius:10px;overflow:hidden;display:grid;place-items:center;height:90px;font:italic 32px Georgia}
+.v68 img{width:100%;height:90px;object-fit:cover}
+.v68 a{color:#184535;text-decoration:underline;text-underline-offset:3px}
+.v68 button,.v68 .shop{display:inline-block;background:#183f33;color:white;border:0;padding:14px 20px;border-radius:12px;font-weight:600;cursor:pointer;text-decoration:none}
+.v68 nav{display:flex;gap:18px;justify-content:center;align-items:center;flex-wrap:wrap}
+.v68 nav a{padding:12px 4px}
+.v68 header{margin-bottom:20px}
+@media(max-width:620px){.v68 article{grid-template-columns:64px minmax(0,1fr);gap:12px}.v68 article>aside{grid-column:1/-1}.v68 button{width:100%}}
+</style>
+<section class="v68" id="shopping-history" aria-labelledby="v68-title">
+<header>
+<small>DELIVERED ORDERS</small>
+<h2 id="v68-title">Shopping history</h2>
+{% if history %}<p>Buy Again adds one item in your previous size and colour to your cart at today's price.</p>{% endif %}
+</header>
+{% for line in history %}
+<article>
+<figure>{% if line.photo %}<img src="{{ line.photo }}" loading="lazy" alt="">{% else %}V{% endif %}</figure>
+<div>
+<small>Order #{{ line.order_id }} &middot; Ordered {{ line.order.created_at|date:"j M Y" }}</small><br>
+<strong>{{ line.product_name }}</strong>
+<p>{{ line.color }} {% if line.size %} / {{ line.size }}{% endif %} &middot; Qty {{ line.quantity }}</p>
+<p>Ordered at &#2547;{{ line.price|floatformat:2 }} each</p>
+{% if line.product.available %}
+<a href="{% url 'product_detail' line.product_id %}?color={{ line.color|urlencode }}">Now &#2547;{{ line.product.price|floatformat:2 }} each &rarr;</a>
+{% endif %}
+</div>
+<aside>
+{% if line.can_repeat %}
+<form method="post" action="{% url 'add_to_cart' line.product_id %}">
+{% csrf_token %}
+<input type="hidden" name="size" value="{{ line.size }}">
+<input type="hidden" name="color" value="{{ line.color }}">
+<input type="hidden" name="quantity" value="1">
+<button type="submit">Buy Again</button>
+</form>
+{% elif line.product.available %}<small>Previous option unavailable</small>
+{% else %}<small>Product unavailable</small>{% endif %}
+</aside>
+</article>
+{% empty %}
+<p>Your purchases will appear here after delivery.</p>
+<a class="shop" href="{% url 'home' %}">Explore the shop &rarr;</a>
+{% endfor %}
+{% if history.has_other_pages %}
+<nav aria-label="Shopping history pages">
+{% if history.has_previous %}<a href="?history={{ history.previous_page_number }}#shopping-history">&larr; Previous</a>{% endif %}
+<span>{{ history.number }} / {{ history.paginator.num_pages }}</span>
+{% if history.has_next %}<a href="?history={{ history.next_page_number }}#shopping-history">Next &rarr;</a>{% endif %}
+</nav>
+{% endif %}
+</section>

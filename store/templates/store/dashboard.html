@@ -1192,6 +1192,7 @@
                         </div>
 
                         <div class="quick-actions">
+                            <a class="quick-link" href="#shopping-history">Shopping history <span>&rarr;</span></a>
 
                             <a
                                 href="{% url 'style_me' %}"
@@ -1246,6 +1247,8 @@
             </div>
 
         </div>
+
+        {% include "store/_shopping_history.html" %}
 
         <footer class="footer">
 

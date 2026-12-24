@@ -156,7 +156,10 @@ def dashboard(request):
 
     )
 
+    from .shopping_history import shopping_history
+
     context = {
+        "history": shopping_history(request),
 
         "member": customer,
 

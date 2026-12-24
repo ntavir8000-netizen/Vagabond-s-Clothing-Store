@@ -1,0 +1,277 @@
+<!-- VGB-SHARED-STOREFRONT-NAVIGATION -->
+<header id="vgb-header">
+        <div class="navigation vgb-navigation">
+            <a class="brand" href="{% url 'home' %}">Vagabond's</a>
+
+            
+            <!-- VAGABOND PHASE 1.6 NAVIGATION -->
+
+            
+<!-- VGB-PHASE-3-2 -->
+
+<div class="vgb-mobile-tools">
+
+    <a
+        class="vgb-icon-link vgb-search-trigger"
+        href="{% if product_navigation %}{% url 'home' %}?focus_search=1{% endif %}#products"
+        aria-label="Search products"
+        title="Search"
+    >
+        <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            aria-hidden="true"
+        >
+            <circle cx="10.5" cy="10.5" r="6.8"></circle>
+            <path d="M16 16L21 21"></path>
+        </svg>
+    </a>
+
+    <a
+        class="vgb-icon-link vgb-bag"
+        href="{% url 'cart' %}"
+        aria-label="Shopping bag, {{ storefront_cart_count }} items"
+        title="Shopping bag"
+    >
+        <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+            aria-hidden="true"
+        >
+            <path d="M5 8H19L20.5 21H3.5L5 8Z"></path>
+            <path d="M8 9V6a4 4 0 0 1 8 0v3"></path>
+        </svg>
+
+        {% if storefront_cart_count %}
+            <span class="vgb-bag-count" aria-hidden="true">
+                {{ storefront_cart_count }}
+            </span>
+        {% endif %}
+    </a>
+
+</div>
+
+<button
+                id="v-menu"
+                type="button"
+                aria-expanded="false"
+                aria-controls="v-links"
+            >
+                Menu
+            </button>
+
+            <nav
+                id="v-links"
+                aria-label="Main navigation"
+            >
+
+    <a
+        class="vgb-nav-link vgb-home-link"
+        href="{% url 'home' %}"
+        {% if not product_navigation and not collection and not search_query and not selected_category %}
+        aria-current="page"
+        {% endif %}
+    >
+        Home
+    </a>
+
+    <a class="vgb-nav-link" href="{% if product_navigation %}{% url 'home' %}{% endif %}#products">
+        Shop
+    </a>
+
+    <a
+        class="vgb-nav-link vgb-style-link"
+        href="{% url 'style_me' %}"
+    >
+        <svg
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+        >
+            <path d="M12 1C13.4 8 16 10.6 23 12C16 13.4 13.4 16 12 23C10.6 16 8 13.4 1 12C8 10.6 10.6 8 12 1Z"></path>
+        </svg>
+        Style Me
+    </a>
+
+    <a
+        class="vgb-nav-link"
+        href="{% url 'track_order' %}"
+    >
+        Track Order
+    </a>
+
+    <div class="vgb-desktop-tools">
+
+        <a
+            class="vgb-icon-link vgb-search-trigger"
+            href="{% if product_navigation %}{% url 'home' %}?focus_search=1{% endif %}#products"
+            aria-label="Search products"
+            title="Search"
+        >
+            <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                aria-hidden="true"
+            >
+                <circle cx="10.5" cy="10.5" r="6.8"></circle>
+                <path d="M16 16L21 21"></path>
+            </svg>
+        </a>
+
+        <a
+            class="vgb-icon-link vgb-bag"
+            href="{% url 'cart' %}"
+            aria-label="Shopping bag, {{ storefront_cart_count }} items"
+            title="Shopping bag"
+        >
+            <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                aria-hidden="true"
+            >
+                <path d="M5 8H19L20.5 21H3.5L5 8Z"></path>
+                <path d="M8 9V6a4 4 0 0 1 8 0v3"></path>
+            </svg>
+
+            {% if storefront_cart_count %}
+                <span class="vgb-bag-count" aria-hidden="true">
+                    {{ storefront_cart_count }}
+                </span>
+            {% endif %}
+        </a>
+
+    </div>
+
+{% if user.is_authenticated %}
+
+                    <details id="v-account">
+
+                        <summary>
+
+                            <svg
+                                width="17"
+                                height="17"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+
+                                <circle
+                                    cx="12"
+                                    cy="8"
+                                    r="4"
+                                />
+
+                                <path
+                                    d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"
+                                />
+
+                            </svg>
+
+                            My Account
+
+                        </summary>
+
+                        <div class="choices">
+
+                            <div class="v-user-info">
+
+                                <span class="v-signed-label">
+                                    Signed in as
+                                </span>
+
+                                <strong>
+                                    {{ user.username }}
+                                </strong>
+
+                            </div>
+
+                            <a href="{% url 'dashboard' %}">
+
+                                Dashboard
+
+                            </a>
+
+                            <a href="{% url 'account' %}">
+
+                                My Profile
+
+                            </a>
+
+                            <a href="{% url 'my_orders' %}">
+
+                                My Orders
+
+                            </a>
+
+                            <a href="{% url 'account' %}#password">
+
+                                Change Password
+
+                            </a>
+
+                            <form
+                                method="post"
+                                action="{% url 'sign_out' %}"
+                            >
+
+                                {% csrf_token %}
+
+                                <button type="submit">
+
+                                    Sign Out
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </details>
+
+                {% else %}
+
+                    <a
+                        href="{% url 'sign_in' %}"
+                        class="v-login"
+                    >
+
+                        Login
+
+                    </a>
+
+                    <a
+                        href="{% url 'register' %}"
+                        class="join"
+                    >
+
+                        Register
+
+                    </a>
+
+                {% endif %}
+
+            </nav>
+
+            <!-- END PHASE 1.6 NAVIGATION -->
+
+        </div>
+    </header>

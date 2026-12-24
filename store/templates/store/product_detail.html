@@ -1270,80 +1270,748 @@ footer span {
 
 </style>
 
+
+{% include "store/_storefront_navigation_styles.html" %}
+
+<style id="v36-product-layout">
+
+/* ============================================
+   VAGABOND'S - PHASE 3.6.2
+   PREMIUM PRODUCT DETAIL EXPERIENCE
+   ============================================ */
+
+body.v36-product-page {
+    margin:0;
+    min-height:100vh;
+    background:#f7f5ef;
+    color:#193e30;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+}
+
+.v36-product-page #vgb-header,
+.v36-product-page #vgb-header * {
+    box-sizing:border-box;
+}
+
+.v36-product-page #vgb-header a {
+    text-decoration:none;
+}
+
+.v36-product-page #vgb-header details {
+    border:0;
+    margin:0;
+}
+
+.v36-product-page #vgb-header summary::after {
+    font-size:12px;
+}
+
+.v36-product-page #vgb-header .vgb-navigation {
+    margin-left:auto;
+    margin-right:auto;
+}
+
+.v36-product-page #vgb-header button {
+    font-family:inherit;
+}
+
+.v36-product-page #vgb-header .choices form {
+    margin:0;
+    padding:0;
+}
+
+.v36-product-page .v36-main {
+    display:block;
+    width:calc(100% - 64px);
+    max-width:1500px;
+    margin:0 auto;
+    padding:0 0 85px;
+    box-sizing:border-box;
+}
+
+/* Breadcrumbs */
+
+.v36-breadcrumb {
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+    padding:26px 4px;
+    color:#788378;
+    font-size:13px;
+    line-height:1.6;
+}
+
+.v36-breadcrumb a {
+    color:#526c59;
+    text-decoration:none;
+    transition:color .25s ease;
+}
+
+.v36-breadcrumb a:hover {
+    color:#a17d48;
+}
+
+.v36-breadcrumb > span {
+    color:#a6afa4;
+    font-size:12px;
+}
+
+.v36-breadcrumb strong {
+    color:#193e30;
+    font-weight:600;
+    overflow-wrap:anywhere;
+}
+
+/* Main composition */
+
+.v36-main .product-layout {
+    display:grid;
+    grid-template-columns:
+        minmax(0,1.08fr)
+        minmax(0,.92fr);
+    align-items:start;
+    gap:clamp(35px,5vw,80px);
+    padding:0;
+    margin:0;
+}
+
+.v36-main .gallery {
+    position:sticky;
+    top:106px;
+    align-self:start;
+    width:100%;
+    max-width:none;
+    min-width:0;
+    margin:0;
+    animation:v36GalleryIn .6s ease both;
+}
+
+.v36-main .gallery .photo {
+    position:relative;
+    isolation:isolate;
+    width:100%;
+    height:auto;
+    aspect-ratio:4/5;
+    max-height:calc(100vh - 165px);
+    min-height:400px;
+    border-radius:22px;
+    overflow:hidden;
+    background:#edece4;
+    border:1px solid #e1e3d9;
+    box-shadow:
+        0 20px 55px rgba(25,62,48,.075);
+}
+
+.v36-main .photo #productImage {
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    object-position:center;
+}
+
+.v36-main .photo .category-tag {
+    position:absolute;
+    top:22px;
+    left:22px;
+    z-index:5;
+    max-width:calc(100% - 100px);
+    display:inline-flex;
+    align-items:center;
+    min-height:33px;
+    padding:8px 15px;
+    border-radius:40px;
+    background:rgba(255,254,250,.91);
+    color:#193e30;
+    backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,.55);
+    font-size:10px;
+    font-weight:600;
+    letter-spacing:1.3px;
+    text-transform:uppercase;
+    pointer-events:none;
+}
+
+.v36-main .photo .zoom-button {
+    position:absolute;
+    top:21px;
+    right:21px;
+    z-index:6;
+    width:47px;
+    height:47px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,.65);
+    background:rgba(255,254,250,.9);
+    backdrop-filter:blur(12px);
+    color:#193e30;
+    box-shadow:0 5px 18px rgba(20,50,35,.08);
+    transition:
+        background .25s ease,
+        transform .25s ease;
+}
+
+.v36-main .photo .zoom-button:hover {
+    background:#fffefa;
+    transform:scale(1.07);
+}
+
+.v36-main .photo .zoom-button[hidden],
+.v36-main .photo #productImage[hidden],
+.v36-main .photo .photo-placeholder[hidden],
+.v36-main .image-notice[hidden] {
+    display:none !important;
+}
+
+.v36-main .photo-placeholder {
+    background:
+        radial-gradient(
+            circle at 42% 35%,
+            #f8f6ed,
+            #e9e7dc
+        );
+}
+
+.v36-main .photo-placeholder strong {
+    font-family:Georgia,serif;
+    font-size:clamp(95px,11vw,175px);
+    font-weight:400;
+    font-style:italic;
+    line-height:1;
+    color:#96a597;
+}
+
+.v36-main .photo-placeholder span {
+    color:#6e7b6e;
+    font-size:11px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+}
+
+.v36-main .gallery-caption {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    padding:17px 4px;
+    font-size:11px;
+    color:#727e72;
+    letter-spacing:.6px;
+}
+
+.v36-main .gallery-caption > span:first-child {
+    color:#94794d;
+    font-size:10px;
+    font-weight:600;
+    letter-spacing:1.6px;
+}
+
+.v36-main .image-notice {
+    margin:14px 0 0;
+    border-radius:12px;
+    padding:13px 16px;
+    background:#f1eee3;
+    color:#746043;
+    line-height:1.6;
+    font-size:13px;
+}
+
+/* Information column */
+
+.v36-main .information {
+    min-width:0;
+    width:100%;
+    max-width:none;
+    margin:0;
+    padding:clamp(24px,3.2vw,47px);
+    border:1px solid #e3e5da;
+    border-radius:23px;
+    background:#fffefa;
+    box-shadow:0 16px 45px rgba(25,62,48,.045);
+    animation:v36InformationIn .65s ease both;
+}
+
+.v36-product-intro {
+    margin:0;
+    padding:0;
+}
+
+.v36-kicker {
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-bottom:19px;
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:#937447;
+}
+
+.v36-kicker-line {
+    width:30px;
+    height:1px;
+    background:#b59867;
+    display:inline-block;
+}
+
+.v36-separator {
+    color:#b6a484;
+}
+
+.v36-main .information h1 {
+    margin:0;
+    color:#173c2e;
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:clamp(40px,4.25vw,65px);
+    font-weight:500;
+    letter-spacing:-2.2px;
+    line-height:1.09;
+    overflow-wrap:anywhere;
+}
+
+.v36-price-row {
+    display:flex;
+    align-items:baseline;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-top:23px;
+}
+
+.v36-main .information .price {
+    margin:0;
+    padding:0;
+    font-family:Georgia,"Times New Roman",serif;
+    color:#193e30;
+    font-size:clamp(29px,2.5vw,39px);
+    font-weight:500;
+    letter-spacing:-.8px;
+    line-height:1.2;
+}
+
+.v36-currency {
+    color:#78867a;
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:1.5px;
+}
+
+.v36-main .information .tax-note {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:13px 0 0;
+    color:#718074;
+    line-height:1.6;
+    font-size:13px;
+}
+
+.v36-main .tax-note svg {
+    width:19px;
+    height:19px;
+    flex-shrink:0;
+}
+
+.v36-main .divider {
+    height:1px;
+    background:#e6e7de;
+    margin:27px 0;
+    border:0;
+}
+
+/* Selection area */
+
+.v36-main .option-group {
+    border:0;
+    min-width:0;
+    padding:0;
+    margin:0 0 26px;
+}
+
+.v36-main .option-title {
+    color:#1c3e2f;
+    font-size:15px;
+    font-weight:600;
+    margin-bottom:13px;
+}
+
+.v36-main .selected-name {
+    color:#768375;
+    font-size:13px;
+    font-weight:400;
+}
+
+.v36-main .option-row {
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.v36-main .stock-box {
+    border-radius:12px;
+    padding:15px 17px;
+    font-size:14px;
+    line-height:1.55;
+}
+
+.v36-main .quantity-line {
+    margin:25px 0;
+}
+
+.v36-main .quantity-label {
+    color:#193e30;
+    font-size:15px;
+    font-weight:600;
+}
+
+.v36-main .purchase-buttons {
+    gap:12px;
+}
+
+.v36-main .purchase-buttons button {
+    min-height:57px;
+    border-radius:12px;
+    font-size:15px;
+    font-weight:600;
+}
+
+.v36-main .purchase-buttons button:disabled {
+    cursor:not-allowed;
+}
+
+.v36-main .stylist-link {
+    margin-top:17px;
+    border-radius:13px;
+}
+
+.v36-main .accordions {
+    margin-top:29px;
+    border-top:0;
+}
+
+.v36-main .accordions details {
+    border-color:#e1e5da;
+}
+
+.v36-main .accordions summary {
+    min-height:58px;
+    padding:19px 0;
+    color:#193e30;
+    font-size:14px;
+    font-weight:600;
+}
+
+.v36-main .detail-content {
+    font-size:14px;
+    line-height:1.8;
+    color:#627365;
+}
+
+.v36-main .error {
+    border-radius:12px;
+    margin-top:20px;
+}
+
+.v36-main a:focus-visible,
+.v36-main button:focus-visible,
+.v36-main summary:focus-visible {
+    outline:2px solid #ab8957;
+    outline-offset:4px;
+}
+
+/* Subtle entrance animation */
+
+@keyframes v36GalleryIn {
+    from {
+        opacity:0;
+        transform:translateY(12px);
+    }
+
+    to {
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes v36InformationIn {
+    from {
+        opacity:0;
+        transform:translateY(17px);
+    }
+
+    to {
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* Laptop displays */
+
+@media(max-width:1150px) {
+
+    .v36-product-page .v36-main {
+        width:calc(100% - 40px);
+    }
+
+    .v36-main .product-layout {
+        gap:30px;
+    }
+
+    .v36-main .information {
+        padding:28px;
+    }
+
+    .v36-main .information h1 {
+        font-size:43px;
+    }
+
+}
+
+@media(min-width:901px) and (max-height:650px) {
+
+    .v36-main .gallery {
+        position:relative;
+        top:auto;
+    }
+
+}
+
+/* Tablet layout */
+
+@media(max-width:900px) {
+
+    .v36-product-page .v36-main {
+        width:calc(100% - 36px);
+        padding-bottom:65px;
+    }
+
+    .v36-main .product-layout {
+        grid-template-columns:minmax(0,1fr);
+        gap:22px;
+    }
+
+    .v36-main .gallery {
+        position:relative;
+        top:auto;
+        width:100%;
+        max-width:650px;
+        justify-self:center;
+    }
+
+    .v36-main .gallery .photo {
+        min-height:0;
+        max-height:none;
+        aspect-ratio:4/5;
+        border-radius:19px;
+    }
+
+    .v36-main .information {
+        width:100%;
+        max-width:650px;
+        justify-self:center;
+        padding:32px;
+    }
+
+    .v36-main .information h1 {
+        font-size:46px;
+    }
+
+}
+
+/* Mobile layout */
+
+@media(max-width:600px) {
+
+    .v36-product-page .v36-main {
+        width:calc(100% - 26px);
+        padding-bottom:48px;
+    }
+
+    .v36-breadcrumb {
+        gap:8px;
+        padding:17px 3px;
+        font-size:12px;
+        line-height:1.5;
+    }
+
+    .v36-main .product-layout {
+        gap:13px;
+    }
+
+    .v36-main .gallery .photo {
+        aspect-ratio:4/5;
+        border-radius:16px;
+    }
+
+    .v36-main .photo .category-tag {
+        top:14px;
+        left:14px;
+        min-height:28px;
+        max-width:calc(100% - 80px);
+        font-size:9px;
+        padding:7px 11px;
+    }
+
+    .v36-main .photo .zoom-button {
+        top:13px;
+        right:13px;
+        width:43px;
+        height:43px;
+    }
+
+    .v36-main .gallery-caption {
+        padding:13px 3px;
+        font-size:10px;
+    }
+
+    .v36-main .gallery-caption > span:first-child {
+        font-size:9px;
+        letter-spacing:1px;
+    }
+
+    .v36-main .information {
+        border-radius:17px;
+        padding:24px 19px;
+    }
+
+    .v36-main .information h1 {
+        font-size:36px;
+        letter-spacing:-1.4px;
+        line-height:1.13;
+    }
+
+    .v36-kicker {
+        gap:9px;
+        margin-bottom:15px;
+        font-size:10px;
+        letter-spacing:1.5px;
+    }
+
+    .v36-kicker-line {
+        width:22px;
+    }
+
+    .v36-price-row {
+        margin-top:17px;
+    }
+
+    .v36-main .information .price {
+        font-size:30px;
+    }
+
+    .v36-main .information .tax-note {
+        font-size:12px;
+        gap:8px;
+    }
+
+    .v36-main .divider {
+        margin:23px 0;
+    }
+
+    .v36-main .option-group {
+        margin-bottom:23px;
+    }
+
+    .v36-main .option-title {
+        font-size:14px;
+    }
+
+    .v36-main .option-row {
+        gap:8px;
+    }
+
+    .v36-main .quantity-line {
+        margin:21px 0;
+    }
+
+    .v36-main .purchase-buttons button {
+        min-height:55px;
+    }
+
+    .v36-main .accordions summary {
+        font-size:14px;
+    }
+
+}
+
+@media(max-width:360px) {
+
+    .v36-main .information {
+        padding:21px 15px;
+    }
+
+    .v36-main .information h1 {
+        font-size:32px;
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    .v36-main .gallery,
+    .v36-main .information,
+    .v36-main .photo,
+    .v36-main .photo * {
+        animation:none !important;
+        transition:none !important;
+    }
+
+}
+
+</style>
+
 </head>
 
-<body>
+<body class="v36-product-page">
 
-<div class="announcement">
-    Vagabond's &nbsp; / &nbsp; Everyday clothing
-</div>
 
-<header>
+<!-- VGB-PHASE-3-6-2 -->
 
-    <nav class="navigation">
+{% include "store/_storefront_navigation.html" with product_navigation=True storefront_cart_count=cart_count %}
 
-        <a class="brand" href="{% url 'home' %}">
-            Vagabond's
-        </a>
 
-        <div class="nav-links">
+<main class="v36-main">
 
-            <a class="shop-nav"
-               href="{% url 'home' %}#products">
-                Shop
-            </a>
-
-            <a href="{% url 'style_me' %}">
-                Style Me
-            </a>
-
-            <a class="bag" href="{% url 'cart' %}">
-
-                <svg width="17" height="17"
-                     viewBox="0 0 24 24"
-                     fill="none"
-                     stroke="currentColor"
-                     stroke-width="1.7"
-                     aria-hidden="true">
-                    <path d="M5 7h14l2 14H3L5 7Z"/>
-                    <path d="M9 9V5a3 3 0 0 1 6 0v4"/>
-                </svg>
-
-                Cart
-
-                <span class="bag-count">
-                    {{ cart_count }}
-                </span>
-
-            </a>
-
-        </div>
-
-    </nav>
-
-</header>
-
-<main>
-
-    <div class="breadcrumb">
+    
+    <nav class="v36-breadcrumb" aria-label="Breadcrumb">
 
         <a href="{% url 'home' %}">
             Home
         </a>
 
-        <span>/</span>
+        <span aria-hidden="true">/</span>
 
         <a href="{% url 'home' %}#products">
-            Collection
+            Shop
         </a>
 
-        <span>/</span>
+        {% if product.category %}
 
-        <strong>{{ product.name }}</strong>
+            {% url 'collection' product.category as collection_link %}
 
-    </div>
+            {% if collection_link %}
 
-    <div class="product-layout">
+                <span aria-hidden="true">/</span>
+
+                <a href="{{ collection_link }}">
+                    {{ product.get_category_display }}
+                </a>
+
+            {% endif %}
+
+        {% endif %}
+
+        <span aria-hidden="true">/</span>
+
+        <strong aria-current="page">
+            {{ product.name }}
+        </strong>
+
+    </nav>
+
+<div class="product-layout">
 
         <section class="gallery">
 
@@ -1418,21 +2086,64 @@ footer span {
 
         <section class="information">
 
-            <div class="eyebrow">
-                Vagabond's / {{ product.get_category_display }}
+            
+            <div class="v36-product-intro">
+
+                <div class="v36-kicker">
+
+                    <span class="v36-kicker-line"></span>
+
+                    Vagabond's
+
+                    <span class="v36-separator">/</span>
+
+                    {{ product.get_category_display }}
+
+                </div>
+
+                <h1>{{ product.name }}</h1>
+
+                <div class="v36-price-row">
+
+                    <div class="price">
+                        &#2547;{{ product.price|floatformat:2 }}
+                    </div>
+
+                    <span class="v36-currency">
+                        BDT
+                    </span>
+
+                </div>
+
+                <div class="tax-note">
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+
+                        <path d="M2 5H15V17H2Z"></path>
+
+                        <path d="M15 9H19L22 13V17H15"></path>
+
+                        <circle cx="6" cy="18" r="2"></circle>
+
+                        <circle cx="18" cy="18" r="2"></circle>
+
+                    </svg>
+
+                    Delivery charges calculated at checkout.
+
+                </div>
+
             </div>
 
-            <h1>{{ product.name }}</h1>
-
-            <div class="price">
-                &#2547;{{ product.price|floatformat:2 }}
-            </div>
-
-            <div class="tax-note">
-                Delivery charges calculated at checkout.
-            </div>
-
-            {% if stock_error %}
+{% if stock_error %}
 
                 <div class="error" role="alert">
 
@@ -2219,6 +2930,35 @@ colorButtons.forEach(button => {
 
         selectedColor = color;
 
+        // Keep the selected colour when refreshing
+        // or sharing the product page.
+
+        try {
+
+            const currentProductURL = new URL(
+                window.location.href
+            );
+
+            currentProductURL.searchParams.set(
+                "color",
+                selectedColor
+            );
+
+            window.history.replaceState(
+                window.history.state,
+                "",
+                currentProductURL.pathname +
+                currentProductURL.search +
+                currentProductURL.hash
+            );
+
+        } catch (error) {
+
+            // URL synchronization must never prevent
+            // product selection or purchasing.
+
+        }
+
         const stillAvailable = combinations.some(item =>
 
             item.color === selectedColor &&
@@ -2292,13 +3032,47 @@ const availableColors = colorButtons.filter(button =>
 
 );
 
-if (availableColors.length === 1) {
+
+// VGB-PHASE-3-6-1
+// Restore an available colour selected on a product card.
+
+const productQuery = new URLSearchParams(
+    window.location.search
+);
+
+const requestedColour = (
+    productQuery.get("color") || ""
+).trim();
+
+const matchingColourButton = availableColors.find(
+
+    button => (
+
+        button.dataset.color.trim().toLowerCase()
+
+        ===
+
+        requestedColour.toLowerCase()
+
+    )
+
+);
+
+if (requestedColour && matchingColourButton) {
+
+    selectedColor = matchingColourButton.dataset.color;
+
+} else if (availableColors.length === 1) {
 
     selectedColor = availableColors[0].dataset.color;
 
 }
 
+// Size and quantity continue to use the existing
+// inventory validation and purchase workflow.
+
 updatePage();
+
 
 const photo = document.getElementById("photo");
 
@@ -2466,6 +3240,60 @@ function installColourThumbnails() {
 }
 
 installColourThumbnails();
+
+</script>
+
+
+{% include "store/_storefront_navigation_script.html" %}
+
+<script id="v36-product-navigation">
+
+(() => {
+
+    "use strict";
+
+    const header = document.getElementById(
+        "vgb-header"
+    );
+
+    if (!header) {
+        return;
+    }
+
+    let ticking = false;
+
+    function updateHeader() {
+
+        header.classList.toggle(
+            "vgb-scrolled",
+            window.scrollY > 28
+        );
+
+        ticking = false;
+
+    }
+
+    updateHeader();
+
+    window.addEventListener(
+        "scroll",
+        () => {
+
+            if (!ticking) {
+
+                window.requestAnimationFrame(
+                    updateHeader
+                );
+
+                ticking = true;
+
+            }
+
+        },
+        {passive:true}
+    );
+
+})();
 
 </script>
 

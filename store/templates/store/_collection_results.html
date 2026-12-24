@@ -59,7 +59,7 @@
 >
 
     <a
-        href="{% url 'product_detail' product.id %}"
+        data-v36-product-link href="{% url 'product_detail' product.id %}{% if product.card_default and product.card_default.color != 'Standard' %}?color={{ product.card_default.color|urlencode:'' }}{% endif %}"
         class="v33-photo-link"
         aria-label="View {{ product.name }}"
     >
@@ -113,7 +113,7 @@
     <div class="v33-content">
 
         <h3 class="v33-title">
-            <a href="{% url 'product_detail' product.id %}">
+            <a data-v36-product-link href="{% url 'product_detail' product.id %}{% if product.card_default and product.card_default.color != 'Standard' %}?color={{ product.card_default.color|urlencode:'' }}{% endif %}">
                 {{ product.name }}
             </a>
         </h3>
@@ -235,7 +235,7 @@
 
             <a
                 class="v33-view-link"
-                href="{% url 'product_detail' product.id %}"
+                data-v36-product-link href="{% url 'product_detail' product.id %}{% if product.card_default and product.card_default.color != 'Standard' %}?color={{ product.card_default.color|urlencode:'' }}{% endif %}"
             >
                 View item
                 <span aria-hidden="true">&#8594;</span>

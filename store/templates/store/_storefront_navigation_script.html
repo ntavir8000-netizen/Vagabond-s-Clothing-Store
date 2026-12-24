@@ -1,0 +1,144 @@
+<!-- VGB-SHARED-NAVIGATION-CONTROLLER -->
+<script>
+
+        (() => {
+
+            const toggle = document.getElementById(
+                "v-menu"
+            );
+
+            const nav = document.getElementById(
+                "v-links"
+            );
+
+            if (!toggle || !nav) {
+                return;
+            }
+
+            const account = nav.querySelector(
+                "details"
+            );
+
+            const expanded = () => {
+
+                return toggle.getAttribute(
+                    "aria-expanded"
+                ) === "true";
+
+            };
+
+            function setMenu(open) {
+
+                toggle.setAttribute(
+                    "aria-expanded",
+                    String(open)
+                );
+
+                toggle.textContent = open
+                    ? "Close"
+                    : "Menu";
+
+                if (!open && account) {
+
+                    account.open = false;
+
+                }
+
+            }
+
+            toggle.classList.add("ready");
+
+            toggle.addEventListener(
+                "click",
+                function() {
+
+                    setMenu(!expanded());
+
+                }
+            );
+
+            document.addEventListener(
+                "click",
+                function(event) {
+
+                    if (
+                        account &&
+                        !account.contains(event.target)
+                    ) {
+
+                        account.open = false;
+
+                    }
+
+                    if (
+                        event.target !== toggle &&
+                        (
+                            !nav.contains(event.target) ||
+                            event.target.closest("a")
+                        )
+                    ) {
+
+                        setMenu(false);
+
+                    }
+
+                }
+            );
+
+            document.addEventListener(
+                "keydown",
+                function(event) {
+
+                    if (event.key !== "Escape") {
+                        return;
+                    }
+
+                    if (account && account.open) {
+
+                        account.open = false;
+
+                        account.querySelector(
+                            "summary"
+                        ).focus();
+
+                    } else if (expanded()) {
+
+                        setMenu(false);
+
+                        toggle.focus();
+
+                    }
+
+                }
+            );
+
+            window.addEventListener(
+                "pageshow",
+                function() {
+
+                    setMenu(false);
+
+                }
+            );
+
+            window.addEventListener(
+                "resize",
+                function() {
+
+                    if (window.innerWidth > 960) {
+
+                        toggle.setAttribute(
+                            "aria-expanded",
+                            "false"
+                        );
+
+                        toggle.textContent = "Menu";
+
+                    }
+
+                }
+            );
+
+        })();
+
+    </script>

@@ -846,6 +846,428 @@ footer span {
     }
 }
 
+
+
+/* ===================================================
+   VGB_PHASE_272
+   PREMIUM PRODUCT PRESENTATION
+   =================================================== */
+
+.product-layout {
+    grid-template-columns:
+        minmax(0, 1.05fr)
+        minmax(0, .95fr);
+    gap: clamp(38px, 6vw, 88px);
+}
+
+.gallery {
+    width: 100%;
+    max-width: 620px;
+    justify-self: center;
+}
+
+.photo {
+    aspect-ratio: 2 / 3;
+    background: #efede7;
+    border-radius: 9px;
+    isolation: isolate;
+    box-shadow: 0 8px 28px rgba(30,46,34,.045);
+}
+
+.photo #productImage {
+    object-fit: contain;
+    object-position: center;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.photo .category-tag {
+    top: 20px;
+    left: 20px;
+    background: rgba(255,255,255,.91);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,.5);
+    border-radius: 5px;
+    padding: 10px 14px;
+    z-index: 3;
+}
+
+.photo .zoom-button {
+    z-index: 4;
+    width: 49px;
+    height: 49px;
+    background: rgba(255,255,255,.94);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,.6);
+    box-shadow: 0 5px 16px rgba(0,0,0,.08);
+}
+
+.photo .zoom-button:hover {
+    background: #ffffff;
+    transform: scale(1.09);
+}
+
+.photo.zoomed .zoom-button {
+    background: #193e30;
+    color: #ffffff;
+}
+
+.gallery-caption {
+    padding: 0 2px;
+    color: #747b71;
+    font-size: 11px;
+    letter-spacing: .6px;
+}
+
+.information {
+    padding-top: 15px;
+}
+
+.information h1 {
+    font-size: clamp(37px, 4vw, 57px);
+    letter-spacing: -1.9px;
+    line-height: 1.1;
+}
+
+.information .price {
+    font-size: 30px;
+    letter-spacing: -.5px;
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 2.5px;
+}
+
+.option-title {
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+.selected-name {
+    color: #526357;
+}
+
+.option-row {
+    gap: 13px;
+}
+
+/* PRODUCT COLOUR THUMBNAILS */
+
+.colour-choice.has-photo {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    width: 90px;
+    padding: 5px;
+    gap: 0;
+    border-radius: 11px;
+    border: 1px solid #dcded5;
+    background: #ffffff;
+    overflow: hidden;
+    color: #2a3a30;
+    box-shadow: 0 2px 6px rgba(30,50,34,.025);
+    transition:
+        transform .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease;
+}
+
+.colour-choice.has-photo:hover:not(:disabled) {
+    transform: translateY(-4px);
+    border-color: #64836e;
+    box-shadow: 0 8px 18px rgba(30,58,40,.10);
+}
+
+.colour-choice.has-photo.selected {
+    border-color: #193e30;
+    background: #ffffff;
+    box-shadow: 0 0 0 1.5px #193e30;
+}
+
+.colour-choice.has-photo .thumbnail-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 7px;
+    background: #efeee9;
+}
+
+.colour-choice.has-photo .variant-thumbnail {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform .4s ease;
+}
+
+.colour-choice.has-photo:hover:not(:disabled)
+.variant-thumbnail {
+    transform: scale(1.07);
+}
+
+.thumbnail-name {
+    display: block;
+    padding: 10px 3px 6px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.colour-choice.has-photo.selected
+.thumbnail-name {
+    color: #193e30;
+    font-weight: 700;
+}
+
+.thumbnail-check {
+    position: absolute;
+    z-index: 2;
+    top: 6px;
+    right: 6px;
+    width: 21px;
+    height: 21px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #193e30;
+    color: #ffffff;
+    border: 1px solid rgba(255,255,255,.75);
+    font-size: 12px;
+    opacity: 0;
+    transform: scale(.65);
+    transition:
+        opacity .2s ease,
+        transform .2s ease;
+}
+
+.colour-choice.selected .thumbnail-check {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.colour-choice.has-photo:disabled {
+    opacity: .48;
+    cursor: not-allowed;
+}
+
+.colour-choice.has-photo:disabled
+.variant-thumbnail {
+    filter: grayscale(1);
+}
+
+.colour-choice.has-photo:disabled
+.thumbnail-name {
+    text-decoration: line-through;
+}
+
+/* SIZE BUTTONS */
+
+.size-choice {
+    min-width: 57px;
+    min-height: 48px;
+    border-radius: 8px;
+    border: 1px solid #d8ded4;
+    font-size: 14px;
+    background: #fff;
+    box-shadow: 0 2px 5px rgba(20,50,30,.02);
+}
+
+.size-choice.selected {
+    background: #193e30;
+    color: #fff;
+    border-color: #193e30;
+    box-shadow: 0 5px 13px rgba(25,62,48,.16);
+}
+
+.size-choice:disabled {
+    background: #eeeee9;
+    border-color: #e1e3dc;
+    color: #a1a69e;
+    opacity: 1;
+    text-decoration: line-through;
+}
+
+/* STOCK INDICATOR */
+
+.stock-box {
+    border-radius: 9px;
+    padding: 15px 17px;
+    font-weight: 500;
+    border: 1px solid transparent;
+}
+
+.stock-box.healthy {
+    background: #eaf3e9;
+    border-color: #dae8d8;
+    color: #285c38;
+}
+
+.stock-box.low {
+    background: #fdf5e5;
+    border-color: #efe0c2;
+    color: #845b15;
+}
+
+.stock-box.empty {
+    background: #fcece9;
+    border-color: #f0d7d2;
+}
+
+.stock-box.pending {
+    background: #eeeee8;
+    border-color: #e5e6df;
+}
+
+/* PURCHASE CONTROLS */
+
+.quantity-control {
+    border-radius: 10px;
+}
+
+.purchase-buttons {
+    gap: 13px;
+}
+
+.purchase-buttons button {
+    min-height: 58px;
+    border-radius: 9px;
+    letter-spacing: .2px;
+}
+
+.buy-now {
+    background: #193e30;
+}
+
+.buy-now:hover:not(:disabled) {
+    background: #102e23;
+}
+
+.stylist-link {
+    background: linear-gradient(
+        110deg,
+        #ece6d9,
+        #f0ece4
+    );
+    border: 1px solid #e8dfcf;
+}
+
+.stylist-link:hover {
+    background: #e7e0d2;
+}
+
+.stylist-link .arrow {
+    transition: transform .25s ease;
+}
+
+.stylist-link:hover .arrow {
+    transform: translateX(5px);
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (min-width: 901px) {
+
+    .gallery {
+        position: relative;
+        top: auto;
+    }
+
+}
+
+@media (max-width: 900px) {
+
+    .product-layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .gallery {
+        max-width: 540px;
+        margin: auto;
+        position: relative;
+        top: auto;
+    }
+
+    .information {
+        padding-top: 0;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .gallery {
+        width: 100%;
+    }
+
+    .photo {
+        aspect-ratio: 3 / 4;
+        border-radius: 9px;
+    }
+
+    .photo .category-tag {
+        top: 14px;
+        left: 14px;
+        font-size: 9px;
+    }
+
+    .photo .zoom-button {
+        width: 43px;
+        height: 43px;
+        bottom: 15px;
+        right: 15px;
+    }
+
+    .information h1 {
+        font-size: 36px;
+    }
+
+    .colour-choice.has-photo {
+        width: 78px;
+    }
+
+    .option-row {
+        gap: 11px;
+    }
+
+    .size-choice {
+        min-width: 50px;
+        min-height: 45px;
+    }
+
+    .thumbnail-name {
+        font-size: 11px;
+    }
+
+    .purchase-buttons button {
+        font-size: 13px;
+        min-height: 53px;
+    }
+
+    .gallery-caption {
+        font-size: 10px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .colour-choice,
+    .variant-thumbnail,
+    .thumbnail-check,
+    .stylist-link .arrow {
+        transition: none !important;
+    }
+
+}
+
 </style>
 
 </head>
@@ -1963,6 +2385,87 @@ if (photo && productImage && zoomButton) {
     });
 
 }
+
+
+
+/* ===================================================
+   VGB_PHASE_272
+   COLOUR-SPECIFIC PRODUCT THUMBNAILS
+   =================================================== */
+
+function installColourThumbnails() {
+
+    colorButtons.forEach(button => {
+
+        const colour = button.dataset.color;
+
+        const matchingImage = combinations.find(
+            item => (
+                item.color === colour &&
+                item.image
+            )
+        );
+
+        if (!matchingImage) {
+            return;
+        }
+
+        const thumbnail = new Image();
+
+        thumbnail.alt = "";
+
+        thumbnail.className = "variant-thumbnail";
+
+        thumbnail.decoding = "async";
+
+        thumbnail.onload = function() {
+
+            const frame = document.createElement("span");
+
+            frame.className = "thumbnail-frame";
+
+            const check = document.createElement("span");
+
+            check.className = "thumbnail-check";
+
+            check.setAttribute("aria-hidden", "true");
+
+            check.textContent = "\u2713";
+
+            const name = document.createElement("span");
+
+            name.className = "thumbnail-name";
+
+            name.textContent = colour;
+
+            frame.appendChild(thumbnail);
+
+            frame.appendChild(check);
+
+            button.replaceChildren(frame, name);
+
+            button.classList.add("has-photo");
+
+            button.setAttribute(
+                "aria-label",
+                "Select " + colour
+            );
+
+        };
+
+        thumbnail.onerror = function() {
+
+            button.classList.remove("has-photo");
+
+        };
+
+        thumbnail.src = matchingImage.image;
+
+    });
+
+}
+
+installColourThumbnails();
 
 </script>
 

@@ -362,10 +362,644 @@
                 transition-duration: 0.01ms !important;
             }
         }
-    </style>
+    
+
+/* ===================================================
+   VGB_PHASE_282
+   PREMIUM CHECKOUT EXPERIENCE
+   =================================================== */
+
+:root {
+    --vgb-green: #193e30;
+    --vgb-dark: #112e23;
+    --vgb-cream: #f7f5ef;
+    --vgb-border: #e1e5dc;
+    --vgb-muted: #707b70;
+    --vgb-ink: #26332a;
+}
+
+body {
+    margin: 0;
+    background: var(--vgb-cream);
+    color: var(--vgb-ink);
+    font-family: "Segoe UI", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+.vgb-announcement {
+    padding: 12px;
+    background: var(--vgb-green);
+    color: #f4ecdf;
+    text-transform: uppercase;
+    letter-spacing: 2.2px;
+    font-size: 10px;
+    text-align: center;
+}
+
+header {
+    background: rgba(255,255,252,.96);
+    border-bottom: 1px solid var(--vgb-border);
+    backdrop-filter: blur(15px);
+}
+
+.navigation {
+    max-width: 1450px;
+    margin: auto;
+    padding: 0 6%;
+    min-height: 80px;
+}
+
+.brand {
+    font-family: Georgia, serif;
+    font-size: 31px;
+    font-weight: 600;
+    color: var(--vgb-dark);
+    letter-spacing: -1.6px;
+}
+
+.cart-link {
+    font-size: 13px;
+    color: var(--vgb-green);
+    border: 1px solid #dbe2d7;
+    background: #ffffff;
+    padding: 12px 18px;
+    border-radius: 30px;
+    text-decoration: none;
+    transition: background .2s;
+}
+
+.cart-link:hover {
+    background: #e9f1e8;
+}
+
+main {
+    max-width: 1370px;
+    padding: 55px 6% 85px;
+    margin: auto;
+}
+
+main > h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(39px,5vw,59px);
+    font-weight: 400;
+    letter-spacing: -2px;
+    color: var(--vgb-ink);
+    margin: 0 0 14px;
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 2.6px;
+    font-weight: 600;
+    color: #98764c;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.intro {
+    font-size: 14px;
+    color: var(--vgb-muted);
+    line-height: 1.7;
+    margin-bottom: 28px;
+}
+
+/* PROGRESS */
+
+.vgb-progress {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 0 0 38px;
+    font-size: 12px;
+    color: #92988d;
+}
+
+.vgb-step {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.vgb-step b {
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+    background: #e5e7df;
+    color: #80887c;
+}
+
+.vgb-completed {
+    color: #326849;
+    font-weight: 600;
+}
+
+.vgb-completed b {
+    background: #dcecdf;
+    color: #29623e;
+}
+
+.vgb-current {
+    color: #193e30;
+    font-weight: 600;
+}
+
+.vgb-current b {
+    background: #193e30;
+    color: white;
+}
+
+.vgb-progress-line {
+    width: 55px;
+    height: 1px;
+    background: #d8ddd3;
+}
+
+.vgb-progress-line.completed {
+    background: #548467;
+}
+
+/* CHECKOUT LAYOUT */
+
+.checkout-layout {
+    display: grid;
+    grid-template-columns:
+        minmax(0,1.15fr)
+        minmax(330px,.95fr);
+    align-items: start;
+    gap: 30px;
+}
+
+.details-panel,
+.summary-panel {
+    background: white;
+    border: 1px solid var(--vgb-border);
+    border-radius: 18px;
+    box-shadow: 0 6px 24px rgba(28,52,36,.035);
+    padding: 30px;
+    min-width: 0;
+}
+
+.summary-panel {
+    position: sticky;
+    top: 25px;
+    overflow: visible;
+}
+
+.summary-panel::before {
+    display: none;
+}
+
+.panel-title {
+    font-family: Georgia, serif;
+    font-size: 27px;
+    letter-spacing: -.6px;
+    font-weight: 400;
+    margin: 0 0 25px;
+    color: var(--vgb-dark);
+}
+
+/* DELIVERY FORM */
+
+.details-panel label:not(.payment-option) {
+    font-size: 13px;
+    font-weight: 600;
+    color: #334238;
+    margin-bottom: 9px;
+}
+
+.details-panel input:not([type="radio"]):not([type="hidden"]),
+.details-panel textarea,
+.details-panel select {
+    width: 100%;
+    border: 1px solid #dce2d8;
+    border-radius: 9px;
+    padding: 14px 15px;
+    color: #25372c;
+    background: #fdfefc;
+    font-size: 14px;
+    font-family: inherit;
+    box-sizing: border-box;
+    min-height: 48px;
+    transition:
+        border-color .2s,
+        box-shadow .2s;
+}
+
+.details-panel textarea {
+    min-height: 115px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.details-panel input:focus,
+.details-panel textarea:focus,
+.details-panel select:focus {
+    outline: 2px solid transparent;
+    border-color: #3c7052;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(42,91,60,.10);
+}
+
+/* PAYMENT OPTIONS */
+
+.payment-title {
+    margin-top: 30px;
+    margin-bottom: 17px;
+    padding-top: 25px;
+    border-top: 1px solid #e7ebe4;
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: 400;
+    letter-spacing: -.4px;
+    color: #193e30;
+}
+
+.details-panel .payment-option {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border: 1px solid #dfe5dc;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 13px;
+    background: #ffffff;
+    cursor: pointer;
+    transition:
+        background .2s ease,
+        border-color .2s ease,
+        transform .2s ease;
+}
+
+.details-panel .payment-option:hover {
+    transform: translateY(-2px);
+    border-color: #789681;
+}
+
+.details-panel .payment-option:has(input:checked) {
+    background: #edf5ed;
+    border-color: #326447;
+    box-shadow: inset 0 0 0 1px #326447;
+}
+
+.payment-option input[type="radio"] {
+    accent-color: #193e30;
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+    margin: 0;
+}
+
+.payment-option-title {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #26382c;
+    margin-bottom: 5px;
+}
+
+.payment-option-description {
+    display: block;
+    color: #727e72;
+    line-height: 1.6;
+    font-size: 12px;
+}
+
+.payment-note {
+    background: #f5f4ee;
+    border: 1px solid #e9e6db;
+    padding: 15px;
+    border-radius: 10px;
+    color: #6e7468;
+    line-height: 1.7;
+    font-size: 12px;
+}
+
+/* VARIANT PRODUCT SUMMARY */
+
+.vgb-checkout-item {
+    display: grid;
+    grid-template-columns:
+        78px minmax(0,1fr) auto;
+    gap: 16px;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid #e7ebe4;
+}
+
+.vgb-checkout-item:first-of-type {
+    padding-top: 3px;
+}
+
+.vgb-image-wrapper {
+    position: relative;
+    width: 78px;
+    height: 101px;
+    display: grid;
+    place-items: center;
+    background: #f1efe8;
+    border-radius: 9px;
+}
+
+.vgb-checkout-image {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+    border-radius: 9px;
+}
+
+.vgb-image-placeholder {
+    font-family: Georgia, serif;
+    font-size: 36px;
+    font-style: italic;
+    color: #9ba598;
+}
+
+.vgb-quantity {
+    position: absolute;
+    right: -7px;
+    top: -7px;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 5px;
+    border-radius: 20px;
+    background: #214638;
+    color: #ffffff;
+    border: 2px solid white;
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+    font-weight: 600;
+    box-sizing: border-box;
+}
+
+.vgb-item-information {
+    min-width: 0;
+}
+
+.vgb-item-information h3 {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: 400;
+    margin: 0 0 7px;
+    line-height: 1.35;
+    color: #26382d;
+    overflow-wrap: anywhere;
+}
+
+.vgb-item-sku {
+    font-family: Consolas, monospace;
+    font-size: 10px;
+    color: #778477;
+    margin-bottom: 8px;
+}
+
+.vgb-item-attributes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 7px;
+}
+
+.vgb-item-attributes span {
+    font-size: 11px;
+    color: #536451;
+    background: #f1f4ee;
+    border-radius: 5px;
+    padding: 5px 8px;
+}
+
+.vgb-unit-price {
+    font-size: 11px;
+    color: #758074;
+}
+
+.vgb-line-price {
+    font-size: 15px;
+    font-weight: 600;
+    color: #193e30;
+    white-space: nowrap;
+}
+
+/* TOTALS */
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 0;
+    margin: 19px 0;
+    font-size: 14px;
+    color: #677467;
+    border: none;
+}
+
+.summary-row span:last-child {
+    color: #25382c;
+    font-weight: 600;
+}
+
+.summary-row.grand-total {
+    border-top: 1px solid #e0e5dc;
+    padding-top: 23px;
+    margin-top: 23px;
+    margin-bottom: 25px;
+    font-size: 16px;
+    color: #193e30;
+}
+
+.summary-row.grand-total span:last-child {
+    font-family: Georgia, serif;
+    font-size: 29px;
+    letter-spacing: -.7px;
+    color: #193e30;
+    font-weight: 400;
+}
+
+/* ORDER BUTTON */
+
+.place-order-button {
+    width: 100%;
+    min-height: 57px;
+    background: #193e30;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 17px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    transition:
+        background .25s,
+        transform .25s,
+        box-shadow .25s;
+}
+
+.place-order-button:hover {
+    background: #102d22;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(25,62,48,.15);
+}
+
+.place-order-button:disabled {
+    opacity: .65;
+    cursor: wait;
+    transform: none;
+}
+
+.vgb-payment-hint {
+    font-size: 12px;
+    color: #748074;
+    text-align: center;
+    line-height: 1.6;
+    margin: 15px 0 0;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 28px;
+    color: #214638;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.error {
+    background: #fcecea;
+    color: #a33730;
+    border: 1px solid #f0d4d0;
+    border-radius: 9px;
+    padding: 15px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+@media (max-width: 950px) {
+
+    .checkout-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .summary-panel {
+        position: static;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .navigation {
+        padding: 0 5%;
+        min-height: 68px;
+    }
+
+    .brand {
+        font-size: 25px;
+    }
+
+    .cart-link {
+        font-size: 12px;
+        padding: 10px 13px;
+    }
+
+    .vgb-announcement {
+        font-size: 9px;
+        letter-spacing: 1.3px;
+    }
+
+    main {
+        padding: 34px 5% 60px;
+    }
+
+    main > h1 {
+        font-size: 40px;
+    }
+
+    .vgb-progress {
+        gap: 8px;
+        font-size: 11px;
+    }
+
+    .vgb-progress-line {
+        width: 18px;
+    }
+
+    .vgb-step b {
+        width: 23px;
+        height: 23px;
+    }
+
+    .details-panel,
+    .summary-panel {
+        padding: 20px;
+    }
+
+    .panel-title {
+        font-size: 24px;
+    }
+
+    .vgb-checkout-item {
+        grid-template-columns:
+            67px minmax(0,1fr);
+        gap: 14px;
+    }
+
+    .vgb-image-wrapper {
+        width: 67px;
+        height: 88px;
+    }
+
+    .vgb-line-price {
+        grid-column: 2;
+        margin-top: -6px;
+        font-size: 15px;
+    }
+
+    .summary-row.grand-total span:last-child {
+        font-size: 25px;
+    }
+
+    .details-panel input:not([type="radio"]),
+    .details-panel textarea,
+    .details-panel select {
+        font-size: 16px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
+
+</style>
 </head>
 
 <body>
+
+    <div class="vgb-announcement">
+        Vagabond's &nbsp; / &nbsp; Everyday Clothing
+    </div>
     <header>
         <div class="navigation">
             <a class="brand" href="{% url 'home' %}">Vagabond's</a>
@@ -380,7 +1014,42 @@
         <h1>Checkout</h1>
         <p class="intro">Add your delivery details and review your order.</p>
 
-        <form method="post" class="checkout-layout">
+        
+        <div class="vgb-progress">
+
+            <a href="{% url 'cart' %}"
+               class="vgb-step vgb-completed">
+
+                <b>&#10003;</b>
+
+                Cart
+
+            </a>
+
+            <div class="vgb-progress-line completed"></div>
+
+            <span class="vgb-step vgb-current"
+                  aria-current="step">
+
+                <b>2</b>
+
+                Checkout
+
+            </span>
+
+            <div class="vgb-progress-line"></div>
+
+            <span class="vgb-step">
+
+                <b>3</b>
+
+                Confirmation
+
+            </span>
+
+        </div>
+
+<form method="post" class="checkout-layout">
             {% csrf_token %}
 
             <section class="details-panel">
@@ -477,21 +1146,88 @@
             <aside class="summary-panel">
                 <h2 class="panel-title">Order summary</h2>
 
+                
                 {% for item in cart_items %}
-                    <div class="summary-item">
-                        <p class="summary-item-name">
-                            {{ item.product.name }} × {{ item.quantity }}
-                        </p>
-                        <p class="summary-item-detail">
-                            {% if item.size %}Size: {{ item.size }}{% endif %}
-                            {% if item.size and item.color %} · {% endif %}
-                            {% if item.color %}Color: {{ item.color }}{% endif %}
-                        </p>
-                        <p class="summary-item-detail">
-                            ৳{{ item.line_total|floatformat:2 }}
-                        </p>
-                    </div>
+
+                    <article class="vgb-checkout-item">
+
+                        <div class="vgb-image-wrapper">
+
+                            {% if item.image %}
+
+                                <img
+                                    src="{{ item.image }}"
+                                    alt="{{ item.product.name }} {{ item.color }}"
+                                    class="vgb-checkout-image"
+                                >
+
+                            {% else %}
+
+                                <span class="vgb-image-placeholder">
+                                    V
+                                </span>
+
+                            {% endif %}
+
+                            <span class="vgb-quantity">
+                                {{ item.quantity }}
+                            </span>
+
+                        </div>
+
+                        <div class="vgb-item-information">
+
+                            <h3>
+                                {{ item.product.name }}
+                            </h3>
+
+                            {% if item.sku %}
+
+                                <div class="vgb-item-sku">
+                                    {{ item.sku }}
+                                </div>
+
+                            {% endif %}
+
+                            <div class="vgb-item-attributes">
+
+                                {% if item.size %}
+
+                                    <span>
+                                        Size {{ item.size }}
+                                    </span>
+
+                                {% endif %}
+
+                                {% if item.color %}
+
+                                    <span>
+                                        {{ item.color }}
+                                    </span>
+
+                                {% endif %}
+
+                            </div>
+
+                            <div class="vgb-unit-price">
+
+                                &#2547;{{ item.product.price|floatformat:2 }}
+                                each
+
+                            </div>
+
+                        </div>
+
+                        <div class="vgb-line-price">
+
+                            &#2547;{{ item.line_total|floatformat:2 }}
+
+                        </div>
+
+                    </article>
+
                 {% endfor %}
+
 
                 <div class="summary-row">
                     <span>Items subtotal</span>
@@ -512,9 +1248,31 @@
                     <span id="grand-total">৳{{ total|floatformat:2 }}</span>
                 </div>
 
-                <button class="place-order-button" type="submit">
-                    Continue to payment / place order
+                
+                <button
+                    class="place-order-button"
+                    type="submit"
+                    id="vgbPlaceOrder"
+                >
+
+                    <span id="vgbButtonText">
+                        Place Order
+                    </span>
+
+                    <span aria-hidden="true">
+                        &rarr;
+                    </span>
+
                 </button>
+
+                <p class="vgb-payment-hint"
+                   id="vgbPaymentHint"
+                   aria-live="polite">
+
+                    Pay when your order arrives.
+
+                </p>
+
             </aside>
         </form>
 
@@ -546,5 +1304,92 @@
         deliverySelect.addEventListener("change", updateOrderTotal);
         updateOrderTotal();
     </script>
+
+<script>
+
+(function () {
+
+    const form = document.querySelector(
+        ".checkout-layout"
+    );
+
+    const paymentOptions = document.querySelectorAll(
+        'input[name="payment_method"]'
+    );
+
+    const orderButton = document.getElementById(
+        "vgbPlaceOrder"
+    );
+
+    const buttonText = document.getElementById(
+        "vgbButtonText"
+    );
+
+    const paymentHint = document.getElementById(
+        "vgbPaymentHint"
+    );
+
+    function updatePaymentDisplay() {
+
+        const selected = document.querySelector(
+            'input[name="payment_method"]:checked'
+        );
+
+        if (!selected) {
+            return;
+        }
+
+        if (selected.value === "sslcommerz") {
+
+            buttonText.textContent =
+                "Continue to Payment";
+
+            paymentHint.textContent =
+                "You will be redirected to SSLCommerz.";
+
+        } else {
+
+            buttonText.textContent =
+                "Place Order";
+
+            paymentHint.textContent =
+                "Pay when your order arrives.";
+
+        }
+
+    }
+
+    paymentOptions.forEach(option => {
+
+        option.addEventListener(
+            "change",
+            updatePaymentDisplay
+        );
+
+    });
+
+    updatePaymentDisplay();
+
+    form.addEventListener("submit", function() {
+
+        orderButton.disabled = true;
+
+        buttonText.textContent =
+            "Processing order...";
+
+    });
+
+    window.addEventListener("pageshow", function() {
+
+        orderButton.disabled = false;
+
+        updatePaymentDisplay();
+
+    });
+
+})();
+
+</script>
+
 </body>
 </html>

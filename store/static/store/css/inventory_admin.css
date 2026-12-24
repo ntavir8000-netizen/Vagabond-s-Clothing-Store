@@ -954,3 +954,188 @@ body.model-product #product_form .errors input {
         transform: none;
     }
 }
+
+
+
+/* ===================================================
+   VGB_PHASE_272
+   PREMIUM ADMIN IMAGE MANAGEMENT
+   =================================================== */
+
+body.model-product #variants-group .tabular {
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #b8c9bc #f1f4ef;
+}
+
+body.model-product #variants-group table {
+    min-width: 1020px;
+}
+
+body.model-product #variants-group table tbody td {
+    padding: 17px 12px !important;
+    vertical-align: middle;
+}
+
+body.model-product #variants-group table thead th {
+    padding: 16px 12px;
+}
+
+body.model-product #variants-group td.original {
+    padding: 0 !important;
+    width: 0 !important;
+}
+
+body.model-product #variants-group
+.field-image_preview {
+    width: 95px;
+    min-width: 95px;
+}
+
+body.model-product #variants-group
+.field-image_preview img {
+    width: 75px !important;
+    height: 94px !important;
+    object-fit: cover !important;
+    border-radius: 10px !important;
+    padding: 0 !important;
+    border: 1px solid #dfe5dc !important;
+    box-shadow: 0 3px 9px rgba(29,58,40,.07);
+    transition: transform .25s ease;
+}
+
+body.model-product #variants-group
+.field-image_preview img:hover {
+    transform: scale(1.08);
+}
+
+body.model-product #variants-group
+.field-image_preview .readonly {
+    margin: 0;
+    padding: 0;
+}
+
+body.model-product #variants-group
+.field-image {
+    min-width: 210px;
+    max-width: 250px;
+}
+
+body.model-product #variants-group
+.field-image p.file-upload {
+    display: block;
+    margin: 0;
+    max-width: 230px;
+    font-size: 11px;
+    color: #728078;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+body.model-product #variants-group
+.field-image p.file-upload > a {
+    display: block;
+    max-width: 200px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 11px;
+    font-weight: 500;
+    color: #326348;
+    background: #edf4ed;
+    border-radius: 6px;
+    padding: 5px 9px;
+    margin: 4px 0 6px;
+}
+
+body.model-product #variants-group
+.field-image p.file-upload > a:hover {
+    background: #dcebdc;
+}
+
+body.model-product #variants-group
+.field-image .clearable-file-input {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin: 2px 0 7px;
+}
+
+body.model-product #variants-group
+.field-image .clearable-file-input label {
+    font-size: 11px;
+    color: #a04b43;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+body.model-product #variants-group
+.field-image .clearable-file-input input {
+    accent-color: #ac433a;
+    width: 14px;
+    height: 14px;
+}
+
+body.model-product #variants-group
+.field-image input[type="file"] {
+    display: block;
+    max-width: 210px;
+    width: 100%;
+    font-size: 11px;
+    color: #738078;
+    margin-top: 5px;
+    cursor: pointer;
+}
+
+body.model-product #variants-group
+.field-image input[type="file"]::file-selector-button {
+    background: #214638;
+    color: #ffffff;
+    padding: 9px 12px;
+    border-radius: 7px;
+    border: 1px solid #214638;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-right: 8px;
+    transition: background .2s ease;
+}
+
+body.model-product #variants-group
+.field-image input[type="file"]::file-selector-button:hover {
+    background: #132f23;
+}
+
+body.model-product #variants-group
+.field-image .help {
+    max-width: 200px;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+body.model-product #variants-group
+.field-size input {
+    width: 72px !important;
+}
+
+body.model-product #variants-group
+.field-color input {
+    width: 105px !important;
+}
+
+body.model-product #variants-group
+.field-stock input,
+body.model-product #variants-group
+.field-low_stock_threshold input {
+    width: 72px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    body.model-product #variants-group
+    .field-image_preview img {
+        transition: none;
+    }
+
+}
+

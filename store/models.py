@@ -140,6 +140,23 @@ class Order(models.Model):
 
 
 class OrderItem(models.Model):
+
+    variant = models.ForeignKey(
+        "ProductVariant",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        editable=False,
+        related_name="order_items",
+    )
+
+    variant_sku = models.CharField(
+        max_length=100,
+        blank=True,
+        default="",
+        editable=False,
+    )
+
     order = models.ForeignKey(
         Order,
         on_delete=models.CASCADE,

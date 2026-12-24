@@ -81,11 +81,9 @@ def _restore_order_stock(order):
         ):
             return locked_order
 
-        for item in locked_order.items.select_related("product"):
-            if item.product_id:
-                Product.objects.filter(pk=item.product_id).update(
-                    stock=F("stock") + item.quantity
-                )
+        from .stock_transactions import restore_order_inventory
+
+        restore_order_inventory(locked_order)
 
         locked_order.payment_status = "failed"
         locked_order.status = "cancelled"
@@ -447,74 +445,299 @@ def add_to_cart(request, product_id):
 
 
 
-def cart_view(request):
-    cart = request.session.get("cart", [])
-    cart_items = []
+# =====================================================
+# PHASE 2.8.1 - VARIANT-AWARE SHOPPING CART
+# =====================================================
+
+def resolve_cart_variant(product, size, color):
+
+    inventory = product_inventory_options(product)
+
+    selected = next(
+        (
+            item
+            for item in inventory["combinations"]
+            if item["size"] == size
+            and item["color"] == color
+        ),
+        None,
+    )
+
+    image = inventory.get("default_image", "")
+
+    if inventory["has_variants"]:
+
+        matching_image = next(
+            (
+                item.get("image")
+                for item in inventory["combinations"]
+                if item["color"].casefold() == color.casefold()
+                and item.get("image")
+            ),
+            "",
+        )
+
+        image = (
+            (selected or {}).get("image")
+            or matching_image
+            or image
+        )
+
+    if selected is None or not product.available:
+
+        return {
+            "valid": False,
+            "stock": 0,
+            "threshold": 0,
+            "sku": "",
+            "image": image,
+        }
+
+    return {
+        "valid": True,
+        "stock": selected["stock"],
+        "threshold": selected["threshold"],
+        "sku": selected.get("sku", ""),
+        "image": image,
+    }
+
+
+def build_cart_summary(cart):
+
+    from collections import Counter
+
+    product_ids = {
+        item["product_id"]
+        for item in cart
+    }
+
+    products = (
+        Product.objects
+        .filter(pk__in=product_ids)
+        .prefetch_related("variants")
+        .in_bulk()
+    )
+
+    product_totals = Counter()
+
+    variant_totals = Counter()
+
+    for item in cart:
+
+        key = (
+            item["product_id"],
+            item.get("size", ""),
+            item.get("color", ""),
+        )
+
+        quantity = item["quantity"]
+
+        product_totals[item["product_id"]] += quantity
+
+        variant_totals[key] += quantity
+
+    rows = []
+
     subtotal = Decimal("0.00")
 
+    total_quantity = 0
+
+    has_conflicts = False
+
     for index, item in enumerate(cart):
-        product = Product.objects.filter(
-            id=item["product_id"],
-            available=True,
-        ).first()
+
+        product_id = item["product_id"]
+
+        product = products.get(product_id)
+
+        size = item.get("size", "")
+
+        color = item.get("color", "")
+
+        quantity = item["quantity"]
 
         if product is None:
+
+            rows.append({
+                "index": index,
+                "product": None,
+                "name": "Unavailable product",
+                "quantity": quantity,
+                "size": size,
+                "color": color,
+                "image": "",
+                "sku": "",
+                "stock": 0,
+                "line_total": Decimal("0.00"),
+                "can_increase": False,
+                "conflict": True,
+                "warning": (
+                    "This product is no longer available. "
+                    "Please remove it."
+                ),
+            })
+
+            has_conflicts = True
+
             continue
 
-        line_total = product.price * item["quantity"]
+        selection = resolve_cart_variant(
+            product,
+            size,
+            color,
+        )
+
+        key = (product_id, size, color)
+
+        selected_stock = selection["stock"]
+
+        warning = ""
+
+        conflict = False
+
+        if not selection["valid"]:
+
+            conflict = True
+
+            warning = (
+                "This selection is no longer available."
+            )
+
+        elif quantity < 1:
+
+            conflict = True
+
+            warning = "Invalid quantity."
+
+        elif selected_stock <= 0:
+
+            conflict = True
+
+            warning = "Currently out of stock."
+
+        elif variant_totals[key] > selected_stock:
+
+            conflict = True
+
+            warning = (
+                f"Only {selected_stock} available "
+                "for this selection."
+            )
+
+        elif product_totals[product_id] > product.stock:
+
+            conflict = True
+
+            warning = (
+                f"Only {product.stock} available "
+                "across this product."
+            )
+
+        elif selected_stock <= selection["threshold"]:
+
+            warning = (
+                f"Only {selected_stock} left in stock."
+            )
+
+        if conflict:
+            has_conflicts = True
+
+        line_total = product.price * quantity
+
         subtotal += line_total
 
-        cart_items.append(
-            {
-                "index": index,
-                "product": product,
-                "size": item["size"],
-                "color": item["color"],
-                "quantity": item["quantity"],
-                "line_total": line_total,
-            }
+        total_quantity += quantity
+
+        can_increase = (
+            not conflict
+            and variant_totals[key] < selected_stock
+            and product_totals[product_id] < product.stock
         )
+
+        rows.append({
+            "index": index,
+            "product": product,
+            "name": product.name,
+            "size": size,
+            "color": color,
+            "quantity": quantity,
+            "image": selection["image"],
+            "sku": selection["sku"],
+            "stock": selected_stock,
+            "line_total": line_total,
+            "warning": warning,
+            "conflict": conflict,
+            "can_increase": can_increase,
+        })
+
+    return {
+        "cart_items": rows,
+        "total": subtotal,
+        "total_quantity": total_quantity,
+        "has_conflicts": has_conflicts,
+    }
+
+
+def cart_view(request):
+
+    cart = request.session.get("cart", [])
+
+    context = build_cart_summary(cart)
+
+    context["stock_error"] = (
+        request.GET.get("stock_error") == "1"
+    )
 
     return render(
         request,
         "store/cart.html",
-        {
-            "cart_items": cart_items,
-            "total": subtotal,
-            "stock_error": request.GET.get("stock_error") == "1",
-        },
+        context,
     )
 
 
 @require_POST
 def update_cart_quantity(request, item_index):
+
     cart = request.session.get("cart", [])
 
-    if 0 <= item_index < len(cart):
-        item = cart[item_index]
-        action = request.POST.get("action")
+    if not 0 <= item_index < len(cart):
+        return redirect("cart")
 
-        if action == "increase":
-            product = Product.objects.filter(
-                id=item["product_id"],
-                available=True,
-            ).first()
+    action = request.POST.get("action")
 
-            if product is None or item["quantity"] >= product.stock:
-                error_url = f"{reverse('cart')}?stock_error=1"
-                return redirect(error_url)
+    if action == "increase":
 
-            item["quantity"] += 1
+        summary = build_cart_summary(cart)
 
-        elif action == "decrease":
-            item["quantity"] -= 1
+        row = summary["cart_items"][item_index]
 
-            if item["quantity"] <= 0:
-                cart.pop(item_index)
+        if not row["can_increase"]:
 
-        request.session["cart"] = cart
+            return redirect(
+                reverse("cart") + "?stock_error=1"
+            )
+
+        cart[item_index]["quantity"] += 1
+
+    elif action == "decrease":
+
+        cart[item_index]["quantity"] -= 1
+
+        if cart[item_index]["quantity"] <= 0:
+
+            cart.pop(item_index)
+
+    else:
+
+        return redirect("cart")
+
+    request.session["cart"] = cart
+
+    request.session.modified = True
 
     return redirect("cart")
+
+
 
 
 @require_POST
@@ -529,31 +752,25 @@ def remove_from_cart(request, item_index):
 
 
 def checkout(request):
+
+    # Phase 2.8.2 - Shared variant-aware checkout
+
     cart = request.session.get("cart", [])
-    cart_items = []
-    subtotal = Decimal("0.00")
 
-    for item in cart:
-        product = Product.objects.filter(
-            id=item["product_id"],
-            available=True,
-        ).first()
+    if not cart:
+        return redirect("cart")
 
-        if product is None:
-            continue
+    inventory_check = build_cart_summary(cart)
 
-        line_total = product.price * item["quantity"]
-        subtotal += line_total
+    if inventory_check["has_conflicts"]:
 
-        cart_items.append(
-            {
-                "product": product,
-                "size": item["size"],
-                "color": item["color"],
-                "quantity": item["quantity"],
-                "line_total": line_total,
-            }
+        return redirect(
+            reverse("cart") + "?stock_error=1"
         )
+
+    cart_items = inventory_check["cart_items"]
+
+    subtotal = inventory_check["total"]
 
     if not cart_items:
         return redirect("cart")
@@ -641,35 +858,21 @@ def checkout(request):
                     )
                     order.save(update_fields=["transaction_id"])
 
-                    for item in cart:
-                        quantity = int(item["quantity"])
+                    from .stock_transactions import (
+                        reserve_order_inventory,
+                        InventoryUnavailable,
+                    )
 
-                        product = Product.objects.filter(
-                            id=item["product_id"],
-                            available=True,
-                        ).first()
+                    try:
 
-                        if product is None:
-                            raise StockUnavailable
-
-                        updated = Product.objects.filter(
-                            id=product.id,
-                            available=True,
-                            stock__gte=quantity,
-                        ).update(stock=F("stock") - quantity)
-
-                        if updated == 0:
-                            raise StockUnavailable
-
-                        OrderItem.objects.create(
-                            order=order,
-                            product=product,
-                            product_name=product.name,
-                            size=item.get("size", ""),
-                            color=item.get("color", ""),
-                            price=product.price,
-                            quantity=quantity,
+                        reserve_order_inventory(
+                            order,
+                            cart,
                         )
+
+                    except InventoryUnavailable as exc:
+
+                        raise StockUnavailable from exc
 
                     if not order.items.exists():
                         raise StockUnavailable

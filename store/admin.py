@@ -911,20 +911,12 @@ class OrderAdmin(admin.ModelAdmin):
             super().save_model(request, obj, form, change)
 
             if cancelling:
-                quantities = (
-                    OrderItem.objects.using(database)
-                    .filter(
-                        order_id=obj.pk,
-                        product_id__isnull=False,
-                    )
-                    .values("product_id")
-                    .annotate(total_quantity=Sum("quantity"))
-                    .order_by("product_id")
+
+                from .stock_transactions import (
+                    restore_order_inventory,
                 )
 
-                for item in quantities:
-                    Product.objects.using(database).filter(
-                        pk=item["product_id"]
-                    ).update(
-                        stock=F("stock") + item["total_quantity"]
-                    )
+                restore_order_inventory(
+                    obj,
+                    using=database,
+                )

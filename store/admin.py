@@ -26,6 +26,7 @@ class ProductVariantForm(forms.ModelForm):
         fields = (
             "size",
             "color",
+            "image",
             "stock",
             "low_stock_threshold",
             "is_active",
@@ -179,6 +180,8 @@ class ProductVariantInline(admin.TabularInline):
         "sku_display",
         "size",
         "color",
+        "image_preview",
+        "image",
         "stock",
         "low_stock_threshold",
         "is_active",
@@ -187,6 +190,7 @@ class ProductVariantInline(admin.TabularInline):
 
     readonly_fields = (
         "sku_display",
+        "image_preview",
         "inventory_status",
     )
 
@@ -270,6 +274,45 @@ class ProductVariantInline(admin.TabularInline):
             '">{}</span>',
             obj.sku,
         )
+
+
+    @admin.display(description="Preview")
+    def image_preview(self, obj):
+
+        if obj and obj.image:
+
+            return format_html(
+                '<a href="{}" target="_blank" '
+                'rel="noopener noreferrer">'
+                '<img src="{}" '
+                'alt="Variant preview" '
+                'style="width:65px;height:75px;'
+                'object-fit:contain;'
+                'background:#f5f4ee;'
+                'border:1px solid #e1e6dc;'
+                'border-radius:9px;'
+                'padding:4px;">'
+                '</a>',
+                obj.image.url,
+                obj.image.url,
+            )
+
+        return format_html(
+            '<div style="'
+            'width:65px;height:75px;'
+            'background:#f3f5ef;'
+            'border:1px dashed #cbd8cc;'
+            'border-radius:9px;'
+            'display:flex;'
+            'align-items:center;'
+            'justify-content:center;'
+            'font-size:11px;'
+            'color:#778479;'
+            'text-align:center;">'
+            '{}</div>',
+            "No image",
+        )
+
 
 
 @admin.register(Product)

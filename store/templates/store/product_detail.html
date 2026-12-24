@@ -1,437 +1,1971 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ product.name }} | Vagabond's</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+<meta charset="UTF-8">
 
-        :root {
-            --ink: #1f211f;
-            --cream: #f6f3ed;
-            --white: #fffefa;
-            --muted: #777a73;
-            --line: #e6e2da;
-            --accent: #b35f3e;
-            --green: #46584a;
-        }
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
 
-        body {
-            margin: 0;
-            background: var(--cream);
-            color: var(--ink);
-            font-family: Arial, sans-serif;
-        }
+<title>{{ product.name }} | Vagabond's</title>
 
-        a {
-            color: inherit;
-        }
+<style>
 
-        .announcement {
-            padding: 9px 16px;
-            background: var(--green);
-            color: white;
-            text-align: center;
-            font-size: 12px;
-            letter-spacing: 0.08em;
-        }
+* {
+    box-sizing: border-box;
+}
 
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 10;
-            background: rgba(255, 254, 250, 0.96);
-            border-bottom: 1px solid var(--line);
-            backdrop-filter: blur(10px);
-        }
+:root {
+    --green: #193e30;
+    --dark: #102e23;
+    --cream: #f7f5ef;
+    --ink: #242b26;
+    --muted: #747970;
+    --border: #dedfd7;
+    --gold: #a17c52;
+}
 
-        .navigation {
-            max-width: 1240px;
-            min-height: 76px;
-            margin: 0 auto;
-            padding: 0 28px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 24px;
-        }
+html {
+    scroll-behavior: smooth;
+}
 
-        .brand {
-            font-family: Georgia, serif;
-            font-size: 26px;
-            font-weight: bold;
-            letter-spacing: -0.04em;
-            text-decoration: none;
-        }
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: "Segoe UI", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
 
-        .cart-link {
-            color: #555851;
-            font-size: 13px;
-            text-decoration: none;
-        }
+button,
+input {
+    font: inherit;
+}
 
-        .cart-link:hover,
-        .back-link:hover {
-            color: var(--accent);
-        }
+button {
+    cursor: pointer;
+}
 
-        main {
-            max-width: 1240px;
-            margin: 0 auto;
-            padding: 34px 28px 85px;
-        }
+a {
+    color: inherit;
+    text-decoration: none;
+}
 
-        .back-link {
-            display: inline-block;
-            margin-bottom: 25px;
-            color: var(--muted);
-            font-size: 13px;
-            text-decoration: none;
-        }
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+    outline: 3px solid #9b8059;
+    outline-offset: 4px;
+}
 
-        .product-layout {
-            display: grid;
-            grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.8fr);
-            gap: clamp(35px, 7vw, 90px);
-            align-items: start;
-            animation: fade-up 600ms ease-out both;
-        }
+.announcement {
+    background: var(--green);
+    color: #f4eee2;
+    padding: 12px;
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 2.3px;
+    text-transform: uppercase;
+}
 
-        .image-panel {
-            position: relative;
-            min-height: 520px;
-            display: grid;
-            place-items: center;
-            overflow: hidden;
-            background: #e8e3d9;
-        }
+header {
+    position: sticky;
+    top: 0;
+    background: rgba(250,249,245,.95);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+    z-index: 20;
+}
 
-        .product-image {
-            display: block;
-            width: 100%;
-            height: 520px;
-            object-fit: contain;
-            object-position: center;
-        }
+.navigation {
+    max-width: 1450px;
+    margin: auto;
+    padding: 21px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
 
-        .product-placeholder {
-            padding: 30px;
-            color: #69665f;
-            font-family: Georgia, serif;
-            font-size: 25px;
-            text-align: center;
-        }
+.brand {
+    font-family: Georgia, serif;
+    font-size: 31px;
+    font-weight: 600;
+    letter-spacing: -1.7px;
+    color: var(--dark);
+}
 
-        .image-category {
-            position: absolute;
-            top: 18px;
-            left: 18px;
-            padding: 8px 12px;
-            background: rgba(255, 254, 250, 0.94);
-            color: var(--ink);
-            font-size: 10px;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-        }
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
 
-        .product-info {
-            padding-top: 18px;
-            overflow-wrap: anywhere;
-        }
+.nav-links a {
+    font-size: 13px;
+    font-weight: 500;
+    transition: color .2s;
+}
 
-        .eyebrow {
-            margin: 0 0 15px;
-            color: var(--accent);
-            font-size: 11px;
-            font-weight: bold;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-        }
+.nav-links a:hover {
+    color: var(--gold);
+}
 
-        h1 {
-            margin: 0 0 16px;
-            font-family: Georgia, serif;
-            font-size: clamp(36px, 5vw, 58px);
-            font-weight: normal;
-            line-height: 1.05;
-            letter-spacing: -0.045em;
-        }
+.bag {
+    display: inline-flex;
+    gap: 10px;
+    align-items: center;
+    padding: 11px 19px;
+    border-radius: 30px;
+    background: var(--green);
+    color: white !important;
+}
 
-        .price {
-            margin: 0 0 20px;
-            color: var(--accent);
-            font-size: 24px;
-            font-weight: bold;
-        }
+.bag-count {
+    background: rgba(255,255,255,.2);
+    padding: 3px 7px;
+    border-radius: 20px;
+    font-size: 11px;
+}
 
-        .stock-badge {
-            display: inline-block;
-            margin-bottom: 20px;
-            padding: 8px 12px;
-            background: #e3eadf;
-            color: #38513e;
-            font-size: 12px;
-        }
+main {
+    max-width: 1400px;
+    margin: auto;
+    padding: 0 6% 65px;
+}
 
-        .stock-count {
-            margin: -8px 0 20px;
-            color: var(--muted);
-            font-size: 12px;
-        }
+.breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding: 29px 0;
+    font-size: 12px;
+    color: #737971;
+}
 
-        .description {
-            margin: 0 0 24px;
-            color: #5f625c;
-            font-size: 14px;
-            line-height: 1.8;
-        }
+.breadcrumb a:hover {
+    color: var(--green);
+    text-decoration: underline;
+}
 
-        .option-label {
-            display: block;
-            margin: 18px 0 8px;
-            font-size: 12px;
-            font-weight: bold;
-            letter-spacing: 0.04em;
-        }
+.breadcrumb strong {
+    color: #263a2d;
+    font-weight: 500;
+}
 
-        select {
-            width: 100%;
-            min-height: 48px;
-            padding: 0 14px;
-            border: 1px solid var(--line);
-            border-radius: 0;
-            background: var(--white);
-            color: var(--ink);
-            font: inherit;
-            font-size: 14px;
-        }
+.product-layout {
+    display: grid;
+    grid-template-columns: 1.12fr .88fr;
+    gap: clamp(35px, 6vw, 90px);
+    align-items: start;
+}
 
-        .add-button {
-            width: 100%;
-            min-height: 52px;
-            margin-top: 24px;
-            border: 0;
-            background: var(--ink);
-            color: white;
-            font-size: 12px;
-            font-weight: bold;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: background 0.2s ease, transform 0.2s ease;
-        }
+.gallery {
+    position: sticky;
+    top: 110px;
+    animation: reveal .65s ease both;
+    min-width: 0;
+}
 
-        .add-button:hover:not(:disabled) {
-            background: var(--accent);
-            transform: translateY(-2px);
-        }
+.photo {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1.12;
+    background: linear-gradient(
+        145deg,
+        #eeece5,
+        #e4e1d7
+    );
+    overflow: hidden;
+    border-radius: 5px;
+    display: grid;
+    place-items: center;
+}
 
-        .add-button:disabled {
-            background: #898b84;
-            cursor: not-allowed;
-        }
+.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    position: absolute;
+    inset: 0;
+    transition: transform .55s cubic-bezier(.22,.61,.36,1);
+    cursor: zoom-in;
+}
 
-        .error {
-            margin: 0 0 16px;
-            padding: 12px 14px;
-            border: 1px solid #e7c3ba;
-            background: #fff0ec;
-            color: #8d3426;
-            font-size: 13px;
-            line-height: 1.5;
-        }
+.photo.zoomed img {
+    transform: scale(1.85);
+    cursor: zoom-out;
+}
 
-        .details-note {
-            margin-top: 20px;
-            padding-top: 18px;
-            border-top: 1px solid var(--line);
-            color: var(--muted);
-            font-size: 12px;
-            line-height: 1.7;
-        }
+.category-tag {
+    position: absolute;
+    left: 23px;
+    top: 23px;
+    padding: 10px 15px;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    background: rgba(255,255,255,.92);
+    color: #29392e;
+    text-transform: uppercase;
+    z-index: 2;
+    border-radius: 3px;
+}
 
-        footer {
-            padding: 28px 20px;
-            background: var(--ink);
-            color: #f4f1ea;
-            text-align: center;
-        }
+.zoom-button {
+    position: absolute;
+    bottom: 22px;
+    right: 22px;
+    border: 1px solid #e1e2dc;
+    background: rgba(255,255,255,.95);
+    width: 47px;
+    height: 47px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--green);
+    transition: transform .25s;
+}
 
-        footer p {
-            margin: 0;
-            font-family: Georgia, serif;
-            font-size: 17px;
-        }
+.zoom-button:hover {
+    transform: scale(1.08);
+}
 
-        @keyframes fade-up {
-            from {
-                opacity: 0;
-                transform: translateY(14px);
-            }
+.photo-placeholder {
+    text-align: center;
+    color: #72776d;
+}
 
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
+.photo-placeholder strong {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 110px;
+    font-weight: 400;
+    font-style: italic;
+    color: #9ba398;
+}
 
-        @media (max-width: 760px) {
-            .navigation {
-                padding: 16px 18px;
-            }
+.photo-placeholder span {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
 
-            main {
-                padding: 25px 18px 60px;
-            }
+.gallery-caption {
+    margin-top: 17px;
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    color: #777e74;
+    font-size: 11px;
+    letter-spacing: .5px;
+}
 
-            .product-layout {
-                grid-template-columns: 1fr;
-                gap: 28px;
-            }
+.information {
+    padding: 8px 0;
+    min-width: 0;
+    animation: reveal .65s .1s ease both;
+}
 
-            .image-panel {
-                min-height: 360px;
-            }
+.eyebrow {
+    color: #906b43;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2.7px;
+    margin-bottom: 17px;
+    font-weight: 600;
+}
 
-            .product-image {
-                height: 360px;
-            }
+h1 {
+    font-family: Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(35px,4vw,55px);
+    line-height: 1.08;
+    letter-spacing: -1.8px;
+    margin: 0 0 17px;
+    overflow-wrap: anywhere;
+}
 
-            .product-info {
-                padding-top: 0;
-            }
-        }
+.price {
+    font-family: Georgia, serif;
+    font-size: 29px;
+    color: var(--green);
+    margin-bottom: 8px;
+}
 
-        @media (prefers-reduced-motion: reduce) {
-            *,
-            *::before,
-            *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-            }
-        }
-    </style>
+.tax-note {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.divider {
+    height: 1px;
+    background: var(--border);
+    margin: 27px 0;
+}
+
+.option-group {
+    margin-bottom: 26px;
+    padding: 0;
+    border: none;
+    min-width: 0;
+}
+
+.option-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #27362c;
+    margin-bottom: 14px;
+    padding: 0;
+}
+
+.selected-name {
+    font-weight: 400;
+    color: #777e74;
+    margin-left: 7px;
+}
+
+.option-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 11px;
+}
+
+.colour-choice {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    background: #ffffff;
+    padding: 10px 14px;
+    border: 1px solid #dcded6;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #27342b;
+    transition: all .2s ease;
+}
+
+.colour-choice:hover:not(:disabled) {
+    border-color: var(--green);
+    transform: translateY(-2px);
+}
+
+.colour-choice.selected {
+    border-color: var(--green);
+    background: #edf3ed;
+    box-shadow: inset 0 0 0 1px var(--green);
+}
+
+.swatch {
+    width: 23px;
+    height: 23px;
+    border-radius: 50%;
+    background: #d2d6cc;
+    border: 1px solid rgba(0,0,0,.17);
+}
+
+.size-choice {
+    position: relative;
+    padding: 12px 18px;
+    min-width: 54px;
+    min-height: 47px;
+    border: 1px solid #d9ded4;
+    background: #fff;
+    border-radius: 7px;
+    font-size: 14px;
+    color: #26392c;
+    font-weight: 500;
+    transition: all .2s ease;
+}
+
+.size-choice:hover:not(:disabled) {
+    transform: translateY(-2px);
+    border-color: var(--green);
+}
+
+.size-choice.selected {
+    background: var(--green);
+    color: white;
+    border-color: var(--green);
+}
+
+.size-choice:disabled,
+.colour-choice:disabled {
+    background: #eaeae5;
+    color: #969b92;
+    cursor: not-allowed;
+    text-decoration: line-through;
+    opacity: .7;
+}
+
+.stock-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    border-radius: 9px;
+    font-size: 13px;
+    margin-bottom: 22px;
+    transition: background .25s;
+}
+
+.stock-box::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background: currentColor;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.stock-box.healthy {
+    color: #22643c;
+    background: #e9f3e9;
+}
+
+.stock-box.low {
+    color: #865914;
+    background: #fff3da;
+}
+
+.stock-box.empty {
+    color: #a73232;
+    background: #fce8e6;
+}
+
+.stock-box.pending {
+    background: #eeeee8;
+    color: #687268;
+}
+
+.quantity-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.quantity-control {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border: 1px solid #dce0d8;
+    border-radius: 9px;
+    overflow: hidden;
+}
+
+.quantity-control button {
+    background: transparent;
+    border: none;
+    width: 43px;
+    height: 46px;
+    font-size: 20px;
+    color: var(--green);
+    transition: background .2s;
+}
+
+.quantity-control button:hover:not(:disabled) {
+    background: #eaf1e9;
+}
+
+.quantity-control button:disabled {
+    cursor: not-allowed;
+    color: #bcc2b8;
+}
+
+.quantity-control output {
+    min-width: 40px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.quantity-label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.purchase-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.purchase-buttons button {
+    min-height: 57px;
+    border-radius: 9px;
+    padding: 16px 15px;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease,
+        background .2s ease;
+}
+
+.purchase-buttons button:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 19px rgba(26,61,45,.13);
+}
+
+.add-cart {
+    background: transparent;
+    color: var(--green);
+    border: 1px solid var(--green);
+}
+
+.add-cart:hover:not(:disabled) {
+    background: #e6eee5;
+}
+
+.buy-now {
+    background: var(--green);
+    color: #fff;
+    border: 1px solid var(--green);
+}
+
+.buy-now:hover:not(:disabled) {
+    background: var(--dark);
+}
+
+.purchase-buttons button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.error {
+    color: #a32e2e;
+    background: #fce8e7;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 20px 0;
+}
+
+.stylist-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 20px;
+    padding: 18px;
+    background: #eee9df;
+    color: #314334;
+    border-radius: 10px;
+    transition: background .2s;
+}
+
+.stylist-link:hover {
+    background: #e7e0d2;
+}
+
+.stylist-link strong {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: 400;
+    margin-bottom: 5px;
+}
+
+.stylist-link small {
+    color: #687266;
+    font-size: 12px;
+}
+
+.stylist-link .arrow {
+    font-size: 23px;
+}
+
+.accordions {
+    margin-top: 25px;
+}
+
+details {
+    border-top: 1px solid var(--border);
+}
+
+details:last-child {
+    border-bottom: 1px solid var(--border);
+}
+
+summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none;
+    cursor: pointer;
+    color: #273a2d;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 19px 0;
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+summary::after {
+    content: "+";
+    font-size: 20px;
+    font-weight: 400;
+}
+
+details[open] summary::after {
+    content: "\2212";
+}
+
+.detail-content {
+    color: #636e64;
+    font-size: 14px;
+    line-height: 1.8;
+    padding-bottom: 22px;
+}
+
+.delivery-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 8px;
+}
+
+footer {
+    background: #17382b;
+    color: #e4eadf;
+    padding: 38px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+footer strong {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: 400;
+}
+
+footer span {
+    font-size: 12px;
+    color: #c4d1c5;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(17px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 900px) {
+
+    .product-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .gallery {
+        position: relative;
+        top: auto;
+    }
+
+    .photo {
+        aspect-ratio: 1 / 1;
+    }
+
+    .nav-links {
+        gap: 16px;
+    }
+
+    .gallery-caption {
+        font-size: 10px;
+    }
+
+    .information {
+        padding: 0;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .announcement {
+        font-size: 9px;
+        letter-spacing: 1.2px;
+    }
+
+    .navigation {
+        padding: 17px 5%;
+        gap: 10px;
+    }
+
+    .brand {
+        font-size: 24px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links .shop-nav {
+        display: none;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .bag {
+        padding: 9px 12px;
+        gap: 6px;
+    }
+
+    main {
+        padding: 0 5% 45px;
+    }
+
+    .breadcrumb {
+        padding: 20px 0;
+        font-size: 11px;
+        gap: 8px;
+    }
+
+    .photo {
+        border-radius: 7px;
+    }
+
+    .category-tag {
+        top: 15px;
+        left: 15px;
+        font-size: 9px;
+    }
+
+    h1 {
+        font-size: 38px;
+    }
+
+    .price {
+        font-size: 26px;
+    }
+
+    .purchase-buttons button {
+        font-size: 13px;
+        min-height: 54px;
+        padding: 14px 10px;
+    }
+
+    .gallery-caption {
+        flex-wrap: wrap;
+    }
+
+    footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+
+.photo [hidden],
+.image-notice[hidden] {
+    display: none !important;
+}
+
+.photo img {
+    transition:
+        opacity .26s ease,
+        transform .55s cubic-bezier(.22,.61,.36,1);
+}
+
+.photo img.switching {
+    opacity: .15;
+}
+
+.image-notice {
+    padding: 13px 16px;
+    background: #f1ece1;
+    border: 1px solid #e5dbca;
+    border-radius: 9px;
+    font-size: 12px;
+    line-height: 1.55;
+    color: #795d37;
+    margin-top: 14px;
+}
+
+.swatch[hidden] {
+    display: none !important;
+}
+
+@keyframes imageReveal {
+
+    from {
+        opacity: .2;
+        transform: scale(1.035);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.photo img.image-reveal {
+    animation: imageReveal .38s ease both;
+}
+
+.photo.zoomed img.image-reveal {
+    animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .photo img,
+    .photo img.image-reveal {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+</style>
+
 </head>
 
 <body>
-    <header>
-        <div class="navigation">
-            <a class="brand" href="{% url 'home' %}">Vagabond's</a>
-            <a class="cart-link" href="{% url 'cart' %}">View cart →</a>
-        </div>
-    </header>
 
-    <main>
-        <a class="back-link" href="{% url 'home' %}">
-            ← Back to the collection
+<div class="announcement">
+    Vagabond's &nbsp; / &nbsp; Everyday clothing
+</div>
+
+<header>
+
+    <nav class="navigation">
+
+        <a class="brand" href="{% url 'home' %}">
+            Vagabond's
         </a>
 
-        <div class="product-layout">
-            <div class="image-panel">
-                {% if product.image %}
-                    <img
-                        class="product-image"
-                        src="{{ product.image.url }}"
-                        alt="{{ product.name }}"
-                    >
-                {% else %}
-                    <div class="product-placeholder">
-                        Product photo coming soon
-                    </div>
-                {% endif %}
+        <div class="nav-links">
 
-                <span class="image-category">
+            <a class="shop-nav"
+               href="{% url 'home' %}#products">
+                Shop
+            </a>
+
+            <a href="{% url 'style_me' %}">
+                Style Me
+            </a>
+
+            <a class="bag" href="{% url 'cart' %}">
+
+                <svg width="17" height="17"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     aria-hidden="true">
+                    <path d="M5 7h14l2 14H3L5 7Z"/>
+                    <path d="M9 9V5a3 3 0 0 1 6 0v4"/>
+                </svg>
+
+                Cart
+
+                <span class="bag-count">
+                    {{ cart_count }}
+                </span>
+
+            </a>
+
+        </div>
+
+    </nav>
+
+</header>
+
+<main>
+
+    <div class="breadcrumb">
+
+        <a href="{% url 'home' %}">
+            Home
+        </a>
+
+        <span>/</span>
+
+        <a href="{% url 'home' %}#products">
+            Collection
+        </a>
+
+        <span>/</span>
+
+        <strong>{{ product.name }}</strong>
+
+    </div>
+
+    <div class="product-layout">
+
+        <section class="gallery">
+
+            <div class="photo" id="photo">
+
+                <span class="category-tag">
                     {{ product.get_category_display }}
+                </span>
+
+                
+                <img id="productImage"
+                     {% if product.image %}
+                     src="{{ product.image.url }}"
+                     {% else %}
+                     hidden
+                     {% endif %}
+                     alt="{{ product.name }}">
+
+                <button type="button"
+                        class="zoom-button"
+                        id="zoomButton"
+                        aria-label="Zoom product image"
+                        aria-pressed="false"
+                        {% if not product.image %}hidden{% endif %}>
+
+                    <svg width="22" height="22"
+                         viewBox="0 0 24 24"
+                         stroke="currentColor"
+                         stroke-width="1.7"
+                         fill="none"
+                         aria-hidden="true">
+
+                        <circle cx="10" cy="10" r="7"/>
+
+                        <path d="M15 15l6 6M7 10h6M10 7v6"/>
+
+                    </svg>
+
+                </button>
+
+                <div class="photo-placeholder"
+                     id="photoPlaceholder"
+                     {% if product.image %}hidden{% endif %}>
+
+                    <strong>V</strong>
+
+                    <span>Photography coming soon</span>
+
+                </div>
+
+
+            </div>
+
+            <div id="imageNotice"
+                 class="image-notice"
+                 role="status"
+                 aria-live="polite"
+                 hidden>
+            </div>
+
+            <div class="gallery-caption">
+                <span>VAGABOND'S COLLECTION</span>
+
+                <span id="zoomHint">
+                    {% if product.image %}
+                        Click image to zoom
+                    {% endif %}
                 </span>
             </div>
 
-            <section class="product-info">
-                <p class="eyebrow">Vagabond's collection</p>
-                <h1>{{ product.name }}</h1>
+        </section>
 
-                <p class="price">
-                    ৳{{ product.price|floatformat:2 }}
-                </p>
+        <section class="information">
 
-                {% if product.stock > 0 %}
-                    <span class="stock-badge">In stock</span>
+            <div class="eyebrow">
+                Vagabond's / {{ product.get_category_display }}
+            </div>
 
-                    <p class="stock-count">
-                        {{ product.stock }} available
-                    </p>
-                {% else %}
-                    <p class="error">This product is out of stock.</p>
-                {% endif %}
+            <h1>{{ product.name }}</h1>
 
-                {% if stock_error %}
-                    <p class="error">
-                        Sorry, there isn’t enough stock for that quantity.
-                    </p>
-                {% endif %}
+            <div class="price">
+                &#2547;{{ product.price|floatformat:2 }}
+            </div>
 
-                <p class="description">
-                    {% if product.description %}
-                        {{ product.description|linebreaksbr }}
-                    {% else %}
-                        More details about this product are coming soon.
-                    {% endif %}
-                </p>
+            <div class="tax-note">
+                Delivery charges calculated at checkout.
+            </div>
 
-                <form method="post" action="{% url 'add_to_cart' product.id %}">
-                    {% csrf_token %}
+            {% if stock_error %}
 
-                    {% if sizes %}
-                        <label class="option-label" for="size">
-                            Choose a size
-                        </label>
+                <div class="error" role="alert">
 
-                        <select id="size" name="size" required>
-                            {% for size in sizes %}
-                                <option value="{{ size }}">{{ size }}</option>
-                            {% endfor %}
-                        </select>
-                    {% endif %}
+                    This selection is unavailable or exceeds
+                    the remaining stock. Please review your
+                    selection and existing cart quantities.
 
-                    {% if colors %}
-                        <label class="option-label" for="color">
-                            Choose a color
-                        </label>
+                </div>
 
-                        <select id="color" name="color" required>
+            {% endif %}
+
+            <div class="divider"></div>
+
+            <form method="post"
+                  id="purchaseForm"
+                  action="{% url 'add_to_cart' product.id %}">
+
+                {% csrf_token %}
+
+                <input type="hidden"
+                       name="size"
+                       id="selectedSize">
+
+                <input type="hidden"
+                       name="color"
+                       id="selectedColor">
+
+                <input type="hidden"
+                       name="quantity"
+                       id="selectedQuantity"
+                       value="1">
+
+                {% if colors %}
+
+                    <fieldset class="option-group">
+
+                        <legend class="option-title">
+
+                            Colour
+
+                            <span class="selected-name"
+                                  id="colorName">
+                                Select a colour
+                            </span>
+
+                        </legend>
+
+                        <div class="option-row">
+
                             {% for color in colors %}
-                                <option value="{{ color }}">{{ color }}</option>
+
+                                <button type="button"
+                                        class="colour-choice"
+                                        data-color="{{ color }}"
+                                        aria-pressed="false">
+
+                                    <span class="swatch"></span>
+
+                                    {{ color }}
+
+                                </button>
+
                             {% endfor %}
-                        </select>
-                    {% endif %}
 
-                    <button
-                        class="add-button"
-                        type="submit"
-                        {% if product.stock < 1 %}disabled{% endif %}
-                    >
-                        {% if product.stock > 0 %}
-                            Add to Cart
-                        {% else %}
-                            Out of Stock
-                        {% endif %}
+                        </div>
+
+                    </fieldset>
+
+                {% endif %}
+
+                {% if sizes %}
+
+                    <fieldset class="option-group">
+
+                        <legend class="option-title">
+
+                            Size
+
+                            <span class="selected-name"
+                                  id="sizeName">
+                                Select a size
+                            </span>
+
+                        </legend>
+
+                        <div class="option-row">
+
+                            {% for size in sizes %}
+
+                                <button type="button"
+                                        class="size-choice"
+                                        data-size="{{ size }}"
+                                        aria-pressed="false">
+
+                                    {{ size }}
+
+                                </button>
+
+                            {% endfor %}
+
+                        </div>
+
+                    </fieldset>
+
+                {% endif %}
+
+                <div class="stock-box pending"
+                     id="stockBox"
+                     role="status"
+                     aria-live="polite">
+
+                    Select your preferred options.
+
+                </div>
+
+                <div class="quantity-line">
+
+                    <span class="quantity-label">
+                        Quantity
+                    </span>
+
+                    <div class="quantity-control">
+
+                        <button type="button"
+                                id="minus"
+                                aria-label="Decrease quantity">
+                            &minus;
+                        </button>
+
+                        <output id="quantityDisplay"
+                                aria-live="polite">
+                            1
+                        </output>
+
+                        <button type="button"
+                                id="plus"
+                                aria-label="Increase quantity">
+                            +
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="purchase-buttons">
+
+                    <button type="submit"
+                            name="action"
+                            value="add_cart"
+                            class="add-cart"
+                            id="addCart"
+                            disabled>
+
+                        <svg width="18" height="18"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.7"
+                             aria-hidden="true">
+                            <path d="M5 7h14l2 14H3L5 7Z"/>
+                            <path d="M9 9V5a3 3 0 0 1 6 0v4"/>
+                        </svg>
+
+                        Add to Cart
+
                     </button>
-                </form>
 
-                <p class="details-note">
-                    Cash on Delivery is available. Delivery fee is ৳80 inside
-                    Dhaka and ৳130 outside Dhaka.
-                </p>
-            </section>
-        </div>
-    </main>
+                    <button type="submit"
+                            name="action"
+                            value="buy_now"
+                            class="buy-now"
+                            id="buyNow"
+                            disabled>
 
-    <footer>
-        <p>Vagabond's — Made for everyday comfort.</p>
-    </footer>
+                        Buy Now &rarr;
+
+                    </button>
+
+                </div>
+
+                <noscript>
+                    <p class="error">
+                        Please enable JavaScript to select
+                        product options and purchase this item.
+                    </p>
+                </noscript>
+
+            </form>
+
+            <a class="stylist-link"
+               href="{% url 'style_me' %}">
+
+                <div>
+
+                    <strong>
+                        &#10022; Need styling advice?
+                    </strong>
+
+                    <small>
+                        Discover outfit ideas with our AI stylist.
+                    </small>
+
+                </div>
+
+                <span class="arrow">&rarr;</span>
+
+            </a>
+
+            <div class="accordions">
+
+                <details open>
+
+                    <summary>Product details</summary>
+
+                    <div class="detail-content">
+
+                        {% if product.description %}
+
+                            {{ product.description|linebreaksbr }}
+
+                        {% else %}
+
+                            Part of the Vagabond's everyday
+                            clothing collection.
+
+                        {% endif %}
+
+                    </div>
+
+                </details>
+
+                <details>
+
+                    <summary>Delivery information</summary>
+
+                    <div class="detail-content">
+
+                        <div class="delivery-row">
+
+                            <span>Inside Dhaka</span>
+
+                            <strong>
+                                &#2547;{{ delivery_inside|floatformat:0 }}
+                            </strong>
+
+                        </div>
+
+                        <div class="delivery-row">
+
+                            <span>Outside Dhaka</span>
+
+                            <strong>
+                                &#2547;{{ delivery_outside|floatformat:0 }}
+                            </strong>
+
+                        </div>
+
+                        <p>
+                            Select your delivery area during
+                            checkout to calculate the final total.
+                        </p>
+
+                    </div>
+
+                </details>
+
+                <details>
+
+                    <summary>Payment options</summary>
+
+                    <div class="detail-content">
+
+                        Cash on Delivery and online payment
+                        options are available during checkout.
+
+                    </div>
+
+                </details>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+<footer>
+
+    <strong>Vagabond's</strong>
+
+    <span>
+        &copy; {% now "Y" %} Vagabond's Clothing Store
+    </span>
+
+</footer>
+
+{{ inventory|json_script:"inventoryData" }}
+
+<script>
+
+const inventory = JSON.parse(
+    document.getElementById("inventoryData").textContent
+);
+
+const combinations = inventory.combinations;
+
+const colorButtons = Array.from(
+    document.querySelectorAll(".colour-choice")
+);
+
+const sizeButtons = Array.from(
+    document.querySelectorAll(".size-choice")
+);
+
+const colorInput = document.getElementById("selectedColor");
+const sizeInput = document.getElementById("selectedSize");
+const quantityInput = document.getElementById("selectedQuantity");
+
+const colorName = document.getElementById("colorName");
+const sizeName = document.getElementById("sizeName");
+
+const stockBox = document.getElementById("stockBox");
+
+const addCart = document.getElementById("addCart");
+const buyNow = document.getElementById("buyNow");
+
+const plus = document.getElementById("plus");
+const minus = document.getElementById("minus");
+
+const quantityDisplay = document.getElementById(
+    "quantityDisplay"
+);
+
+let selectedColor = "";
+let selectedSize = "";
+let quantity = 1;
+
+const colorMap = {
+
+    black: "#202020",
+    white: "#ffffff",
+    red: "#b82631",
+    blue: "#386aa6",
+    navy: "#182b47",
+    "navy blue": "#182b47",
+    green: "#356344",
+    olive: "#74774d",
+    yellow: "#e6be43",
+    orange: "#e18435",
+    pink: "#e3a5b6",
+    purple: "#795083",
+    brown: "#80543b",
+    beige: "#d8c7a8",
+    cream: "#f3ecd9",
+    ivory: "#f7f4e9",
+    grey: "#8d9296",
+    gray: "#8d9296",
+    maroon: "#762b38",
+    charcoal: "#414348",
+    khaki: "#b4a077",
+    burgundy: "#722e42",
+    "sky blue": "#8ab9d5",
+    "bottle green": "#174b38",
+    "off white": "#f8f5ec"
+
+};
+
+
+
+let imageRequestNumber = 0;
+
+let displayedImage = inventory.default_image || "";
+
+const originalProductName =
+    document.querySelector("h1").textContent.trim();
+
+function updateProductImage() {
+
+    const image = document.getElementById(
+        "productImage"
+    );
+
+    const photoBox = document.getElementById(
+        "photo"
+    );
+
+    const zoomControl = document.getElementById(
+        "zoomButton"
+    );
+
+    const placeholder = document.getElementById(
+        "photoPlaceholder"
+    );
+
+    const notice = document.getElementById(
+        "imageNotice"
+    );
+
+    const zoomHint = document.getElementById(
+        "zoomHint"
+    );
+
+    const currentRequest = ++imageRequestNumber;
+
+    let targetImage = inventory.default_image || "";
+
+    let fallbackUsed = false;
+
+    if (inventory.has_variants && selectedColor) {
+
+        const exact = combinations.find(item =>
+
+            item.size === selectedSize &&
+            item.color === selectedColor &&
+            item.image
+
+        );
+
+        const sameColor = combinations.find(item =>
+
+            item.color.toLowerCase() ===
+                selectedColor.toLowerCase() &&
+            item.image
+
+        );
+
+        if (exact) {
+
+            targetImage = exact.image;
+
+        } else if (sameColor) {
+
+            targetImage = sameColor.image;
+
+        } else {
+
+            fallbackUsed = true;
+
+        }
+
+    }
+
+    photoBox.classList.remove("zoomed");
+
+    zoomControl.setAttribute(
+        "aria-pressed",
+        "false"
+    );
+
+    zoomControl.setAttribute(
+        "aria-label",
+        "Zoom product image"
+    );
+
+    image.style.transformOrigin = "center center";
+
+    image.classList.remove("switching");
+
+    notice.hidden = true;
+
+    if (fallbackUsed && targetImage) {
+
+        notice.textContent =
+            "Showing the main product image. A photograph " +
+            "of the selected colour is not available yet.";
+
+        notice.hidden = false;
+
+    }
+
+    if (!targetImage) {
+
+        image.hidden = true;
+
+        placeholder.hidden = false;
+
+        zoomControl.hidden = true;
+
+        zoomHint.textContent = "";
+
+        displayedImage = "";
+
+        return;
+
+    }
+
+    const imageAlt = (
+        selectedColor && !fallbackUsed
+    )
+        ? originalProductName + " - " + selectedColor
+        : originalProductName;
+
+    if (
+        displayedImage === targetImage &&
+        image.complete &&
+        image.naturalWidth > 0
+    ) {
+
+        image.alt = imageAlt;
+
+        image.hidden = false;
+
+        placeholder.hidden = true;
+
+        zoomControl.hidden = false;
+
+        zoomHint.textContent = "Click image to zoom";
+
+        return;
+
+    }
+
+    image.classList.add("switching");
+
+    const preload = new Image();
+
+    preload.onload = function() {
+
+        if (currentRequest !== imageRequestNumber) {
+            return;
+        }
+
+        image.src = targetImage;
+
+        displayedImage = targetImage;
+
+        image.alt = imageAlt;
+
+        image.hidden = false;
+
+        placeholder.hidden = true;
+
+        zoomControl.hidden = false;
+
+        zoomHint.textContent = "Click image to zoom";
+
+        image.classList.remove(
+            "switching",
+            "image-reveal"
+        );
+
+        void image.offsetWidth;
+
+        image.classList.add("image-reveal");
+
+    };
+
+    preload.onerror = function() {
+
+        if (currentRequest !== imageRequestNumber) {
+            return;
+        }
+
+        image.classList.remove("switching");
+
+        image.hidden = true;
+
+        displayedImage = "";
+
+        placeholder.hidden = false;
+
+        zoomControl.hidden = true;
+
+        zoomHint.textContent = "";
+
+        notice.textContent =
+            "The product image could not be loaded.";
+
+        notice.hidden = false;
+
+    };
+
+    preload.src = targetImage;
+
+}
+
+document.getElementById(
+    "productImage"
+).addEventListener("animationend", function() {
+
+    this.classList.remove("image-reveal");
+
+});
+
+function selectedCombination() {
+
+    return combinations.find(item =>
+
+        item.color === selectedColor &&
+        item.size === selectedSize
+
+    );
+
+}
+
+function updateQuantity() {
+
+    const selected = selectedCombination();
+
+    const maximum = selected ? selected.stock : 0;
+
+    quantity = Math.max(
+        1,
+        Math.min(quantity, Math.max(1, maximum))
+    );
+
+    quantityInput.value = quantity;
+
+    quantityDisplay.textContent = quantity;
+
+    minus.disabled = quantity <= 1;
+
+    plus.disabled = maximum <= quantity;
+
+}
+
+function updatePage() {
+
+    updateProductImage();
+
+    colorInput.value = selectedColor;
+
+    sizeInput.value = selectedSize;
+
+    if (colorName) {
+
+        colorName.textContent =
+            selectedColor || "Select a colour";
+
+    }
+
+    if (sizeName) {
+
+        sizeName.textContent =
+            selectedSize || "Select a size";
+
+    }
+
+    colorButtons.forEach(button => {
+
+        const color = button.dataset.color;
+
+        const available = combinations.some(item =>
+
+            item.color === color &&
+            item.stock > 0
+
+        );
+
+        button.disabled = !available;
+
+        button.classList.toggle(
+            "selected",
+            selectedColor === color
+        );
+
+        button.setAttribute(
+            "aria-pressed",
+            String(selectedColor === color)
+        );
+
+    });
+
+    sizeButtons.forEach(button => {
+
+        const size = button.dataset.size;
+
+        const available = combinations.some(item =>
+
+            item.size === size &&
+            (!selectedColor || item.color === selectedColor) &&
+            item.stock > 0
+
+        );
+
+        button.disabled = !available;
+
+        button.classList.toggle(
+            "selected",
+            size === selectedSize
+        );
+
+        button.setAttribute(
+            "aria-pressed",
+            String(size === selectedSize)
+        );
+
+    });
+
+    const selected = selectedCombination();
+
+    const anyAvailable = combinations.some(
+        item => item.stock > 0
+    );
+
+    let canBuy = false;
+
+    if (!anyAvailable) {
+
+        stockBox.className = "stock-box empty";
+
+        stockBox.textContent =
+            "Currently out of stock";
+
+    } else if (!selected) {
+
+        stockBox.className = "stock-box pending";
+
+        if (colorButtons.length && !selectedColor) {
+
+            stockBox.textContent =
+                "Select a colour to check available sizes.";
+
+        } else {
+
+            stockBox.textContent =
+                "Select your preferred size.";
+
+        }
+
+    } else if (selected.stock <= 0) {
+
+        stockBox.className = "stock-box empty";
+
+        stockBox.textContent =
+            "This combination is unavailable.";
+
+    } else {
+
+        canBuy = true;
+
+        if (selected.stock <= selected.threshold) {
+
+            stockBox.className = "stock-box low";
+
+            stockBox.textContent =
+                "Only " + selected.stock +
+                " left in this selection.";
+
+        } else {
+
+            stockBox.className = "stock-box healthy";
+
+            stockBox.textContent =
+                "In stock - " + selected.stock +
+                " available";
+
+        }
+
+    }
+
+    addCart.disabled = !canBuy;
+
+    buyNow.disabled = !canBuy;
+
+    updateQuantity();
+
+}
+
+colorButtons.forEach(button => {
+
+    const color = button.dataset.color;
+
+    const swatch = button.querySelector(".swatch");
+
+    const key = color.toLowerCase().trim();
+
+    if (Object.prototype.hasOwnProperty.call(colorMap, key)) {
+
+        swatch.style.backgroundColor = colorMap[key];
+
+    } else if (CSS.supports("color", color)) {
+
+        swatch.style.backgroundColor = color;
+
+    } else {
+
+        swatch.hidden = true;
+
+    }
+
+    button.addEventListener("click", () => {
+
+        selectedColor = color;
+
+        const stillAvailable = combinations.some(item =>
+
+            item.color === selectedColor &&
+            item.size === selectedSize &&
+            item.stock > 0
+
+        );
+
+        if (!stillAvailable) {
+
+            selectedSize = "";
+
+        }
+
+        quantity = 1;
+
+        updatePage();
+
+    });
+
+});
+
+sizeButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        selectedSize = button.dataset.size;
+
+        quantity = 1;
+
+        updatePage();
+
+    });
+
+});
+
+plus.addEventListener("click", () => {
+
+    const item = selectedCombination();
+
+    if (item && quantity < item.stock) {
+
+        quantity++;
+
+        updateQuantity();
+
+    }
+
+});
+
+minus.addEventListener("click", () => {
+
+    if (quantity > 1) {
+
+        quantity--;
+
+        updateQuantity();
+
+    }
+
+});
+
+const availableColors = colorButtons.filter(button =>
+
+    combinations.some(item =>
+
+        item.color === button.dataset.color &&
+        item.stock > 0
+
+    )
+
+);
+
+if (availableColors.length === 1) {
+
+    selectedColor = availableColors[0].dataset.color;
+
+}
+
+updatePage();
+
+const photo = document.getElementById("photo");
+
+const productImage = document.getElementById(
+    "productImage"
+);
+
+const zoomButton = document.getElementById(
+    "zoomButton"
+);
+
+if (photo && productImage && zoomButton) {
+
+    function toggleZoom() {
+
+        const zoomed = photo.classList.toggle("zoomed");
+
+        zoomButton.setAttribute(
+            "aria-pressed",
+            String(zoomed)
+        );
+
+        zoomButton.setAttribute(
+            "aria-label",
+            zoomed ? "Reset image zoom" : "Zoom product image"
+        );
+
+        if (!zoomed) {
+
+            productImage.style.transformOrigin =
+                "center center";
+
+        }
+
+    }
+
+    productImage.addEventListener(
+        "click",
+        toggleZoom
+    );
+
+    zoomButton.addEventListener(
+        "click",
+        toggleZoom
+    );
+
+    photo.addEventListener("pointermove", event => {
+
+        if (
+            !photo.classList.contains("zoomed") ||
+            event.pointerType === "touch"
+        ) {
+            return;
+        }
+
+        const bounds = photo.getBoundingClientRect();
+
+        const x = (
+            (event.clientX - bounds.left) /
+            bounds.width
+        ) * 100;
+
+        const y = (
+            (event.clientY - bounds.top) /
+            bounds.height
+        ) * 100;
+
+        productImage.style.transformOrigin =
+            x + "% " + y + "%";
+
+    });
+
+    document.addEventListener("keydown", event => {
+
+        if (
+            event.key === "Escape" &&
+            photo.classList.contains("zoomed")
+        ) {
+
+            toggleZoom();
+
+        }
+
+    });
+
+}
+
+</script>
+
 </body>
+
 </html>

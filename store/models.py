@@ -276,6 +276,18 @@ class ProductVariant(models.Model):
         help_text="Example: Red, Black, White",
     )
 
+
+    image = models.ImageField(
+        upload_to="variant_images/",
+        blank=True,
+        null=True,
+        verbose_name="Variant image",
+        help_text=(
+            "Upload an image matching this colour. "
+            "Other sizes of the same colour can reuse it."
+        ),
+    )
+
     stock = models.PositiveIntegerField(
         default=0,
         help_text="Available quantity for this variant.",

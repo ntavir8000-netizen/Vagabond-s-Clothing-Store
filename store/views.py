@@ -182,100 +182,269 @@ def home(request):
     )
 
 
+# =====================================================
+# PHASE 2.7 - PREMIUM PRODUCT DETAILS
+# =====================================================
+
+def product_inventory_options(product):
+
+    variants = list(
+        product.variants.all().order_by("pk")
+    )
+
+    def unique_options(values):
+
+        result = []
+        seen = set()
+
+        for value in values:
+
+            value = value.strip()
+
+            if value and value not in seen:
+
+                seen.add(value)
+                result.append(value)
+
+        return result
+
+    if variants:
+
+        active = [
+            variant
+            for variant in variants
+            if variant.is_active
+        ]
+
+        sizes = unique_options(
+            variant.size for variant in active
+        )
+
+        colors = unique_options(
+            variant.color for variant in active
+        )
+
+        combinations = [
+            {
+                "size": variant.size,
+                "color": variant.color,
+                "stock": min(
+                    variant.stock,
+                    product.stock,
+                ),
+                "threshold": variant.low_stock_threshold,
+                "sku": variant.sku or "",
+                "image": (
+                    variant.image.url
+                    if variant.image
+                    else ""
+                ),
+            }
+            for variant in active
+        ]
+
+    else:
+
+        sizes = unique_options(
+            product.sizes.split(",")
+        )
+
+        colors = unique_options(
+            product.colors.split(",")
+        )
+
+        combinations = [
+            {
+                "size": size,
+                "color": color,
+                "stock": product.stock,
+                "threshold": 5,
+                "sku": "",
+            }
+            for size in (sizes or [""])
+            for color in (colors or [""])
+        ]
+
+    return {
+        "sizes": sizes,
+        "colors": colors,
+        "combinations": combinations,
+        "has_variants": bool(variants),
+        "default_image": (
+            product.image.url
+            if product.image
+            else ""
+        ),
+    }
+
+
 def product_detail(request, product_id):
+
     product = get_object_or_404(
         Product,
-        id=product_id,
+        pk=product_id,
         available=True,
     )
 
-    sizes = [
-        item.strip()
-        for item in product.sizes.split(",")
-        if item.strip()
-    ]
-    colors = [
-        item.strip()
-        for item in product.colors.split(",")
-        if item.strip()
-    ]
+    inventory = product_inventory_options(product)
 
     return render(
         request,
         "store/product_detail.html",
         {
             "product": product,
-            "sizes": sizes,
-            "colors": colors,
-            "stock_error": request.GET.get("stock_error") == "1",
+            "inventory": inventory,
+            "sizes": inventory["sizes"],
+            "colors": inventory["colors"],
+            "stock_error": (
+                request.GET.get("stock_error") == "1"
+            ),
+            "delivery_inside": DELIVERY_FEES["inside_dhaka"],
+            "delivery_outside": DELIVERY_FEES["outside_dhaka"],
+            "cart_count": sum(
+                item["quantity"]
+                for item in request.session.get("cart", [])
+            ),
         },
     )
 
 
 @require_POST
 def add_to_cart(request, product_id):
+
+    import time
+
+    from .buy_now import (
+        BUY_NOW_SESSION_KEY,
+        get_active_checkouts,
+    )
+
     product = get_object_or_404(
         Product,
-        id=product_id,
+        pk=product_id,
         available=True,
     )
 
-    sizes = [
-        item.strip()
-        for item in product.sizes.split(",")
-        if item.strip()
-    ]
-    colors = [
-        item.strip()
-        for item in product.colors.split(",")
-        if item.strip()
-    ]
+    def selection_error():
 
-    size = request.POST.get("size", "")
-    color = request.POST.get("color", "")
+        return redirect(
+            reverse(
+                "product_detail",
+                args=[product.pk],
+            ) + "?stock_error=1"
+        )
 
-    if sizes and size not in sizes:
-        return redirect("product_detail", product_id=product.id)
+    inventory = product_inventory_options(product)
 
-    if colors and color not in colors:
-        return redirect("product_detail", product_id=product.id)
+    size = request.POST.get("size", "").strip()
+
+    color = request.POST.get("color", "").strip()
+
+    try:
+        quantity = int(
+            request.POST.get("quantity", "1")
+        )
+    except (ValueError, TypeError):
+        return selection_error()
+
+    if quantity < 1:
+        return selection_error()
+
+    selected = next(
+        (
+            item for item in inventory["combinations"]
+            if item["size"] == size
+            and item["color"] == color
+        ),
+        None,
+    )
+
+    if not selected:
+        return selection_error()
+
+    if quantity > selected["stock"]:
+        return selection_error()
+
+    item = {
+        "product_id": product.pk,
+        "size": size,
+        "color": color,
+        "quantity": quantity,
+    }
+
+    if request.POST.get("action") == "buy_now":
+
+        checkout_id = secrets.token_urlsafe(24)
+
+        checkouts = get_active_checkouts(request)
+
+        while len(checkouts) >= 5:
+
+            oldest = min(
+                checkouts,
+                key=lambda key: checkouts[key]["created_at"],
+            )
+
+            del checkouts[oldest]
+
+        item["quoted_price"] = str(product.price)
+
+        checkouts[checkout_id] = {
+            "items": [item],
+            "created_at": time.time(),
+        }
+
+        request.session[BUY_NOW_SESSION_KEY] = checkouts
+
+        request.session.modified = True
+
+        return redirect(
+            "buy_now_checkout",
+            checkout_id=checkout_id,
+        )
 
     cart = request.session.get("cart", [])
 
-    for item in cart:
+    product_quantity = sum(
+        row["quantity"]
+        for row in cart
+        if row["product_id"] == product.pk
+    )
+
+    if product_quantity + quantity > product.stock:
+        return selection_error()
+
+    matching_quantity = sum(
+        row["quantity"]
+        for row in cart
+        if row["product_id"] == product.pk
+        and row["size"] == size
+        and row["color"] == color
+    )
+
+    if matching_quantity + quantity > selected["stock"]:
+        return selection_error()
+
+    for row in cart:
+
         if (
-            item["product_id"] == product.id
-            and item["size"] == size
-            and item["color"] == color
+            row["product_id"] == product.pk
+            and row["size"] == size
+            and row["color"] == color
         ):
-            if item["quantity"] >= product.stock:
-                error_url = (
-                    f"{reverse('product_detail', args=[product.id])}"
-                    "?stock_error=1"
-                )
-                return redirect(error_url)
 
-            item["quantity"] += 1
+            row["quantity"] += quantity
             break
-    else:
-        if product.stock < 1:
-            error_url = (
-                f"{reverse('product_detail', args=[product.id])}"
-                "?stock_error=1"
-            )
-            return redirect(error_url)
 
-        cart.append(
-            {
-                "product_id": product.id,
-                "size": size,
-                "color": color,
-                "quantity": 1,
-            }
-        )
+    else:
+
+        cart.append(item)
 
     request.session["cart"] = cart
+
     return redirect("cart")
+
+
 
 
 def cart_view(request):

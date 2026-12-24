@@ -847,9 +847,1180 @@
     </style>
 
 
+
+<style>
+
+/* VAGABOND'S - PHASE 3.1 */
+
+:root {
+
+    --ink: #242923;
+    --cream: #f7f5ef;
+    --white: #fffdf9;
+    --muted: #69736b;
+    --line: #e2e4db;
+    --accent: #876736;
+    --green: #193e30;
+    --gold: #c5a572;
+
+}
+
+html {
+    scroll-padding-top: 96px;
+}
+
+body {
+    background: var(--cream);
+    font-family: "Segoe UI", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+header {
+    background: rgba(255,253,249,.96);
+    border-bottom: 1px solid #e6e5dd;
+}
+
+header .navigation {
+    max-width: 1440px;
+    min-height: 82px;
+    padding-left: 4%;
+    padding-right: 4%;
+}
+
+header .brand {
+    color: #193e30;
+    font-family: Georgia,serif;
+    font-size: 30px;
+    letter-spacing: -1.6px;
+}
+
+main {
+    display: block;
+}
+
+.v3-hero {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    min-height: clamp(500px,42vw,660px);
+    max-width: 1500px;
+    width: calc(100% - 64px);
+    margin: 25px auto 0;
+    position: relative;
+    overflow: hidden;
+    border-radius: 22px;
+    background: #193e30;
+    box-shadow: 0 20px 55px rgba(25,62,48,.09);
+}
+
+.v3-hero-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 75px clamp(35px,6vw,100px) 95px;
+    background:
+        radial-gradient(
+            ellipse at 90% 0%,
+            rgba(99,142,111,.20),
+            transparent 65%
+        ),
+        linear-gradient(
+            135deg,
+            #102f24,
+            #1b4434 70%,
+            #234b39
+        );
+}
+
+.v3-hero-inner {
+    position: relative;
+    z-index: 2;
+}
+
+.v3-hero-decor {
+    position: absolute;
+    width: 530px;
+    height: 530px;
+    bottom: -370px;
+    right: -250px;
+    border-radius: 50%;
+    border: 1px solid rgba(218,190,135,.17);
+    animation: v3Drift 14s ease-in-out infinite alternate;
+}
+
+.v3-hero-decor::before,
+.v3-hero-decor::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(218,190,135,.13);
+    border-radius: 50%;
+}
+
+.v3-hero-decor::before {
+    inset: -40px;
+}
+
+.v3-hero-decor::after {
+    inset: -80px;
+}
+
+.v3-overline {
+    color: #e2c79d;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    line-height: 1.7;
+    animation: v3Reveal .65s ease both;
+}
+
+.v3-overline > span {
+    width: 28px;
+    height: 1px;
+    background: #c5a572;
+    flex-shrink: 0;
+}
+
+.v3-hero h1 {
+    color: #fffdf9;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(62px,7vw,108px);
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -.055em;
+    margin: 27px 0 22px;
+    animation: v3Reveal .85s .10s ease both;
+}
+
+.v3-hero h1 em {
+    color: #e2c69a;
+    font-weight: 400;
+}
+
+.v3-intro {
+    margin: 0;
+    max-width: 380px;
+    color: #e0e9df;
+    line-height: 1.85;
+    font-size: 16px;
+    animation: v3Reveal .8s .22s ease both;
+}
+
+.v3-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 22px;
+    margin-top: 34px;
+    animation: v3Reveal .8s .32s ease both;
+}
+
+.v3-primary,
+.v3-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    transition: .3s ease;
+}
+
+.v3-primary {
+    background: #fffdf9;
+    color: #193e30;
+    border-radius: 9px;
+    min-height: 54px;
+    gap: 20px;
+    padding: 15px 24px;
+}
+
+.v3-primary span {
+    font-size: 20px;
+    transition: transform .3s ease;
+}
+
+.v3-primary:hover {
+    transform: translateY(-3px);
+    background: #e8d5b3;
+    box-shadow: 0 8px 22px rgba(0,0,0,.15);
+}
+
+.v3-primary:hover span {
+    transform: translateX(4px);
+}
+
+.v3-secondary {
+    color: #fffdf9;
+    gap: 9px;
+    min-height: 48px;
+}
+
+.v3-secondary span {
+    color: #e4ca9e;
+    font-size: 19px;
+}
+
+.v3-secondary:hover {
+    color: #e4ca9e;
+}
+
+.v3-hero-bottom {
+    position: absolute;
+    bottom: 29px;
+    left: clamp(35px,6vw,100px);
+    color: #a9c0ad;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 2px;
+}
+
+.v3-hero-bottom i {
+    width: 38px;
+    height: 1px;
+    background: #78967e;
+}
+
+
+/* FEATURED PHOTOGRAPHS */
+
+.v3-gallery {
+    position: relative;
+    overflow: hidden;
+    background: #e8e5db;
+    min-width: 0;
+}
+
+.v3-slide {
+    position: absolute;
+    inset: 0;
+    display: block;
+    text-decoration: none;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        opacity .9s ease,
+        visibility .9s ease;
+}
+
+.v3-slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 1;
+}
+
+.v3-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
+    transform: scale(1);
+}
+
+.v3-slide.is-active img {
+    animation: v3PhotoZoom 8s ease-out both;
+}
+
+.v3-photo-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        transparent 48%,
+        rgba(8,22,16,.12) 65%,
+        rgba(8,22,16,.78) 100%
+    );
+}
+
+.v3-feature-caption {
+    position: absolute;
+    bottom: 37px;
+    left: 36px;
+    right: 25px;
+    color: white;
+}
+
+.v3-feature-label {
+    display: block;
+    color: #eadac1;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.v3-feature-caption strong {
+    display: block;
+    font-family: Georgia,serif;
+    font-size: clamp(25px,2.5vw,37px);
+    font-weight: 400;
+    letter-spacing: -.6px;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.v3-feature-price {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 15px;
+    margin-top: 10px;
+}
+
+.v3-feature-price span {
+    color: #e7e9e1;
+}
+
+.v3-gallery-controls {
+    position: absolute;
+    z-index: 3;
+    top: 24px;
+    right: 24px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px;
+    border-radius: 40px;
+    background: rgba(19,42,30,.73);
+    backdrop-filter: blur(14px);
+    color: white;
+}
+
+.v3-gallery-controls button {
+    display: grid;
+    place-items: center;
+    background: transparent;
+    color: white;
+    border: 0;
+    width: 38px;
+    height: 38px;
+    font-size: 18px;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: .25s;
+}
+
+.v3-gallery-controls button:hover {
+    background: rgba(255,255,255,.2);
+}
+
+#v3-counter {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    padding: 0 5px;
+}
+
+#v3-pause {
+    font-size: 13px;
+}
+
+.v3-hero-placeholder {
+    height: 100%;
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(
+            ellipse at center,
+            #f1e8d7,
+            #ded7c9
+        );
+}
+
+.v3-hero-placeholder > span {
+    font-family: Georgia,serif;
+    font-size: 190px;
+    line-height: 1;
+    font-style: italic;
+    color: #193e30;
+}
+
+.v3-hero-placeholder small {
+    color: #6c604c;
+    letter-spacing: 5px;
+    margin-top: 12px;
+}
+
+
+/* CATEGORY NAVIGATION */
+
+.v3-category-strip {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(24px,4vw,65px);
+    width: calc(100% - 80px);
+    max-width: 1370px;
+    margin: 0 auto;
+    padding: 30px 0;
+    border-bottom: 1px solid #dedfd5;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.v3-category-strip a {
+    text-decoration: none;
+    color: #324b3b;
+    font-family: Georgia,serif;
+    font-size: 19px;
+    white-space: nowrap;
+    transition: color .2s ease;
+}
+
+.v3-category-strip a:hover {
+    color: #967341;
+}
+
+.v3-category-strip a span {
+    color: #997a49;
+    font-family: Arial,sans-serif;
+    margin-right: 5px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    vertical-align: super;
+}
+
+
+/* PRODUCT COLLECTION */
+
+.shop-section {
+    max-width: 1440px;
+    padding: 65px 4% 75px;
+    scroll-margin-top: 30px;
+}
+
+.section-kicker {
+    color: #876736;
+    letter-spacing: 2.8px;
+    font-size: 10px;
+}
+
+.section-heading h2 {
+    color: #193e30;
+    font-weight: 400;
+    font-size: clamp(36px,4vw,54px);
+    letter-spacing: -1.8px;
+}
+
+.section-note {
+    font-size: 14px;
+    color: #68756a;
+}
+
+.filter-form {
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.filter-form input,
+.filter-form select {
+    border: 1px solid #dcdfd6;
+    background: #fffdf9;
+    border-radius: 11px;
+    min-height: 53px;
+    color: #263a2d;
+    font-family: inherit;
+    font-size: 14px;
+    transition: .25s ease;
+    min-width: 0;
+}
+
+.filter-form input:focus,
+.filter-form select:focus {
+    border-color: #547c63;
+    outline: 2px solid #d5e2d5;
+    outline-offset: 2px;
+}
+
+.filter-form button {
+    background: #193e30;
+    border-radius: 11px;
+    min-height: 53px;
+    font-weight: 600;
+    padding: 14px 26px;
+    transition: .25s ease;
+}
+
+.filter-form button:hover {
+    background: #295b44;
+    transform: translateY(-2px);
+}
+
+.clear-search {
+    color: #193e30;
+}
+
+.product-grid {
+    gap: 24px;
+}
+
+.product-card {
+    border-radius: 18px;
+    background: #fffdf9;
+    overflow: hidden;
+    border: 1px solid #e3e5dd;
+    animation: v3Reveal .65s ease backwards;
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease,
+        border-color .35s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    border-color: #c8d4c6;
+    box-shadow: 0 18px 40px rgba(25,62,48,.10);
+}
+
+.product-link {
+    display: flex;
+    flex-direction: column;
+}
+
+.image-wrap {
+    aspect-ratio: 4/5;
+    background: #ebe9e0;
+    overflow: hidden;
+}
+
+.product-image,
+.product-placeholder {
+    height: 100%;
+    width: 100%;
+}
+
+.product-image {
+    object-fit: cover;
+    transition:
+        transform .7s ease,
+        opacity .5s ease;
+}
+
+.v3-alt-photo {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+}
+
+@media(hover:hover) {
+
+    .product-card:hover .product-image {
+        transform: scale(1.045);
+    }
+
+    .product-card:hover .v3-alt-photo {
+        opacity: 1;
+    }
+
+}
+
+.product-category {
+    top: 16px;
+    left: 16px;
+    z-index: 2;
+    border-radius: 6px;
+    padding: 8px 12px;
+    color: #193e30;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    background: rgba(255,253,249,.93);
+    backdrop-filter: blur(8px);
+}
+
+.v3-unavailable {
+    position: absolute;
+    z-index: 2;
+    bottom: 15px;
+    left: 15px;
+    background: #fffdf9;
+    color: #8d493a;
+    font-size: 12px;
+    padding: 8px 13px;
+    border-radius: 6px;
+}
+
+.v3-card-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(
+            ellipse at 45% 40%,
+            #f4f0e7,
+            #e5e3d8
+        );
+}
+
+.v3-card-placeholder span {
+    font-size: 90px;
+    font-family: Georgia,serif;
+    font-style: italic;
+    color: #849888;
+    opacity: .65;
+}
+
+.v3-card-placeholder small {
+    font-size: 10px;
+    color: #788578;
+    letter-spacing: 3px;
+    margin-top: 12px;
+}
+
+.product-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 23px;
+}
+
+.product-info h3 {
+    font-family: Georgia,serif;
+    font-size: 24px;
+    font-weight: 400;
+    color: #193e30;
+    letter-spacing: -.6px;
+    margin: 0 0 9px;
+}
+
+.v3-card-colors {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 15px;
+    margin: 4px 0 10px;
+}
+
+.v3-color-item {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    color: #59675d;
+    font-size: 12px;
+}
+
+.v3-color-dot {
+    height: 15px;
+    width: 15px;
+    display: inline-block;
+    border-radius: 50%;
+    border: 1px solid #c7cec5;
+    background: transparent;
+}
+
+.description {
+    font-size: 14px;
+    line-height: 1.75;
+    color: #69756c;
+    margin-bottom: 20px;
+}
+
+.product-bottom {
+    margin-top: auto;
+    padding-top: 15px;
+    border-top: 1px solid #e6e8df;
+}
+
+.price {
+    color: #193e30;
+    font-family: Georgia,serif;
+    font-size: 22px;
+    font-weight: 400;
+}
+
+.view-product {
+    color: #315440;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.empty-message {
+    grid-column: 1/-1;
+    text-align: center;
+    padding: 60px 20px;
+    border-radius: 18px;
+    background: #fffdf9;
+}
+
+
+/* PERSONAL STYLIST */
+
+.v3-stylist {
+    max-width: 1325px;
+    width: 92%;
+    margin: 0 auto 85px;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: 22px;
+    background: #e8e9de;
+    padding: 56px 65px;
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    align-items: center;
+}
+
+.v3-stylist-ornament {
+    position: absolute;
+    right: 24%;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(75,111,82,.08);
+    font-size: 260px;
+    line-height: 1;
+    z-index: -1;
+}
+
+.v3-small-label {
+    color: #755a2e;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.v3-small-label span {
+    font-size: 17px;
+}
+
+.v3-stylist h2 {
+    margin: 15px 0 13px;
+    font-family: Georgia,serif;
+    font-size: clamp(30px,4vw,49px);
+    font-weight: 400;
+    color: #193e30;
+    line-height: 1.15;
+    letter-spacing: -1.6px;
+}
+
+.v3-stylist h2 em {
+    color: #55735b;
+}
+
+.v3-stylist p {
+    max-width: 550px;
+    font-size: 15px;
+    line-height: 1.75;
+    color: #526357;
+    margin: 0;
+}
+
+.v3-stylist-button {
+    flex-shrink: 0;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 22px;
+    padding: 18px 26px;
+    background: #193e30;
+    color: white;
+    text-decoration: none;
+    border-radius: 11px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .3s ease;
+}
+
+.v3-stylist-button:hover {
+    background: #2b5943;
+    transform: translateY(-3px);
+}
+
+.v3-stylist-button span {
+    color: #e0c49d;
+    font-size: 20px;
+}
+
+
+/* FOOTER */
+
+.v3-footer {
+    background: #102e23;
+    text-align: left;
+    padding: 48px 6% 25px;
+    color: #fffdf9;
+}
+
+.v3-footer-content,
+.v3-copyright {
+    max-width: 1325px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.v3-footer-brand {
+    color: #fffdf9;
+    text-decoration: none;
+    font-size: 34px;
+    font-family: Georgia,serif;
+    font-weight: 600;
+    letter-spacing: -1.5px;
+}
+
+.v3-footer-content p {
+    margin: 10px 0 0;
+    color: #b7c9bb;
+    font-size: 14px;
+}
+
+.v3-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.v3-footer-links a,
+.v3-copyright a {
+    text-decoration: none;
+    color: #e1e9df;
+    font-size: 13px;
+}
+
+.v3-footer a:hover {
+    color: #e4c79b;
+}
+
+.v3-copyright {
+    padding-top: 24px;
+    margin-top: 35px;
+    border-top: 1px solid rgba(255,255,255,.13);
+    color: #b4c7b9;
+    font-size: 12px;
+}
+
+
+/* MOTION */
+
+@keyframes v3Reveal {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes v3PhotoZoom {
+    from {
+        transform: scale(1.075);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+@keyframes v3Drift {
+    from {
+        transform: translate(0,0);
+    }
+    to {
+        transform: translate(-25px,-12px);
+    }
+}
+
+
+/* RESPONSIVE LAYOUT */
+
+@media(max-width:1000px) {
+
+    .v3-hero {
+        width: calc(100% - 36px);
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .v3-hero-copy {
+        padding: 60px 35px 85px;
+    }
+
+    .v3-hero h1 {
+        font-size: clamp(52px,7vw,75px);
+    }
+
+    .v3-hero-bottom {
+        left: 35px;
+    }
+
+    .v3-category-strip {
+        justify-content: flex-start;
+        width: 92%;
+    }
+
+    .v3-stylist {
+        padding: 45px 35px;
+    }
+}
+
+@media(max-width:760px) {
+
+    .v3-hero {
+        grid-template-columns: 1fr;
+        width: calc(100% - 26px);
+        margin-top: 14px;
+        border-radius: 18px;
+    }
+
+    .v3-hero-copy {
+        padding: 45px 28px 65px;
+    }
+
+    .v3-hero h1 {
+        font-size: clamp(55px,10vw,76px);
+    }
+
+    .v3-intro {
+        font-size: 15px;
+    }
+
+    .v3-hero-bottom {
+        bottom: 22px;
+        left: 28px;
+        font-size: 8px;
+        letter-spacing: 1.6px;
+    }
+
+    .v3-overline {
+        font-size: 9px;
+        letter-spacing: 1.7px;
+    }
+
+    .v3-gallery {
+        aspect-ratio: 5/6;
+        max-height: 560px;
+    }
+
+    .v3-feature-caption {
+        bottom: 25px;
+        left: 24px;
+    }
+
+    .v3-gallery-controls {
+        top: 17px;
+        right: 17px;
+    }
+
+    .v3-category-strip {
+        padding: 22px 0;
+        gap: 30px;
+    }
+
+    .v3-category-strip a {
+        font-size: 17px;
+    }
+
+    .shop-section {
+        padding: 43px 4% 55px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+    }
+
+    .v3-stylist {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 35px 25px;
+        gap: 25px;
+        margin-bottom: 55px;
+    }
+
+    .v3-stylist-ornament {
+        right: -15%;
+        font-size: 220px;
+    }
+
+    .v3-footer-content,
+    .v3-copyright {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .v3-footer-links {
+        gap: 20px;
+    }
+
+    .v3-copyright {
+        gap: 15px;
+    }
+}
+
+@media(max-width:600px) {
+
+    header .navigation {
+        padding: 0 17px;
+        min-height: 68px;
+    }
+
+    header .navigation .brand {
+        font-size: 25px;
+    }
+
+    .v3-hero-copy {
+        padding: 39px 23px 63px;
+    }
+
+    .v3-hero h1 {
+        font-size: clamp(48px,13vw,66px);
+        margin: 22px 0 18px;
+    }
+
+    .v3-actions {
+        gap: 18px;
+        margin-top: 25px;
+    }
+
+    .v3-primary {
+        padding: 14px 19px;
+        min-height: 49px;
+        font-size: 13px;
+        gap: 12px;
+    }
+
+    .v3-secondary {
+        font-size: 13px;
+    }
+
+    .v3-hero-bottom {
+        left: 23px;
+    }
+
+    .section-heading {
+        gap: 8px;
+        flex-direction: column;
+        margin-bottom: 22px;
+    }
+
+    .section-note {
+        margin: 0;
+        font-size: 13px;
+    }
+
+    .filter-form input,
+    .filter-form select {
+        font-size: 16px;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 12px;
+    }
+
+    .product-card {
+        border-radius: 13px;
+    }
+
+    .product-info {
+        padding: 14px;
+    }
+
+    .product-info h3 {
+        font-size: 18px;
+        overflow-wrap: anywhere;
+    }
+
+    .product-category {
+        top: 10px;
+        left: 10px;
+        font-size: 8px;
+        padding: 6px 8px;
+    }
+
+    .v3-card-colors {
+        gap: 6px;
+    }
+
+    .v3-color-item {
+        font-size: 10px;
+    }
+
+    .v3-color-dot {
+        width: 12px;
+        height: 12px;
+    }
+
+    .description {
+        display: none;
+    }
+
+    .product-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .price {
+        font-size: 18px;
+    }
+
+    .view-product {
+        font-size: 10px;
+    }
+
+    .v3-card-placeholder span {
+        font-size: 65px;
+    }
+
+    .v3-card-placeholder small {
+        font-size: 8px;
+        letter-spacing: 1.5px;
+    }
+
+    .v3-stylist-button {
+        width: 100%;
+    }
+
+    .v3-footer {
+        padding: 36px 22px 25px;
+    }
+}
+
+@media(max-width:340px) {
+
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .v3-hero-bottom {
+        display: none;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+</style>
+
 </head>
 
-<body>
+<body id="v3-top">
     <header>
         <div class="navigation">
             <a class="brand" href="{% url 'home' %}">Vagabond's</a>
@@ -1012,30 +2183,199 @@
     </header>
 
     <main>
-        <section class="hero">
-            <div class="hero-copy">
-                <p class="eyebrow">Vagabond's — Everyday Clothing</p>
-                <h1>Find your <span>own way.</span></h1>
+        
+<!-- VGB-PHASE-3-1 -->
 
-                <p class="hero-description">
-                    Comfortable everyday pieces, chosen for your style and made
-                    to move with you.
-                </p>
+{% if not search_query and not selected_category %}
 
-                <a class="hero-button" href="#products">
-                    Explore the collection <span aria-hidden="true">→</span>
+<section class="v3-hero" aria-label="Featured collection">
+
+    <div class="v3-hero-copy">
+
+        <div class="v3-hero-decor" aria-hidden="true"></div>
+
+        <div class="v3-hero-inner">
+
+            <div class="v3-overline">
+                <span></span>
+                VAGABOND'S &nbsp; / &nbsp; THE EVERYDAY EDIT
+            </div>
+
+            <h1>
+                Find your
+                <br>
+                <em>own way.</em>
+            </h1>
+
+            <p class="v3-intro">
+                Everyday essentials with a little more
+                character. Find the pieces that feel
+                like you.
+            </p>
+
+            <div class="v3-actions">
+
+                <a href="#products" class="v3-primary">
+
+                    Shop the collection
+
+                    <span aria-hidden="true">&#8594;</span>
+
                 </a>
+
+                <a href="{% url 'style_me' %}"
+                   class="v3-secondary">
+
+                    <span aria-hidden="true">&#10022;</span>
+                    Style me
+
+                </a>
+
             </div>
 
-            <div class="hero-art" aria-hidden="true">
-                <div class="art-circle">
-                    <span>V</span>
+        </div>
+
+        <div class="v3-hero-bottom">
+
+            <span>VAGABOND'S</span>
+
+            <i></i>
+
+            <span>EVERYDAY CLOTHING</span>
+
+        </div>
+
+    </div>
+
+    <div class="v3-gallery">
+
+        {% for slide in storefront_gallery %}
+
+            <a
+                class="v3-slide{% if forloop.first %} is-active{% endif %}"
+                href="{% url 'product_detail' slide.product.pk %}"
+                aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}"
+                {% if not forloop.first %}tabindex="-1"{% endif %}
+            >
+
+                <img
+                    src="{{ slide.image }}"
+                    alt="{{ slide.product.name }}{% if slide.color %}, {{ slide.color }}{% endif %}"
+                    {% if forloop.first %}
+                        fetchpriority="high"
+                    {% else %}
+                        loading="lazy"
+                    {% endif %}
+                >
+
+                <div class="v3-photo-shade"></div>
+
+                <div class="v3-feature-caption">
+
+                    <span class="v3-feature-label">
+                        FEATURED PIECE
+                    </span>
+
+                    <strong>
+                        {{ slide.product.name }}
+                    </strong>
+
+                    <div class="v3-feature-price">
+
+                        &#2547;{{ slide.product.price|floatformat:2 }}
+
+                        {% if slide.color %}
+                            <span>&middot; {{ slide.color }}</span>
+                        {% endif %}
+
+                    </div>
+
                 </div>
-                <div class="art-label">Wear your own way</div>
-            </div>
-        </section>
 
-        <section class="shop-section" id="products">
+            </a>
+
+        {% empty %}
+
+            <div class="v3-hero-placeholder">
+
+                <div class="v3-placeholder-ring"></div>
+
+                <span>V</span>
+
+                <small>VAGABOND'S</small>
+
+            </div>
+
+        {% endfor %}
+
+        {% if storefront_gallery|length > 1 %}
+
+            <div class="v3-gallery-controls">
+
+                <button
+                    type="button"
+                    id="v3-prev"
+                    aria-label="Previous featured photograph"
+                >
+                    &#8592;
+                </button>
+
+                <span id="v3-counter" aria-live="polite">
+                    01 / {{ storefront_gallery|length|stringformat:"02d" }}
+                </span>
+
+                <button
+                    type="button"
+                    id="v3-next"
+                    aria-label="Next featured photograph"
+                >
+                    &#8594;
+                </button>
+
+                <button
+                    type="button"
+                    id="v3-pause"
+                    aria-label="Pause slideshow"
+                >
+                    &#8545;
+                </button>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+
+<nav class="v3-category-strip" aria-label="Shop categories">
+
+    <a href="#products">
+
+        <span>01</span>
+
+        All pieces
+
+    </a>
+
+    {% for value, label in categories %}
+
+        <a
+            href="{% url 'home' %}?category={{ value|urlencode }}#products"
+        >
+            <span>{{ forloop.counter|add:"1"|stringformat:"02d" }}</span>
+
+            {{ label }}
+        </a>
+
+    {% endfor %}
+
+</nav>
+
+{% endif %}
+
+<section class="shop-section" id="products">
             <div class="section-heading">
                 <div>
                     <p class="section-kicker">The collection</p>
@@ -1056,11 +2396,11 @@
                 </p>
             </div>
 
-            <form class="filter-form" method="get" action="{% url 'home' %}">
+            <form class="filter-form" method="get" action="{% url 'home' %}#products">
                 <input
                     type="search"
                     name="q"
-                    placeholder="Search products..."
+                    placeholder="Search the collection..."
                     value="{{ search_query }}"
                     aria-label="Search products"
                 >
@@ -1078,7 +2418,7 @@
                     {% endfor %}
                 </select>
 
-                <button type="submit">Search / Filter</button>
+                <button type="submit">Find pieces</button>
 
                 {% if search_query or selected_category %}
                     <a class="clear-search" href="{% url 'home' %}">Clear</a>
@@ -1093,25 +2433,81 @@
                             href="{% url 'product_detail' product.id %}"
                         >
                             <div class="image-wrap">
-                                {% if product.image %}
-                                    <img
-                                        class="product-image"
-                                        src="{{ product.image.url }}"
-                                        alt="{{ product.name }}"
-                                    >
-                                {% else %}
-                                    <div class="product-placeholder">
-                                        Photo coming soon
-                                    </div>
-                                {% endif %}
+                                
+{% if product.storefront_image %}
 
-                                <span class="product-category">
+    <img
+        class="product-image v3-main-photo"
+        src="{{ product.storefront_image }}"
+        alt="{{ product.name }}"
+        loading="lazy"
+    >
+
+    {% if product.storefront_secondary_image %}
+
+        <img
+            class="product-image v3-alt-photo"
+            src="{{ product.storefront_secondary_image }}"
+            alt=""
+            loading="lazy"
+            aria-hidden="true"
+        >
+
+    {% endif %}
+
+{% else %}
+
+    <div class="product-placeholder v3-card-placeholder">
+
+        <span>V</span>
+
+        <small>VAGABOND'S</small>
+
+    </div>
+
+{% endif %}
+
+{% if not product.storefront_available %}
+
+    <span class="v3-unavailable">
+        Sold out
+    </span>
+
+{% endif %}
+
+<span class="product-category">
                                     {{ product.get_category_display }}
                                 </span>
                             </div>
 
                             <div class="product-info">
-                                <h3>{{ product.name }}</h3>
+                                
+<h3>{{ product.name }}</h3>
+
+{% if product.storefront_colors %}
+
+    <div class="v3-card-colors">
+
+        {% for color in product.storefront_colors|slice:":5" %}
+
+            <span class="v3-color-item">
+
+                <i
+                    class="v3-color-dot"
+                    data-colour="{{ color }}"
+                    aria-hidden="true"
+                ></i>
+
+                {{ color }}
+
+            </span>
+
+        {% endfor %}
+
+    </div>
+
+{% endif %}
+
 
                                 {% if product.description %}
                                     <p class="description">
@@ -1139,11 +2535,96 @@
                 {% endfor %}
             </div>
         </section>
-    </main>
+    
+<section class="v3-stylist">
 
-    <footer>
-        <p>Vagabond's — Made for everyday comfort.</p>
-    </footer>
+    <div class="v3-stylist-ornament" aria-hidden="true">
+        &#10022;
+    </div>
+
+    <div class="v3-stylist-content">
+
+        <div class="v3-small-label">
+
+            <span>&#10022;</span>
+            STYLE ME &nbsp; / &nbsp; PERSONAL STYLING
+
+        </div>
+
+        <h2>
+            A little help
+            <em>getting dressed?</em>
+        </h2>
+
+        <p>
+            Tell our AI stylist about your plans,
+            favourite colours and budget.
+            Discover an outfit from pieces available now.
+        </p>
+
+    </div>
+
+    <a href="{% url 'style_me' %}" class="v3-stylist-button">
+
+        Meet your stylist
+
+        <span>&#8599;</span>
+
+    </a>
+
+</section>
+
+</main>
+
+    
+<footer class="v3-footer">
+
+    <div class="v3-footer-content">
+
+        <div>
+
+            <a href="{% url 'home' %}"
+               class="v3-footer-brand">
+
+                Vagabond's
+
+            </a>
+
+            <p>Everyday clothing. Your own way.</p>
+
+        </div>
+
+        <div class="v3-footer-links">
+
+            <a href="{% url 'home' %}#products">
+                Shop
+            </a>
+
+            <a href="{% url 'style_me' %}">
+                Style Me
+            </a>
+
+            <a href="{% url 'cart' %}">
+                Shopping cart
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="v3-copyright">
+
+        <span>
+            &copy; {% now "Y" %} Vagabond's.
+            All rights reserved.
+        </span>
+
+        <a href="#v3-top">Back to top &#8593;</a>
+
+    </div>
+
+</footer>
+
 
 
     <script>
@@ -1290,6 +2771,216 @@
 
     </script>
 
+
+
+<script>
+
+(function () {
+
+    "use strict";
+
+    const slides = Array.from(
+        document.querySelectorAll(".v3-slide")
+    );
+
+    const previous = document.getElementById("v3-prev");
+    const next = document.getElementById("v3-next");
+    const counter = document.getElementById("v3-counter");
+    const pause = document.getElementById("v3-pause");
+
+    const motion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    );
+
+    let current = 0;
+    let timer = null;
+    let paused = motion.matches;
+
+    function showSlide(index) {
+
+        if (!slides.length) {
+            return;
+        }
+
+        current = (
+            index + slides.length
+        ) % slides.length;
+
+        slides.forEach(function (slide, position) {
+
+            const active = position === current;
+
+            slide.classList.toggle(
+                "is-active",
+                active
+            );
+
+            slide.setAttribute(
+                "aria-hidden",
+                String(!active)
+            );
+
+            slide.tabIndex = active ? 0 : -1;
+        });
+
+        if (counter) {
+
+            counter.textContent =
+                String(current + 1).padStart(2, "0") +
+                " / " +
+                String(slides.length).padStart(2, "0");
+        }
+    }
+
+    function stopTimer() {
+
+        if (timer !== null) {
+
+            window.clearInterval(timer);
+            timer = null;
+        }
+    }
+
+    function startTimer() {
+
+        stopTimer();
+
+        if (
+            paused ||
+            document.hidden ||
+            slides.length < 2
+        ) {
+            return;
+        }
+
+        timer = window.setInterval(function () {
+
+            const gallery = document.querySelector(
+                ".v3-gallery"
+            );
+
+            if (
+                gallery &&
+                gallery.contains(document.activeElement)
+            ) {
+                return;
+            }
+
+            showSlide(current + 1);
+
+        }, 6500);
+    }
+
+    function updatePauseButton() {
+
+        if (!pause) {
+            return;
+        }
+
+        pause.textContent = paused
+            ? "\u25B6"
+            : "\u2161";
+
+        pause.setAttribute(
+            "aria-label",
+            paused ? "Play slideshow" : "Pause slideshow"
+        );
+    }
+
+    if (slides.length > 1 && previous && next && pause) {
+
+        previous.addEventListener("click", function () {
+
+            showSlide(current - 1);
+            startTimer();
+        });
+
+        next.addEventListener("click", function () {
+
+            showSlide(current + 1);
+            startTimer();
+        });
+
+        pause.addEventListener("click", function () {
+
+            paused = !paused;
+
+            updatePauseButton();
+            startTimer();
+        });
+
+        document.addEventListener(
+            "visibilitychange",
+            startTimer
+        );
+
+        motion.addEventListener("change", function (event) {
+
+            paused = event.matches;
+
+            updatePauseButton();
+            startTimer();
+        });
+
+        updatePauseButton();
+        showSlide(0);
+        startTimer();
+    }
+
+    const colours = {
+
+        black: "#222222",
+        white: "#ffffff",
+        red: "#b63535",
+        blue: "#3f6ca6",
+        yellow: "#d9ae40",
+        green: "#306346",
+        grey: "#999999",
+        gray: "#999999",
+        brown: "#83563b",
+        beige: "#ddd0b6",
+        navy: "#1c3153",
+        "navy blue": "#1c3153",
+        cream: "#f7efde",
+        ivory: "#f9f6eb",
+        olive: "#73794c",
+        maroon: "#752c35",
+        pink: "#e6afbf",
+        purple: "#76598b",
+        orange: "#d78344",
+        charcoal: "#424746",
+        lavender: "#b5a5c7",
+        burgundy: "#6e2336",
+        khaki: "#b8ab83",
+        "sky blue": "#94c2dc"
+    };
+
+    document.querySelectorAll(
+        ".v3-color-dot"
+    ).forEach(function (dot) {
+
+        const value = (
+            dot.dataset.colour || ""
+        ).trim().toLowerCase();
+
+        if (
+            Object.prototype.hasOwnProperty.call(
+                colours,
+                value
+            )
+        ) {
+
+            dot.style.backgroundColor = colours[value];
+
+        } else {
+
+            dot.style.display = "none";
+        }
+    });
+
+})();
+
+</script>
 
 </body>
 </html>

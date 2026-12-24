@@ -168,6 +168,142 @@ def _payment_result(request, order, success, message):
     )
 
 
+
+# ==========================================================
+# PHASE 3.1 - PREMIUM STOREFRONT PHOTOGRAPHY
+# ==========================================================
+
+def build_storefront_gallery(products):
+
+    from .models import ProductVariant
+
+    from django.db.models import Prefetch
+
+    products = list(
+        products.prefetch_related(
+            Prefetch(
+                "variants",
+                queryset=ProductVariant.objects.order_by("pk"),
+                to_attr="storefront_variants",
+            )
+        )
+    )
+
+    gallery = []
+    seen_images = set()
+
+    def image_url(field):
+
+        if not field:
+            return ""
+
+        try:
+            return field.url
+        except (ValueError, OSError):
+            return ""
+
+    for product in products:
+
+        main_image = image_url(product.image)
+
+        variants = product.storefront_variants
+
+        available = [
+            variant
+            for variant in variants
+            if variant.is_active
+            and variant.stock > 0
+            and product.stock > 0
+        ]
+
+        product.storefront_image = ""
+        product.storefront_secondary_image = ""
+        product.storefront_colors = []
+
+        product.storefront_available = (
+            product.stock > 0
+            and (
+                not variants
+                or bool(available)
+            )
+        )
+
+        photos = []
+        colors_seen = set()
+
+        for variant in available:
+
+            color = variant.color.strip()
+
+            if color and color.casefold() not in colors_seen:
+
+                colors_seen.add(color.casefold())
+                product.storefront_colors.append(color)
+
+            url = image_url(variant.image)
+
+            if not url:
+                continue
+
+            if any(photo["image"] == url for photo in photos):
+                continue
+
+            photos.append({
+                "image": url,
+                "color": color,
+                "size": variant.size,
+            })
+
+        if photos:
+
+            product.storefront_image = photos[0]["image"]
+
+            if len(photos) > 1:
+                product.storefront_secondary_image = (
+                    photos[1]["image"]
+                )
+
+        elif not variants:
+
+            product.storefront_image = main_image
+
+            product.storefront_colors = [
+                value.strip()
+                for value in (product.colors or "").split(",")
+                if value.strip()
+            ]
+
+            if main_image:
+
+                photos.append({
+                    "image": main_image,
+                    "color": "",
+                    "size": "",
+                })
+
+        if not product.storefront_available:
+            continue
+
+        for photo in photos:
+
+            if photo["image"] in seen_images:
+                continue
+
+            if len(gallery) >= 6:
+                break
+
+            seen_images.add(photo["image"])
+
+            gallery.append({
+                "product": product,
+                "image": photo["image"],
+                "color": photo["color"],
+                "size": photo["size"],
+            })
+
+    return products, gallery
+
+
 def home(request):
     search_query = request.GET.get("q", "").strip()
     selected_category = request.GET.get("category", "").strip()
@@ -192,11 +328,16 @@ def home(request):
     if selected_category:
         products = products.filter(category=selected_category)
 
+    products, storefront_gallery = build_storefront_gallery(
+        products
+    )
+
     return render(
         request,
         "store/home.html",
         {
             "products": products,
+            "storefront_gallery": storefront_gallery,
             "search_query": search_query,
             "categories": Product.CATEGORY_CHOICES,
             "selected_category": selected_category,

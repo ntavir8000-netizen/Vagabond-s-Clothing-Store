@@ -1,0 +1,940 @@
+
+<!-- VGB-PHASE-3-6-8-MOBILE -->
+
+<aside
+    id="v368Bar"
+    class="v368-bar"
+    aria-label="Quick purchase"
+    hidden
+>
+
+    <div class="v368-inner">
+
+        <button
+            type="button"
+            class="v368-selection"
+            id="v368Selection"
+            aria-label="Review product selection"
+        >
+
+            <span
+                class="v368-variant"
+                id="v368Variant"
+            >
+                Select options
+            </span>
+
+            <strong id="v368Price">
+                &#2547;{{ product.price|floatformat:2 }}
+            </strong>
+
+        </button>
+
+        <div class="v368-actions">
+
+            <button
+                type="button"
+                id="v368Cart"
+                class="v368-cart"
+                aria-label="Add selected product to cart"
+                title="Add to Cart"
+                hidden
+            >
+
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                >
+
+                    <path d="M5 7H19L21 21H3L5 7Z">
+                    </path>
+
+                    <path d="M9 9V5A3 3 0 0 1 15 5V9">
+                    </path>
+
+                </svg>
+
+                <span>Add to Cart</span>
+
+            </button>
+
+            <button
+                type="button"
+                id="v368Buy"
+                class="v368-buy"
+            >
+
+                <span id="v368BuyLabel">
+                    Choose options
+                </span>
+
+                <span
+                    class="v368-arrow"
+                    aria-hidden="true"
+                >
+                    &#8594;
+                </span>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</aside>
+
+
+<style id="v368MobileStyles">
+
+/* ============================================
+   VAGABOND'S - PHASE 3.6.8
+   MOBILE PURCHASE BAR
+   ============================================ */
+
+.v368-bar,
+.v368-bar[hidden],
+.v368-bar [hidden] {
+    display:none !important;
+}
+
+@media(max-width:900px) {
+
+    .v368-bar:not([hidden]) {
+        position:fixed;
+        display:block !important;
+        left:0;
+        right:0;
+        bottom:0;
+        z-index:950;
+        width:100%;
+        box-sizing:border-box;
+        padding:
+            12px
+            17px
+            max(13px,env(safe-area-inset-bottom));
+        background:rgba(255,254,249,.96);
+        border-top:1px solid rgba(25,62,48,.13);
+        box-shadow:0 -12px 36px rgba(25,62,48,.11);
+        backdrop-filter:blur(23px) saturate(140%);
+        -webkit-backdrop-filter:blur(23px) saturate(140%);
+        animation:v368Enter .28s ease both;
+    }
+
+    .v368-bar *,
+    .v368-bar *::before,
+    .v368-bar *::after {
+        box-sizing:border-box;
+    }
+
+    .v368-inner {
+        width:100%;
+        max-width:760px;
+        margin:0 auto;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        gap:15px;
+    }
+
+    .v368-selection {
+        flex:1;
+        min-width:0;
+        display:flex;
+        align-items:flex-start;
+        flex-direction:column;
+        justify-content:center;
+        gap:5px;
+        border:0;
+        background:transparent;
+        font-family:inherit;
+        padding:0;
+        text-align:left;
+        min-height:50px;
+        cursor:pointer;
+    }
+
+    .v368-variant {
+        display:block;
+        max-width:100%;
+        white-space:nowrap;
+        overflow:hidden;
+        text-overflow:ellipsis;
+        font-size:12px;
+        font-weight:500;
+        color:#708171;
+        line-height:1.4;
+    }
+
+    .v368-selection strong {
+        max-width:100%;
+        font-family:Georgia,"Times New Roman",serif;
+        font-weight:500;
+        font-size:25px;
+        line-height:1.15;
+        letter-spacing:-.6px;
+        color:#193e30;
+        font-variant-numeric:tabular-nums;
+        overflow-wrap:anywhere;
+    }
+
+    .v368-actions {
+        display:flex;
+        align-items:center;
+        justify-content:flex-end;
+        gap:10px;
+        flex-shrink:0;
+    }
+
+    .v368-actions button {
+        display:inline-flex;
+        align-items:center;
+        justify-content:center;
+        gap:10px;
+        min-height:53px;
+        border-radius:13px;
+        font-family:inherit;
+        font-weight:600;
+        font-size:14px;
+        line-height:1.25;
+        cursor:pointer;
+        transition:
+            background .22s ease,
+            transform .22s ease,
+            box-shadow .22s ease;
+    }
+
+    .v368-cart {
+        color:#193e30;
+        background:#fffefa;
+        border:1.5px solid #193e30;
+        padding:0 18px;
+    }
+
+    .v368-cart svg {
+        width:22px;
+        height:22px;
+        flex-shrink:0;
+    }
+
+    .v368-buy {
+        padding:0 23px;
+        background:linear-gradient(
+            120deg,
+            #193e30,
+            #285740
+        );
+        border:1px solid #193e30;
+        color:#fffefa;
+        box-shadow:0 6px 16px rgba(25,62,48,.15);
+    }
+
+    .v368-arrow {
+        font-size:19px;
+        line-height:1;
+    }
+
+    .v368-actions button:active:not(:disabled) {
+        transform:scale(.96);
+    }
+
+    .v368-actions button:disabled {
+        opacity:.65;
+        cursor:not-allowed;
+        box-shadow:none;
+    }
+
+    .v368-buy.v368-unavailable {
+        background:#e6e9e1;
+        color:#748374;
+        border-color:#dce2d7;
+        opacity:1;
+    }
+
+    .v368-actions button:focus-visible,
+    .v368-selection:focus-visible {
+        outline:2px solid #b18c55;
+        outline-offset:4px;
+    }
+
+    .v368-bar.v368-loading .v368-buy,
+    .v368-bar.v368-loading .v368-cart {
+        cursor:wait;
+    }
+
+    .v368-bar.v368-loading .v368-arrow {
+        width:17px;
+        height:17px;
+        display:block;
+        border-radius:50%;
+        border:2px solid currentColor;
+        border-right-color:transparent;
+        font-size:0;
+        animation:v368Spin .8s linear infinite;
+    }
+
+    body.v36-product-page.v368-enabled {
+        padding-bottom:var(--v368-height,90px);
+    }
+
+    html.v363-gallery-open .v368-bar {
+        display:none !important;
+    }
+
+    .v36-main .option-group,
+    .v36-main .v365-purchase {
+        scroll-margin-top:100px;
+    }
+
+}
+
+@media(max-width:600px) {
+
+    .v368-bar:not([hidden]) {
+        padding:
+            11px
+            14px
+            max(12px,env(safe-area-inset-bottom));
+    }
+
+    .v368-inner {
+        gap:12px;
+    }
+
+    .v368-actions {
+        gap:8px;
+    }
+
+    .v368-actions button {
+        min-height:51px;
+        border-radius:12px;
+        font-size:14px;
+    }
+
+    .v368-cart {
+        width:51px;
+        padding:0;
+    }
+
+    .v368-cart span {
+        display:none;
+    }
+
+    .v368-buy {
+        padding:0 18px;
+        gap:9px;
+    }
+
+    .v368-selection strong {
+        font-size:22px;
+    }
+
+    .v368-variant {
+        font-size:11px;
+    }
+
+}
+
+@media(max-width:380px) {
+
+    .v368-bar:not([hidden]) {
+        padding-left:11px;
+        padding-right:11px;
+    }
+
+    .v368-inner {
+        gap:8px;
+    }
+
+    .v368-cart {
+        width:46px;
+    }
+
+    .v368-actions button {
+        min-height:48px;
+        font-size:13px;
+    }
+
+    .v368-buy {
+        padding:0 13px;
+        gap:6px;
+    }
+
+    .v368-selection strong {
+        font-size:20px;
+    }
+
+    .v368-variant {
+        font-size:10px;
+    }
+
+}
+
+@media(max-width:320px) {
+
+    .v368-actions {
+        gap:5px;
+    }
+
+    .v368-buy {
+        padding:0 10px;
+    }
+
+    .v368-arrow {
+        display:none;
+    }
+
+    .v368-selection strong {
+        font-size:18px;
+    }
+
+}
+
+@keyframes v368Enter {
+
+    from {
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to {
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+@keyframes v368Spin {
+
+    to {
+        transform:rotate(360deg);
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    .v368-bar,
+    .v368-bar * {
+        animation:none !important;
+        transition:none !important;
+    }
+
+}
+
+</style>
+
+
+<script id="v368MobileController">
+
+(() => {
+
+    "use strict";
+
+    const get = id => document.getElementById(id);
+
+    const bar = get("v368Bar");
+
+    const form = get("purchaseForm");
+
+    const originalCart = get("addCart");
+
+    const originalBuy = get("buyNow");
+
+    const originalSubtotal = get("v365Subtotal");
+
+    const originalActions = form
+        ? form.querySelector(".v365-buttons")
+        : null;
+
+    const cart = get("v368Cart");
+
+    const buy = get("v368Buy");
+
+    const buyLabel = get("v368BuyLabel");
+
+    const selection = get("v368Selection");
+
+    const variant = get("v368Variant");
+
+    const price = get("v368Price");
+
+    const gallery = get("v363Gallery");
+
+    const menu = get("v-menu");
+
+    const account = get("v-account");
+
+    const header = get("vgb-header");
+
+    if (
+        !bar ||
+        !form ||
+        !originalCart ||
+        !originalBuy ||
+        !originalActions ||
+        !originalSubtotal
+    ) {
+        return;
+    }
+
+    const mobileScreen = window.matchMedia(
+        "(max-width: 900px)"
+    );
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    );
+
+    let scheduled = false;
+
+    function purchaseAvailable() {
+
+        const current = selectedCombination();
+
+        return Boolean(
+            current &&
+            current.stock > 0 &&
+            quantity >= 1 &&
+            quantity <= current.stock &&
+            !originalCart.disabled &&
+            !originalBuy.disabled
+        );
+
+    }
+
+    function stockAvailable() {
+
+        return combinations.some(
+            item => item.stock > 0
+        );
+
+    }
+
+    function submitting() {
+
+        return form.classList.contains(
+            "v365-submitting"
+        );
+
+    }
+
+    function updateBar() {
+
+        const busy = submitting();
+
+        const valid = purchaseAvailable();
+
+        const available = stockAvailable();
+
+        const parts = [];
+
+        if (selectedColor) {
+            parts.push(selectedColor);
+        }
+
+        if (selectedSize) {
+            parts.push(selectedSize);
+        }
+
+        if (valid) {
+
+            parts.push(
+                String(quantity) +
+                (quantity === 1 ? " item" : " items")
+            );
+
+        }
+
+        variant.textContent = parts.length
+            ? parts.join(" / ")
+            : "Select options";
+
+        price.textContent = originalSubtotal.textContent.trim();
+
+        selection.setAttribute(
+            "aria-label",
+            "Review selection. " +
+            variant.textContent +
+            ". Subtotal " +
+            price.textContent
+        );
+
+        bar.classList.toggle(
+            "v368-loading",
+            busy
+        );
+
+        bar.setAttribute(
+            "aria-busy",
+            String(busy)
+        );
+
+        cart.hidden = !valid;
+
+        cart.disabled = busy || !valid;
+
+        selection.disabled = busy;
+
+        buy.disabled = busy || !available;
+
+        buy.classList.toggle(
+            "v368-unavailable",
+            !available
+        );
+
+        if (busy) {
+
+            buyLabel.textContent = "Please wait";
+
+        } else if (!available) {
+
+            buyLabel.textContent = "Sold out";
+
+            variant.textContent = "Currently unavailable";
+
+        } else if (valid) {
+
+            buyLabel.textContent = "Buy Now";
+
+        } else {
+
+            buyLabel.textContent = "Choose options";
+
+        }
+
+    }
+
+    function updateVisibility() {
+
+        scheduled = false;
+
+        if (!mobileScreen.matches) {
+
+            bar.hidden = true;
+
+            document.body.classList.remove(
+                "v368-enabled"
+            );
+
+            return;
+
+        }
+
+        const galleryOpen = Boolean(
+            gallery && gallery.open
+        );
+
+        const menuOpen = Boolean(
+            menu &&
+            menu.getAttribute("aria-expanded") === "true"
+        );
+
+        const accountOpen = Boolean(
+            account && account.open
+        );
+
+        const headerBottom = header
+            ? header.getBoundingClientRect().bottom
+            : 0;
+
+        const originalRect =
+            originalActions.getBoundingClientRect();
+
+        const passedControls =
+            originalRect.bottom <= Math.max(
+                0,
+                headerBottom
+            );
+
+        const shouldShow = Boolean(
+            passedControls &&
+            !galleryOpen &&
+            !menuOpen &&
+            !accountOpen
+        );
+
+        if (shouldShow) {
+
+            bar.hidden = false;
+
+            document.body.classList.add(
+                "v368-enabled"
+            );
+
+            document.body.style.setProperty(
+                "--v368-height",
+                (bar.offsetHeight + 10) + "px"
+            );
+
+        } else {
+
+            bar.hidden = true;
+
+            document.body.classList.remove(
+                "v368-enabled"
+            );
+
+        }
+
+    }
+
+    function scheduleVisibility() {
+
+        if (scheduled) {
+            return;
+        }
+
+        scheduled = true;
+
+        window.requestAnimationFrame(
+            updateVisibility
+        );
+
+    }
+
+    function refresh() {
+
+        updateBar();
+
+        scheduleVisibility();
+
+    }
+
+    function reviewSelection() {
+
+        if (submitting()) {
+            return;
+        }
+
+        let target = null;
+
+        if (
+            !selectedColor &&
+            colorButtons.length
+        ) {
+
+            target = form.querySelector(
+                ".v364-colour-group"
+            );
+
+        } else if (
+            !selectedSize &&
+            sizeButtons.length
+        ) {
+
+            target = form.querySelector(
+                ".v364-size-group"
+            );
+
+        } else {
+
+            target = form.querySelector(
+                ".v364-colour-group"
+            ) || form.querySelector(
+                ".v364-size-group"
+            ) || get("v365Purchase");
+
+        }
+
+        if (!target) {
+            return;
+        }
+
+        const focusTarget = target.querySelector(
+            "button.selected:not(:disabled)"
+        ) || target.querySelector(
+            "button:not(:disabled)"
+        );
+
+        if (focusTarget) {
+
+            focusTarget.focus({
+                preventScroll:true
+            });
+
+        }
+
+        target.scrollIntoView({
+
+            behavior:reducedMotion.matches
+                ? "auto"
+                : "smooth",
+
+            block:"start"
+
+        });
+
+    }
+
+    selection.addEventListener(
+        "click",
+        reviewSelection
+    );
+
+    cart.addEventListener("click", () => {
+
+        if (submitting()) {
+            return;
+        }
+
+        if (!purchaseAvailable()) {
+
+            reviewSelection();
+
+            return;
+
+        }
+
+        // Reuse the original validated purchase action.
+
+        originalCart.click();
+
+        refresh();
+
+    });
+
+    buy.addEventListener("click", () => {
+
+        if (
+            submitting() ||
+            !stockAvailable()
+        ) {
+            return;
+        }
+
+        if (!purchaseAvailable()) {
+
+            reviewSelection();
+
+            return;
+
+        }
+
+        // Preserve the original Buy Now action value.
+
+        originalBuy.click();
+
+        refresh();
+
+    });
+
+    document.addEventListener(
+        "vgb:purchase-updated",
+        refresh
+    );
+
+    document.addEventListener(
+        "vgb:selection-updated",
+        refresh
+    );
+
+    document.addEventListener(
+        "vgb:quantity-updated",
+        refresh
+    );
+
+    window.addEventListener(
+        "scroll",
+        scheduleVisibility,
+        {passive:true}
+    );
+
+    window.addEventListener(
+        "resize",
+        scheduleVisibility,
+        {passive:true}
+    );
+
+    window.addEventListener(
+        "pageshow",
+        refresh
+    );
+
+    if (mobileScreen.addEventListener) {
+
+        mobileScreen.addEventListener(
+            "change",
+            refresh
+        );
+
+    }
+
+    const observer = new MutationObserver(
+        refresh
+    );
+
+    observer.observe(
+        form,
+        {
+            attributes:true,
+            attributeFilter:[
+                "class",
+                "aria-busy"
+            ]
+        }
+    );
+
+    if (gallery) {
+
+        observer.observe(
+            gallery,
+            {
+                attributes:true,
+                attributeFilter:["open"]
+            }
+        );
+
+    }
+
+    if (menu) {
+
+        observer.observe(
+            menu,
+            {
+                attributes:true,
+                attributeFilter:["aria-expanded"]
+            }
+        );
+
+    }
+
+    if (account) {
+
+        observer.observe(
+            account,
+            {
+                attributes:true,
+                attributeFilter:["open"]
+            }
+        );
+
+    }
+
+    if ("ResizeObserver" in window) {
+
+        const layoutObserver = new ResizeObserver(
+            scheduleVisibility
+        );
+
+        layoutObserver.observe(originalActions);
+
+        layoutObserver.observe(form);
+
+        if (header) {
+
+            layoutObserver.observe(header);
+
+        }
+
+    }
+
+    refresh();
+
+})();
+
+</script>

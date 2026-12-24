@@ -668,12 +668,29 @@ def product_detail(request, product_id):
 
     inventory = product_inventory_options(product)
 
+    from .product_recommendations import (
+        get_product_recommendations,
+    )
+
+    product_recommendations = get_product_recommendations(
+        product,
+        build_storefront_gallery,
+    )
+
+    if not any(
+        item["stock"] > 0
+        for item in inventory["combinations"]
+    ):
+        product_recommendations["complete_look"] = []
+
+
     return render(
         request,
         "store/product_detail.html",
         {
             "product": product,
             "inventory": inventory,
+            "product_recommendations": product_recommendations,
             "sizes": inventory["sizes"],
             "colors": inventory["colors"],
             "stock_error": (

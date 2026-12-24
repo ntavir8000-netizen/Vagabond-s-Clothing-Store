@@ -1,0 +1,1340 @@
+
+<!-- VGB-PHASE-3-6-7-RECOMMENDATIONS -->
+
+{% if product_recommendations.complete_look or product_recommendations.similar %}
+
+<div class="v367-recommendations" id="v367Recommendations">
+
+    {% if product_recommendations.complete_look %}
+
+        <section
+            class="v367-section v367-outfits"
+            id="v367Outfits"
+            aria-labelledby="v367OutfitTitle"
+            hidden
+        >
+
+            <div class="v367-heading">
+
+                <div>
+
+                    <div class="v367-eyebrow">
+                        <i></i>
+                        The outfit edit
+                    </div>
+
+                    <h2 id="v367OutfitTitle">
+                        Complete the <em>look.</em>
+                    </h2>
+
+                    <p>
+                        Pair it with another piece from our collection.
+                    </p>
+
+                </div>
+
+                <a
+                    href="{% url 'style_me' %}"
+                    class="v367-heading-link"
+                >
+                    Ask your stylist
+                    <span>&#8599;</span>
+                </a>
+
+            </div>
+
+            <div
+                class="v367-grid"
+                id="v367OutfitGrid"
+            ></div>
+
+            <p class="v367-outfit-note">
+
+                Outfit totals include one of each piece.
+                Delivery charges are excluded.
+
+            </p>
+
+        </section>
+
+    {% endif %}
+
+    {% if product_recommendations.similar %}
+
+        <section
+            class="v367-section v367-similar"
+            id="v367Similar"
+            aria-labelledby="v367SimilarTitle"
+            hidden
+        >
+
+            <div class="v367-heading">
+
+                <div>
+
+                    <div class="v367-eyebrow">
+                        <i></i>
+                        More to discover
+                    </div>
+
+                    <h2 id="v367SimilarTitle">
+                        You may <em>also like.</em>
+                    </h2>
+
+                    <p>
+                        More pieces from the same collection.
+                    </p>
+
+                </div>
+
+                <a
+                    href="{% url 'home' %}#products"
+                    class="v367-heading-link"
+                >
+                    Explore the shop
+                    <span>&#8594;</span>
+                </a>
+
+            </div>
+
+            <div
+                class="v367-grid"
+                id="v367SimilarGrid"
+            ></div>
+
+        </section>
+
+    {% endif %}
+
+    <noscript>
+
+        <a href="{% url 'home' %}#products">
+            Explore more products
+        </a>
+
+    </noscript>
+
+</div>
+
+{{ product_recommendations|json_script:"v367RecommendationData" }}
+
+
+<style id="v367RecommendationStyles">
+
+/* ============================================
+   VAGABOND'S - PHASE 3.6.7
+   PRODUCT RECOMMENDATIONS
+   ============================================ */
+
+.v367-recommendations {
+    margin-top:85px;
+    width:100%;
+}
+
+.v367-recommendations [hidden] {
+    display:none !important;
+}
+
+.v367-section {
+    display:block;
+    min-width:0;
+    padding-top:49px;
+    border-top:1px solid #dde2d7;
+}
+
+.v367-section + .v367-section {
+    margin-top:70px;
+}
+
+.v367-heading {
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:23px;
+    margin-bottom:31px;
+}
+
+.v367-eyebrow {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:15px;
+    color:#947449;
+    font-size:10px;
+    font-weight:600;
+    letter-spacing:2.2px;
+    text-transform:uppercase;
+}
+
+.v367-eyebrow i {
+    display:block;
+    width:32px;
+    height:1px;
+    background:#b89a6b;
+}
+
+.v367-heading h2 {
+    margin:0;
+    padding:0;
+    color:#193e30;
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:clamp(35px,3.7vw,55px);
+    font-weight:500;
+    letter-spacing:-1.85px;
+    line-height:1.1;
+}
+
+.v367-heading h2 em {
+    color:#687e64;
+    font-style:italic;
+    font-weight:400;
+}
+
+.v367-heading p {
+    padding:0;
+    margin:13px 0 0;
+    color:#68776b;
+    font-size:15px;
+    line-height:1.7;
+}
+
+.v367-heading-link {
+    display:inline-flex;
+    gap:13px;
+    align-items:center;
+    justify-content:center;
+    min-height:46px;
+    padding:0 19px;
+    border-radius:40px;
+    border:1px solid #cfd9cb;
+    background:#fffefa;
+    color:#193e30;
+    text-decoration:none;
+    font-size:13px;
+    font-weight:600;
+    transition:
+        background .25s ease,
+        color .25s ease,
+        border-color .25s ease;
+}
+
+.v367-heading-link:hover {
+    background:#193e30;
+    border-color:#193e30;
+    color:#fffefa;
+}
+
+.v367-heading-link span {
+    font-size:18px;
+}
+
+/* Recommendation grids */
+
+.v367-grid {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    align-items:stretch;
+    gap:22px;
+}
+
+.v367-grid[data-count="1"] {
+    grid-template-columns:minmax(0,1fr);
+    max-width:780px;
+}
+
+.v367-grid[data-count="2"] {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    max-width:900px;
+}
+
+.v367-grid[data-count="3"] {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+}
+
+.v367-card {
+    min-width:0;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    border:1px solid #e0e4d9;
+    border-radius:19px;
+    background:#fffefa;
+    text-decoration:none;
+    color:inherit;
+    box-shadow:0 6px 18px rgba(25,62,48,.025);
+    transition:
+        transform .3s ease,
+        border-color .3s ease,
+        box-shadow .3s ease;
+}
+
+.v367-image {
+    position:relative;
+    display:block;
+    width:100%;
+    aspect-ratio:4/5;
+    overflow:hidden;
+    background:#ecebe3;
+}
+
+.v367-image img {
+    position:absolute;
+    inset:0;
+    z-index:1;
+    height:100%;
+    width:100%;
+    display:block;
+    object-fit:cover;
+    object-position:center;
+    transition:transform .65s ease;
+}
+
+.v367-placeholder {
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:14px;
+    background:
+        radial-gradient(
+            circle at 40% 35%,
+            #f7f5ed,
+            #e6e5d9
+        );
+}
+
+.v367-placeholder strong {
+    font-family:Georgia,serif;
+    font-weight:400;
+    font-style:italic;
+    font-size:75px;
+    line-height:1;
+    color:#a6b09e;
+}
+
+.v367-placeholder small {
+    font-size:9px;
+    letter-spacing:2.5px;
+    color:#8a9884;
+    text-transform:uppercase;
+}
+
+.v367-category {
+    position:absolute;
+    top:15px;
+    left:15px;
+    z-index:2;
+    display:inline-flex;
+    align-items:center;
+    min-height:29px;
+    max-width:calc(100% - 30px);
+    padding:6px 11px;
+    border-radius:30px;
+    background:rgba(255,254,250,.92);
+    backdrop-filter:blur(12px);
+    color:#193e30;
+    font-size:9px;
+    font-weight:600;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    overflow-wrap:anywhere;
+}
+
+.v367-card-body {
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+    padding:21px;
+}
+
+.v367-card-body h3 {
+    margin:0 0 12px;
+    color:#193e30;
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:23px;
+    line-height:1.25;
+    font-weight:500;
+    letter-spacing:-.65px;
+    overflow-wrap:anywhere;
+}
+
+.v367-colour {
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:8px;
+    color:#647767;
+    font-size:13px;
+    line-height:1.5;
+}
+
+.v367-colour-dot {
+    display:block;
+    width:15px;
+    height:15px;
+    flex-shrink:0;
+    border:1px solid rgba(25,62,48,.2);
+    border-radius:50%;
+}
+
+.v367-sizes {
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin:14px 0 17px;
+}
+
+.v367-size {
+    min-width:29px;
+    min-height:27px;
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+    padding:5px 8px;
+    border:1px solid #e2e6da;
+    border-radius:7px;
+    background:#f4f5ee;
+    color:#4d6452;
+    font-size:11px;
+    font-weight:500;
+}
+
+.v367-size.v367-matching {
+    background:#e2ecdf;
+    color:#193e30;
+    border-color:#8eaa8b;
+    font-weight:600;
+}
+
+.v367-available {
+    display:flex;
+    align-items:center;
+    gap:6px;
+    margin-bottom:17px;
+    color:#4d7555;
+    font-size:12px;
+}
+
+.v367-available::before {
+    content:"";
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:#598660;
+}
+
+.v367-price-block {
+    margin-top:auto;
+    padding-top:17px;
+    border-top:1px solid #e4e7dd;
+}
+
+.v367-price {
+    font-family:Georgia,serif;
+    font-size:24px;
+    font-weight:500;
+    color:#193e30;
+    letter-spacing:-.5px;
+    line-height:1.2;
+}
+
+.v367-combined {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:15px;
+    padding:12px 13px;
+    border-radius:11px;
+    background:#edf2e8;
+    color:#536c55;
+    font-size:12px;
+}
+
+.v367-combined strong {
+    color:#193e30;
+    font-family:Georgia,serif;
+    font-size:18px;
+    font-weight:500;
+}
+
+.v367-view {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-top:19px;
+    color:#193e30;
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:1.2px;
+    text-transform:uppercase;
+}
+
+.v367-view span {
+    font-size:20px;
+    line-height:1;
+    transition:transform .25s ease;
+}
+
+.v367-outfit-note {
+    margin:17px 0 0;
+    padding:0;
+    color:#738172;
+    font-size:12px;
+    line-height:1.6;
+}
+
+/* Single recommendation layout */
+
+@media(min-width:761px) {
+
+    .v367-grid[data-count="1"] .v367-card {
+        display:grid;
+        grid-template-columns:
+            minmax(0,.85fr)
+            minmax(0,1.15fr);
+        align-items:stretch;
+    }
+
+    .v367-grid[data-count="1"] .v367-image {
+        width:100%;
+        min-height:310px;
+        height:100%;
+        aspect-ratio:auto;
+    }
+
+    .v367-grid[data-count="1"] .v367-card-body {
+        padding:30px;
+    }
+
+    .v367-grid[data-count="1"] .v367-card-body h3 {
+        font-size:29px;
+    }
+
+}
+
+@media(hover:hover) and (pointer:fine) {
+
+    .v367-card:hover {
+        transform:translateY(-5px);
+        border-color:#c4d3be;
+        box-shadow:0 17px 40px rgba(25,62,48,.09);
+    }
+
+    .v367-card:hover .v367-image img {
+        transform:scale(1.055);
+    }
+
+    .v367-card:hover .v367-view span {
+        transform:translateX(5px);
+    }
+
+}
+
+.v367-card:focus-visible,
+.v367-heading-link:focus-visible {
+    outline:2px solid #ad8d5b;
+    outline-offset:4px;
+}
+
+/* Tablet */
+
+@media(max-width:1050px) {
+
+    .v367-grid,
+    .v367-grid[data-count="3"] {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:18px;
+    }
+
+}
+
+/* Mobile */
+
+@media(max-width:600px) {
+
+    .v367-recommendations {
+        margin-top:50px;
+    }
+
+    .v367-section {
+        padding-top:27px;
+    }
+
+    .v367-section + .v367-section {
+        margin-top:45px;
+    }
+
+    .v367-heading {
+        align-items:flex-start;
+        gap:15px;
+        margin-bottom:22px;
+    }
+
+    .v367-eyebrow {
+        font-size:9px;
+        letter-spacing:1.7px;
+        margin-bottom:13px;
+    }
+
+    .v367-heading h2 {
+        font-size:34px;
+        letter-spacing:-1.3px;
+    }
+
+    .v367-heading p {
+        font-size:14px;
+        margin-top:11px;
+    }
+
+    .v367-heading-link {
+        min-height:43px;
+        font-size:12px;
+        padding:0 16px;
+    }
+
+    .v367-grid,
+    .v367-grid[data-count="2"],
+    .v367-grid[data-count="3"] {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:12px;
+    }
+
+    .v367-grid[data-count="1"] {
+        grid-template-columns:minmax(0,1fr);
+        max-width:100%;
+    }
+
+    .v367-grid[data-count="1"] .v367-card {
+        display:grid;
+        grid-template-columns:
+            minmax(0,.85fr)
+            minmax(0,1.15fr);
+        align-items:stretch;
+    }
+
+    .v367-grid[data-count="1"] .v367-image {
+        aspect-ratio:auto;
+        height:100%;
+        min-height:245px;
+    }
+
+    .v367-card {
+        border-radius:15px;
+    }
+
+    .v367-card-body {
+        padding:14px;
+    }
+
+    .v367-card-body h3 {
+        font-size:18px;
+        letter-spacing:-.4px;
+    }
+
+    .v367-category {
+        top:10px;
+        left:10px;
+        padding:6px 8px;
+        font-size:8px;
+    }
+
+    .v367-price {
+        font-size:20px;
+    }
+
+    .v367-colour {
+        font-size:12px;
+    }
+
+    .v367-sizes {
+        gap:5px;
+        margin:12px 0;
+    }
+
+    .v367-size {
+        min-width:26px;
+        min-height:25px;
+        padding:4px 7px;
+        font-size:11px;
+    }
+
+    .v367-available {
+        margin-bottom:12px;
+        font-size:11px;
+    }
+
+    .v367-combined {
+        padding:10px;
+        margin-top:12px;
+        gap:5px;
+        font-size:11px;
+    }
+
+    .v367-combined strong {
+        font-size:16px;
+    }
+
+    .v367-view {
+        margin-top:14px;
+        font-size:10px;
+        letter-spacing:.8px;
+    }
+
+    .v367-placeholder strong {
+        font-size:56px;
+    }
+
+    .v367-placeholder small {
+        font-size:8px;
+        letter-spacing:1.7px;
+    }
+
+}
+
+@media(max-width:360px) {
+
+    .v367-grid[data-count="1"] .v367-card {
+        display:flex;
+        flex-direction:column;
+    }
+
+    .v367-grid[data-count="1"] .v367-image {
+        aspect-ratio:4/5;
+        min-height:0;
+        height:auto;
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    .v367-card,
+    .v367-card *,
+    .v367-heading-link {
+        animation:none !important;
+        transition:none !important;
+    }
+
+}
+
+</style>
+
+
+<script id="v367RecommendationController">
+
+(() => {
+
+    "use strict";
+
+    function initializeRecommendations() {
+
+        const dataElement = document.getElementById(
+            "v367RecommendationData"
+        );
+
+        if (!dataElement) {
+            return;
+        }
+
+        const data = JSON.parse(
+            dataElement.textContent
+        );
+
+        const moneyFormat = new Intl.NumberFormat(
+            "en-US",
+            {
+                minimumFractionDigits:2,
+                maximumFractionDigits:2
+            }
+        );
+
+        const neutralColours = new Set([
+
+            "black",
+
+            "white",
+
+            "grey",
+
+            "gray",
+
+            "navy",
+
+            "navy blue",
+
+            "beige",
+
+            "cream",
+
+            "ivory",
+
+            "charcoal",
+
+            "khaki",
+
+            "off white"
+
+        ]);
+
+        function normalize(value) {
+
+            return String(
+                value || ""
+            ).trim().toLowerCase();
+
+        }
+
+        function money(value) {
+
+            return "\u09F3" + moneyFormat.format(
+                Number(value)
+            );
+
+        }
+
+        function element(tag, className, text) {
+
+            const node = document.createElement(tag);
+
+            if (className) {
+                node.className = className;
+            }
+
+            if (
+                text !== undefined &&
+                text !== null
+            ) {
+                node.textContent = String(text);
+            }
+
+            return node;
+
+        }
+
+        function colourScore(candidate, mode) {
+
+            const chosen = normalize(selectedColor);
+
+            const colour = normalize(candidate);
+
+            if (!chosen || !colour) {
+                return 0;
+            }
+
+            if (mode === "similar") {
+
+                if (chosen === colour) {
+                    return 30;
+                }
+
+                if (neutralColours.has(colour)) {
+                    return 8;
+                }
+
+                return 0;
+
+            }
+
+            if (
+                (chosen === "black" && colour === "white") ||
+                (chosen === "white" && colour === "black")
+            ) {
+                return 26;
+            }
+
+            if (neutralColours.has(colour)) {
+                return 20;
+            }
+
+            if (neutralColours.has(chosen)) {
+                return 14;
+            }
+
+            if (chosen === colour) {
+                return 8;
+            }
+
+            return 0;
+
+        }
+
+        function optionScore(option, mode) {
+
+            let score = colourScore(
+                option.color,
+                mode
+            );
+
+            if (option.image) {
+                score += 4;
+            }
+
+            if (
+                selectedSize &&
+                option.sizes.some(
+                    size =>
+                        normalize(size) ===
+                        normalize(selectedSize)
+                )
+            ) {
+
+                score += mode === "similar" ? 45 : 12;
+
+            }
+
+            return score;
+
+        }
+
+        function rankCandidates(candidates, mode) {
+
+            return candidates.map(product => {
+
+                const rankedOptions = product.options.map(
+                    option => ({
+
+                        ...option,
+
+                        score:optionScore(
+                            option,
+                            mode
+                        )
+
+                    })
+                ).sort(
+                    (a,b) => b.score - a.score
+                );
+
+                const choice = rankedOptions[0];
+
+                const priceDifference = Math.abs(
+                    Number(product.price) -
+                    Number(data.current_price)
+                );
+
+                const reference = Math.max(
+                    Number(data.current_price),
+                    1
+                );
+
+                const priceScore = Math.max(
+                    0,
+                    20 - (priceDifference / reference) * 20
+                );
+
+                return {
+
+                    ...product,
+
+                    choice:choice,
+
+                    score:choice.score + priceScore
+
+                };
+
+            }).sort(
+                (a,b) => b.score - a.score ||
+                    a.id - b.id
+            ).slice(
+                0,
+                data.display_limit
+            );
+
+        }
+
+        function buildCard(product, mode) {
+
+            const option = product.choice;
+
+            const link = element(
+                "a",
+                "v367-card"
+            );
+
+            const url = new URL(
+                product.url,
+                window.location.origin
+            );
+
+            if (
+                option.color &&
+                option.color !== "Standard"
+            ) {
+
+                url.searchParams.set(
+                    "color",
+                    option.color
+                );
+
+            }
+
+            link.href =
+                url.pathname + url.search;
+
+            const imageBox = element(
+                "div",
+                "v367-image"
+            );
+
+            const placeholder = element(
+                "div",
+                "v367-placeholder"
+            );
+
+            placeholder.appendChild(
+                element("strong", "", "V")
+            );
+
+            placeholder.appendChild(
+                element("small", "", "Vagabond's")
+            );
+
+            imageBox.appendChild(placeholder);
+
+            if (option.image) {
+
+                const image = document.createElement(
+                    "img"
+                );
+
+                image.alt =
+                    product.name +
+                    " - " +
+                    option.color;
+
+                image.loading = "lazy";
+
+                image.decoding = "async";
+
+                image.addEventListener(
+                    "error",
+                    () => image.remove()
+                );
+
+                image.src = option.image;
+
+                imageBox.appendChild(image);
+
+            }
+
+            imageBox.appendChild(
+                element(
+                    "span",
+                    "v367-category",
+                    product.category_label
+                )
+            );
+
+            link.appendChild(imageBox);
+
+            const body = element(
+                "div",
+                "v367-card-body"
+            );
+
+            body.appendChild(
+                element(
+                    "h3",
+                    "",
+                    product.name
+                )
+            );
+
+            if (
+                option.color &&
+                option.color !== "Standard"
+            ) {
+
+                const colour = element(
+                    "div",
+                    "v367-colour"
+                );
+
+                const dot = element(
+                    "i",
+                    "v367-colour-dot"
+                );
+
+                const normalizedColour = normalize(
+                    option.color
+                );
+
+                if (
+                    Object.prototype.hasOwnProperty.call(
+                        colorMap,
+                        normalizedColour
+                    )
+                ) {
+
+                    dot.style.backgroundColor =
+                        colorMap[normalizedColour];
+
+                    colour.appendChild(dot);
+
+                } else if (
+                    CSS.supports(
+                        "color",
+                        normalizedColour
+                    )
+                ) {
+
+                    dot.style.backgroundColor =
+                        normalizedColour;
+
+                    colour.appendChild(dot);
+
+                }
+
+                colour.appendChild(
+                    document.createTextNode(
+                        option.color
+                    )
+                );
+
+                body.appendChild(colour);
+
+            }
+
+            if (option.shared_image && option.image) {
+
+                body.appendChild(
+                    element(
+                        "small",
+                        "v367-colour",
+                        "Representative image"
+                    )
+                );
+
+            }
+
+            if (option.sizes.length) {
+
+                const sizes = element(
+                    "div",
+                    "v367-sizes"
+                );
+
+                option.sizes.slice(0, 6).forEach(
+                    size => {
+
+                        const badge = element(
+                            "span",
+                            "v367-size",
+                            size
+                        );
+
+                        if (
+                            selectedSize &&
+                            normalize(size) ===
+                            normalize(selectedSize)
+                        ) {
+
+                            badge.classList.add(
+                                "v367-matching"
+                            );
+
+                        }
+
+                        sizes.appendChild(badge);
+
+                    }
+                );
+
+                if (option.sizes.length > 6) {
+
+                    sizes.appendChild(
+                        element(
+                            "span",
+                            "v367-size",
+                            "+" + (option.sizes.length - 6)
+                        )
+                    );
+
+                }
+
+                body.appendChild(sizes);
+
+            }
+
+            body.appendChild(
+                element(
+                    "div",
+                    "v367-available",
+                    "In stock"
+                )
+            );
+
+            const priceBlock = element(
+                "div",
+                "v367-price-block"
+            );
+
+            priceBlock.appendChild(
+                element(
+                    "div",
+                    "v367-price",
+                    money(product.price)
+                )
+            );
+
+            if (mode === "outfit") {
+
+                const combined = element(
+                    "div",
+                    "v367-combined"
+                );
+
+                combined.appendChild(
+                    element(
+                        "span",
+                        "",
+                        "Outfit total"
+                    )
+                );
+
+                combined.appendChild(
+                    element(
+                        "strong",
+                        "",
+                        money(product.combined_price)
+                    )
+                );
+
+                priceBlock.appendChild(combined);
+
+            }
+
+            const action = element(
+                "div",
+                "v367-view",
+                "View piece"
+            );
+
+            action.appendChild(
+                element(
+                    "span",
+                    "",
+                    "\u2192"
+                )
+            );
+
+            priceBlock.appendChild(action);
+
+            body.appendChild(priceBlock);
+
+            link.appendChild(body);
+
+            return link;
+
+        }
+
+        function renderGroup(
+            sectionId,
+            gridId,
+            products,
+            mode
+        ) {
+
+            const section = document.getElementById(
+                sectionId
+            );
+
+            const grid = document.getElementById(
+                gridId
+            );
+
+            if (!section || !grid) {
+                return;
+            }
+
+            const ranked = rankCandidates(
+                products,
+                mode
+            );
+
+            section.hidden = ranked.length === 0;
+
+            grid.dataset.count = String(
+                ranked.length
+            );
+
+            const fragment = document.createDocumentFragment();
+
+            ranked.forEach(product => {
+
+                fragment.appendChild(
+                    buildCard(product, mode)
+                );
+
+            });
+
+            grid.replaceChildren(fragment);
+
+        }
+
+        let previousSelection = null;
+
+        function refresh() {
+
+            const selection = JSON.stringify([
+                selectedColor,
+                selectedSize
+            ]);
+
+            if (selection === previousSelection) {
+                return;
+            }
+
+            previousSelection = selection;
+
+            renderGroup(
+                "v367Outfits",
+                "v367OutfitGrid",
+                data.complete_look,
+                "outfit"
+            );
+
+            renderGroup(
+                "v367Similar",
+                "v367SimilarGrid",
+                data.similar,
+                "similar"
+            );
+
+        }
+
+        document.addEventListener(
+            "vgb:selection-updated",
+            refresh
+        );
+
+        refresh();
+
+    }
+
+    if (document.readyState === "loading") {
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            initializeRecommendations,
+            {once:true}
+        );
+
+    } else {
+
+        initializeRecommendations();
+
+    }
+
+})();
+
+</script>
+
+{% endif %}

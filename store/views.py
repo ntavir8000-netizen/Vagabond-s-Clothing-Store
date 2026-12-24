@@ -442,47 +442,44 @@ def build_storefront_gallery(products):
 
 
 def home(request):
-    search_query = request.GET.get("q", "").strip()
-    selected_category = request.GET.get("category", "").strip()
 
-    products = Product.objects.filter(
+    from .storefront_filters import filter_storefront
+
+    queryset = Product.objects.filter(
         available=True
     ).order_by("id")
 
-    valid_categories = {
-        value for value, label in Product.CATEGORY_CHOICES
-    }
-
-    if selected_category not in valid_categories:
-        selected_category = ""
-
-    if search_query:
-        products = products.filter(
-            Q(name__icontains=search_query)
-            | Q(description__icontains=search_query)
-        )
-
-    if selected_category:
-        products = products.filter(category=selected_category)
-
     products, storefront_gallery = build_storefront_gallery(
-        products
+        queryset
     )
+
+    context = filter_storefront(
+        products,
+        request.GET,
+        Product.CATEGORY_CHOICES,
+    )
+
+    context.update({
+        "storefront_gallery": storefront_gallery,
+        "storefront_cart_count": sum(
+            item["quantity"]
+            for item in request.session.get("cart", [])
+        ),
+        "categories": Product.CATEGORY_CHOICES,
+    })
+
+    if request.GET.get("_collection") == "1":
+
+        return render(
+            request,
+            "store/_collection_results.html",
+            context,
+        )
 
     return render(
         request,
         "store/home.html",
-        {
-            "products": products,
-            "storefront_gallery": storefront_gallery,
-            "storefront_cart_count": sum(
-                item["quantity"]
-                for item in request.session.get("cart", [])
-            ),
-            "search_query": search_query,
-            "categories": Product.CATEGORY_CHOICES,
-            "selected_category": selected_category,
-        },
+        context,
     )
 
 

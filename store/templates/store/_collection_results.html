@@ -1,0 +1,286 @@
+
+<div class="v34-results-head">
+
+    <p class="v34-result-count" role="status">
+
+        <strong>{{ result_count }}</strong>
+
+        of {{ catalogue_count }}
+
+        piece{{ catalogue_count|pluralize }}
+
+    </p>
+
+    {% if filter_chips %}
+
+        <a
+            class="v34-clear-all"
+            href="{% url 'home' %}#products"
+            data-clear-filters
+        >
+            Clear all
+        </a>
+
+    {% endif %}
+
+</div>
+
+{% if filter_chips %}
+
+    <div class="v34-chips">
+
+        {% for chip in filter_chips %}
+
+            <button
+                type="button"
+                data-remove-filter="{{ chip.name }}"
+                class="v34-chip"
+                aria-label="Remove {{ chip.label }}"
+            >
+                {{ chip.label }}
+                <span aria-hidden="true">&times;</span>
+            </button>
+
+        {% endfor %}
+
+    </div>
+
+{% endif %}
+
+<div class="product-grid">
+                {% for product in products %}
+                    
+<!-- VGB-PHASE-3-3 -->
+
+<article
+    class="product-card v33-card"
+    data-product-card
+    data-product-name="{{ product.name }}"
+>
+
+    <a
+        href="{% url 'product_detail' product.id %}"
+        class="v33-photo-link"
+        aria-label="View {{ product.name }}"
+    >
+
+        <div class="image-wrap v33-image-wrap">
+
+            <div
+                class="product-placeholder v3-card-placeholder v33-placeholder"
+                {% if product.card_default.image or not product.card_options and product.card_sold_out_image %}
+                hidden
+                {% endif %}
+            >
+                <span>V</span>
+                <small>VAGABOND'S</small>
+            </div>
+
+            <img
+                class="product-image v33-photo"
+                {% if product.card_default.image %}
+                    src="{{ product.card_default.image }}"
+                {% elif not product.card_options and product.card_sold_out_image %}
+                    src="{{ product.card_sold_out_image }}"
+                {% else %}
+                    hidden
+                {% endif %}
+                alt="{{ product.name }}{% if product.card_default %} - {{ product.card_default.color }}{% endif %}"
+                loading="lazy"
+                decoding="async"
+            >
+
+            <span class="product-category">
+                {{ product.get_category_display }}
+            </span>
+
+            {% if not product.card_options %}
+
+                <span class="v33-sold-out">
+                    Sold out
+                </span>
+
+            {% endif %}
+
+            <span class="v33-view-overlay">
+                View product &nbsp; &#8599;
+            </span>
+
+        </div>
+
+    </a>
+
+    <div class="v33-content">
+
+        <h3 class="v33-title">
+            <a href="{% url 'product_detail' product.id %}">
+                {{ product.name }}
+            </a>
+        </h3>
+
+        {% if product.card_options %}
+
+            <div
+                class="v33-colour-selector"
+                role="group"
+                aria-label="Choose colour for {{ product.name }}"
+            >
+
+                {% for option in product.card_options %}
+
+                    <button
+                        type="button"
+                        class="v33-swatch{% if forloop.first %} v33-selected{% endif %}"
+                        data-card-colour
+                        data-index="{{ forloop.counter0 }}"
+                        data-image="{{ option.image }}"
+                        data-name="{{ option.color }}"
+                        aria-label="{{ option.color }}"
+                        aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+                        title="{{ option.color }}"
+                    >
+
+                        <i
+                            class="v3-color-dot v33-dot"
+                            data-colour="{{ option.color }}"
+                            aria-hidden="true"
+                        ></i>
+
+                        <span>{{ option.color }}</span>
+
+                    </button>
+
+                {% endfor %}
+
+            </div>
+
+            <div class="v33-option-details" aria-live="polite">
+
+                {% for option in product.card_options %}
+
+                    <div
+                        class="v33-option-panel"
+                        data-option-panel="{{ forloop.counter0 }}"
+                        {% if not forloop.first %}hidden{% endif %}
+                    >
+
+                        <span class="v33-sr-only">
+                            {{ option.color }}
+                        </span>
+
+                        {% if option.sizes %}
+
+                            <div class="v33-size-heading">
+                                Available sizes
+                            </div>
+
+                            <div class="v33-size-list">
+
+                                {% for size in option.sizes %}
+
+                                    <span class="v33-size">
+                                        {{ size }}
+                                    </span>
+
+                                {% endfor %}
+
+                            </div>
+
+                        {% endif %}
+
+                        {% if option.low_stock %}
+
+                            <div class="v33-stock v33-low">
+                                <i></i>
+                                Only {{ option.stock }} left
+                            </div>
+
+                        {% else %}
+
+                            <div class="v33-stock">
+                                <i></i>
+                                In stock
+                            </div>
+
+                        {% endif %}
+
+                        {% if option.shared_image and option.image %}
+
+                            <small class="v33-image-note">
+                                Representative image
+                            </small>
+
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="v33-stock v33-unavailable">
+                <i></i>
+                Currently unavailable
+            </div>
+
+        {% endif %}
+
+        <div class="v33-bottom">
+
+            <span class="v33-price">
+                &#2547;{{ product.price|floatformat:2 }}
+            </span>
+
+            <a
+                class="v33-view-link"
+                href="{% url 'product_detail' product.id %}"
+            >
+                View item
+                <span aria-hidden="true">&#8594;</span>
+            </a>
+
+        </div>
+
+    </div>
+
+</article>
+
+                
+{% empty %}
+
+    <div class="v34-empty">
+
+        <div class="v34-empty-mark">
+            V
+        </div>
+
+        {% if filter_error %}
+
+            <h3>Check your price range</h3>
+
+            <p>{{ filter_error }}</p>
+
+        {% else %}
+
+            <h3>No matching pieces</h3>
+
+            <p>
+                Try another size, colour or price range.
+            </p>
+
+        {% endif %}
+
+        <a
+            href="{% url 'home' %}#products"
+            class="v34-reset"
+            data-clear-filters
+        >
+            View all pieces &#8594;
+        </a>
+
+    </div>
+
+{% endfor %}
+            </div>

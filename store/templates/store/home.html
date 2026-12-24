@@ -3137,6 +3137,427 @@ main {
 
 </style>
 
+
+<style id="vgb-filter-styles">
+
+#v34-form {
+    display:block;
+    width:100%;
+    margin:26px 0 18px;
+    padding:0;
+}
+
+.v34-toolbar {
+    display:grid;
+    grid-template-columns:
+        minmax(0,2fr)
+        minmax(155px,1fr)
+        minmax(170px,1fr)
+        auto;
+    gap:12px;
+    align-items:center;
+}
+
+#v34-form input:not([type="checkbox"]),
+#v34-form select {
+    box-sizing:border-box;
+    display:block;
+    width:100%;
+    min-width:0;
+    height:53px;
+    padding:0 16px;
+    border:1px solid #dedfd5;
+    border-radius:12px;
+    background:#fffefa;
+    color:#273e31;
+    font-family:inherit;
+    font-size:14px;
+    outline:none;
+    transition:
+        border-color .22s ease,
+        box-shadow .22s ease;
+}
+
+#v34-form input:not([type="checkbox"]):focus,
+#v34-form select:focus {
+    border-color:#64856e;
+    box-shadow:0 0 0 4px rgba(36,78,55,.09);
+}
+
+#v34-form .v34-search {
+    display:block;
+    position:relative;
+    min-width:0;
+}
+
+.v34-search svg {
+    position:absolute;
+    top:50%;
+    left:17px;
+    width:20px;
+    height:20px;
+    transform:translateY(-50%);
+    color:#617669;
+    pointer-events:none;
+    z-index:1;
+}
+
+#v34-form .v34-search input[type="search"] {
+    padding-left:48px;
+}
+
+#v34-form .v34-submit {
+    height:53px;
+    padding:0 25px;
+    border:1px solid #193e30;
+    border-radius:12px;
+    background:#193e30;
+    color:#fffefa;
+    font-family:inherit;
+    font-size:14px;
+    font-weight:600;
+    white-space:nowrap;
+    cursor:pointer;
+    transition:
+        background .25s ease,
+        box-shadow .25s ease;
+}
+
+#v34-form .v34-submit:hover {
+    background:#2c5943;
+    box-shadow:0 6px 15px rgba(25,62,48,.12);
+}
+
+.v34-more {
+    margin-top:15px;
+    border:1px solid #e0e3d8;
+    border-radius:15px;
+    background:#fffefa;
+    overflow:hidden;
+}
+
+.v34-more summary {
+    display:flex;
+    align-items:center;
+    gap:11px;
+    min-height:51px;
+    padding:0 19px;
+    list-style:none;
+    color:#193e30;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.v34-more summary::-webkit-details-marker {
+    display:none;
+}
+
+.v34-more summary svg {
+    width:20px;
+    height:20px;
+}
+
+.v34-plus {
+    margin-left:auto;
+    font-size:24px;
+    font-weight:400;
+    line-height:1;
+    transition:transform .25s ease;
+}
+
+.v34-more[open] .v34-plus {
+    transform:rotate(45deg);
+}
+
+.v34-panel {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr)) auto;
+    align-items:end;
+    gap:15px;
+    border-top:1px solid #e8e9e0;
+    padding:22px 19px;
+    animation:v34Open .25s ease both;
+}
+
+.v34-panel label {
+    display:block;
+    min-width:0;
+}
+
+.v34-panel label > span {
+    display:block;
+    color:#415a48;
+    font-size:12px;
+    font-weight:600;
+    margin-bottom:9px;
+}
+
+#v34-form .v34-panel select,
+#v34-form .v34-panel input:not([type="checkbox"]) {
+    height:47px;
+    background:#fafaf5;
+    border-radius:10px;
+}
+
+.v34-panel .v34-stock-filter {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    min-height:47px;
+    cursor:pointer;
+}
+
+#v34-form .v34-stock-filter input[type="checkbox"] {
+    width:18px;
+    height:18px;
+    margin:0;
+    padding:0;
+    accent-color:#193e30;
+    cursor:pointer;
+}
+
+.v34-panel .v34-stock-filter span {
+    margin:0;
+    font-size:13px;
+    white-space:nowrap;
+}
+
+.v34-results-head {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    margin:20px 0;
+}
+
+.v34-result-count {
+    margin:0;
+    color:#6b796d;
+    font-size:14px;
+}
+
+.v34-result-count strong {
+    color:#193e30;
+    font-weight:700;
+}
+
+.v34-clear-all {
+    color:#193e30;
+    font-size:13px;
+    text-decoration:underline;
+    text-underline-offset:4px;
+}
+
+.v34-chips {
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:23px;
+}
+
+.v34-chip {
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    min-height:39px;
+    max-width:100%;
+    padding:7px 14px;
+    border:1px solid #d4dfd1;
+    border-radius:30px;
+    background:#eaf0e6;
+    color:#193e30;
+    font-family:inherit;
+    font-size:13px;
+    cursor:pointer;
+    overflow-wrap:anywhere;
+    transition:background .2s ease;
+}
+
+.v34-chip span {
+    font-size:18px;
+    line-height:1;
+}
+
+.v34-chip:hover {
+    background:#dce8d9;
+}
+
+#v34-results {
+    transition:opacity .2s ease;
+}
+
+#v34-results[aria-busy="true"] {
+    opacity:.55;
+    pointer-events:none;
+}
+
+.v34-message {
+    color:#536c58;
+    font-size:13px;
+}
+
+.v34-message:not(:empty) {
+    margin-top:14px;
+}
+
+.v34-empty {
+    grid-column:1 / -1;
+    padding:65px 25px;
+    border:1px solid #e1e5d9;
+    border-radius:20px;
+    background:#fffefa;
+    text-align:center;
+}
+
+.v34-empty-mark {
+    font-family:Georgia,serif;
+    font-style:italic;
+    font-size:55px;
+    color:#9ba994;
+    margin-bottom:12px;
+}
+
+.v34-empty h3 {
+    margin:0 0 12px;
+    font-family:Georgia,serif;
+    font-weight:500;
+    font-size:30px;
+    color:#193e30;
+}
+
+.v34-empty p {
+    margin:0 0 25px;
+    color:#67776a;
+    font-size:15px;
+}
+
+.v34-reset {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:48px;
+    padding:0 24px;
+    background:#193e30;
+    color:#fff;
+    border-radius:11px;
+    text-decoration:none;
+    font-size:14px;
+}
+
+#v34-form summary:focus-visible,
+#v34-form button:focus-visible,
+.v34-chip:focus-visible,
+.v34-clear-all:focus-visible,
+.v34-reset:focus-visible {
+    outline:2px solid #a88959;
+    outline-offset:3px;
+}
+
+@keyframes v34Open {
+    from {
+        opacity:0;
+        transform:translateY(-6px);
+    }
+
+    to {
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@media(max-width:1050px) {
+
+    .v34-toolbar {
+        grid-template-columns:1fr 1fr;
+    }
+
+    .v34-panel {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+
+    .v34-panel .v34-stock-filter {
+        justify-content:flex-start;
+    }
+
+}
+
+@media(max-width:600px) {
+
+    .v34-toolbar {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:10px;
+    }
+
+    .v34-search,
+    #v34-form .v34-submit {
+        grid-column:1 / -1;
+    }
+
+    #v34-form input:not([type="checkbox"]),
+    #v34-form select {
+        min-height:50px;
+        padding:0 10px;
+        font-size:16px;
+    }
+
+    #v34-form .v34-toolbar select {
+        font-size:13px;
+    }
+
+    .v34-more {
+        border-radius:13px;
+    }
+
+    .v34-panel {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        padding:16px 13px;
+        gap:15px 10px;
+    }
+
+    .v34-panel .v34-stock-filter {
+        grid-column:1 / -1;
+        min-height:40px;
+    }
+
+    .v34-panel label > span {
+        font-size:12px;
+    }
+
+    .v34-chips {
+        gap:7px;
+    }
+
+    .v34-chip {
+        min-height:42px;
+        font-size:12px;
+    }
+
+    .v34-empty {
+        padding:45px 20px;
+    }
+
+    .v34-empty h3 {
+        font-size:25px;
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    .v34-panel,
+    .v34-plus,
+    #v34-results {
+        animation:none !important;
+        transition:none !important;
+    }
+
+}
+
+</style>
+
 </head>
 
 <body id="v3-top">
@@ -3615,15 +4036,13 @@ main {
                 <div>
                     <p class="section-kicker">The collection</p>
 
-                    <h2>
-                        {% if selected_category %}
-                            {{ selected_category|title }}
-                        {% elif search_query %}
-                            Search results
-                        {% else %}
-                            Shop all pieces
-                        {% endif %}
-                    </h2>
+                    <h2 id="v34-heading">
+        {% if has_storefront_filters %}
+            Your selection
+        {% else %}
+            Shop all pieces
+        {% endif %}
+    </h2>
                 </div>
 
                 <p class="section-note">
@@ -3631,242 +4050,224 @@ main {
                 </p>
             </div>
 
-            <form class="filter-form" method="get" action="{% url 'home' %}#products">
-                <input
-                    type="search"
-                    name="q"
-                    placeholder="Search the collection..."
-                    value="{{ search_query }}"
-                    aria-label="Search products"
-                >
+            
+<!-- VGB-PHASE-3-4 -->
 
-                <select name="category" aria-label="Filter by category">
-                    <option value="">All categories</option>
-
-                    {% for value, label in categories %}
-                        <option
-                            value="{{ value }}"
-                            {% if selected_category == value %}selected{% endif %}
-                        >
-                            {{ label }}
-                        </option>
-                    {% endfor %}
-                </select>
-
-                <button type="submit">Find pieces</button>
-
-                {% if search_query or selected_category %}
-                    <a class="clear-search" href="{% url 'home' %}">Clear</a>
-                {% endif %}
-            </form>
-
-            <div class="product-grid">
-                {% for product in products %}
-                    
-<!-- VGB-PHASE-3-3 -->
-
-<article
-    class="product-card v33-card"
-    data-product-card
-    data-product-name="{{ product.name }}"
+<form
+    class="filter-form v34-form"
+    id="v34-form"
+    method="get"
+    action="{% url 'home' %}#products"
 >
 
-    <a
-        href="{% url 'product_detail' product.id %}"
-        class="v33-photo-link"
-        aria-label="View {{ product.name }}"
-    >
+    <div class="v34-toolbar">
 
-        <div class="image-wrap v33-image-wrap">
+        <label class="v34-search">
 
-            <div
-                class="product-placeholder v3-card-placeholder v33-placeholder"
-                {% if product.card_default.image or not product.card_options and product.card_sold_out_image %}
-                hidden
-                {% endif %}
+            <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                aria-hidden="true"
             >
-                <span>V</span>
-                <small>VAGABOND'S</small>
-            </div>
+                <circle cx="10" cy="10" r="7"></circle>
+                <path d="M15 15L21 21"></path>
+            </svg>
 
-            <img
-                class="product-image v33-photo"
-                {% if product.card_default.image %}
-                    src="{{ product.card_default.image }}"
-                {% elif not product.card_options and product.card_sold_out_image %}
-                    src="{{ product.card_sold_out_image }}"
-                {% else %}
-                    hidden
-                {% endif %}
-                alt="{{ product.name }}{% if product.card_default %} - {{ product.card_default.color }}{% endif %}"
-                loading="lazy"
-                decoding="async"
+            <input
+                type="search"
+                name="q"
+                maxlength="150"
+                placeholder="Search the collection..."
+                value="{{ search_query }}"
+                aria-label="Search products"
+                autocomplete="off"
             >
 
-            <span class="product-category">
-                {{ product.get_category_display }}
-            </span>
+        </label>
 
-            {% if not product.card_options %}
+        <select name="category" aria-label="Category">
 
-                <span class="v33-sold-out">
-                    Sold out
-                </span>
+            <option value="">All categories</option>
 
-            {% endif %}
+            {% for value, label in categories %}
 
-            <span class="v33-view-overlay">
-                View product &nbsp; &#8599;
-            </span>
+                <option
+                    value="{{ value }}"
+                    {% if selected_category == value %}selected{% endif %}
+                >
+                    {{ label }}
+                </option>
 
-        </div>
+            {% endfor %}
 
-    </a>
+        </select>
 
-    <div class="v33-content">
+        <select name="sort" aria-label="Sort products">
 
-        <h3 class="v33-title">
-            <a href="{% url 'product_detail' product.id %}">
-                {{ product.name }}
-            </a>
-        </h3>
+            {% for value, label in sort_options %}
 
-        {% if product.card_options %}
+                <option
+                    value="{{ value }}"
+                    {% if selected_sort == value %}selected{% endif %}
+                >
+                    {{ label }}
+                </option>
 
-            <div
-                class="v33-colour-selector"
-                role="group"
-                aria-label="Choose colour for {{ product.name }}"
-            >
+            {% endfor %}
 
-                {% for option in product.card_options %}
+        </select>
 
-                    <button
-                        type="button"
-                        class="v33-swatch{% if forloop.first %} v33-selected{% endif %}"
-                        data-card-colour
-                        data-index="{{ forloop.counter0 }}"
-                        data-image="{{ option.image }}"
-                        data-name="{{ option.color }}"
-                        aria-label="{{ option.color }}"
-                        aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
-                        title="{{ option.color }}"
-                    >
-
-                        <i
-                            class="v3-color-dot v33-dot"
-                            data-colour="{{ option.color }}"
-                            aria-hidden="true"
-                        ></i>
-
-                        <span>{{ option.color }}</span>
-
-                    </button>
-
-                {% endfor %}
-
-            </div>
-
-            <div class="v33-option-details" aria-live="polite">
-
-                {% for option in product.card_options %}
-
-                    <div
-                        class="v33-option-panel"
-                        data-option-panel="{{ forloop.counter0 }}"
-                        {% if not forloop.first %}hidden{% endif %}
-                    >
-
-                        <span class="v33-sr-only">
-                            {{ option.color }}
-                        </span>
-
-                        {% if option.sizes %}
-
-                            <div class="v33-size-heading">
-                                Available sizes
-                            </div>
-
-                            <div class="v33-size-list">
-
-                                {% for size in option.sizes %}
-
-                                    <span class="v33-size">
-                                        {{ size }}
-                                    </span>
-
-                                {% endfor %}
-
-                            </div>
-
-                        {% endif %}
-
-                        {% if option.low_stock %}
-
-                            <div class="v33-stock v33-low">
-                                <i></i>
-                                Only {{ option.stock }} left
-                            </div>
-
-                        {% else %}
-
-                            <div class="v33-stock">
-                                <i></i>
-                                In stock
-                            </div>
-
-                        {% endif %}
-
-                        {% if option.shared_image and option.image %}
-
-                            <small class="v33-image-note">
-                                Representative image
-                            </small>
-
-                        {% endif %}
-
-                    </div>
-
-                {% endfor %}
-
-            </div>
-
-        {% else %}
-
-            <div class="v33-stock v33-unavailable">
-                <i></i>
-                Currently unavailable
-            </div>
-
-        {% endif %}
-
-        <div class="v33-bottom">
-
-            <span class="v33-price">
-                &#2547;{{ product.price|floatformat:2 }}
-            </span>
-
-            <a
-                class="v33-view-link"
-                href="{% url 'product_detail' product.id %}"
-            >
-                View item
-                <span aria-hidden="true">&#8594;</span>
-            </a>
-
-        </div>
+        <button type="submit" class="v34-submit">
+            Find pieces
+        </button>
 
     </div>
 
-</article>
+    <details
+        class="v34-more"
+        {% if selected_colour or selected_size or min_price or max_price or in_stock_only %}
+        open
+        {% endif %}
+    >
 
-                {% empty %}
-                    <p class="empty-message">
-                        No matching products found. Try another search or category.
-                    </p>
-                {% endfor %}
-            </div>
-        </section>
+        <summary>
+
+            <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                aria-hidden="true"
+            >
+                <path d="M3 6H8M12 6H21"></path>
+                <path d="M3 12H14M18 12H21"></path>
+                <path d="M3 18H6M10 18H21"></path>
+                <circle cx="10" cy="6" r="2"></circle>
+                <circle cx="16" cy="12" r="2"></circle>
+                <circle cx="8" cy="18" r="2"></circle>
+            </svg>
+
+            More filters
+
+            <span class="v34-plus" aria-hidden="true">+</span>
+
+        </summary>
+
+        <div class="v34-panel">
+
+            <label>
+
+                <span>Colour</span>
+
+                <select name="color">
+
+                    <option value="">All colours</option>
+
+                    {% for colour in filter_colours %}
+
+                        <option
+                            value="{{ colour }}"
+                            {% if selected_colour == colour %}selected{% endif %}
+                        >
+                            {{ colour }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </label>
+
+            <label>
+
+                <span>Size</span>
+
+                <select name="size">
+
+                    <option value="">All sizes</option>
+
+                    {% for size in filter_sizes %}
+
+                        <option
+                            value="{{ size }}"
+                            {% if selected_size == size %}selected{% endif %}
+                        >
+                            {{ size }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </label>
+
+            <label>
+
+                <span>Minimum price</span>
+
+                <input
+                    type="number"
+                    name="min_price"
+                    min="0"
+                    step="0.01"
+                    inputmode="decimal"
+                    placeholder="BDT 0"
+                    value="{{ min_price }}"
+                >
+
+            </label>
+
+            <label>
+
+                <span>Maximum price</span>
+
+                <input
+                    type="number"
+                    name="max_price"
+                    min="0"
+                    step="0.01"
+                    inputmode="decimal"
+                    placeholder="Any price"
+                    value="{{ max_price }}"
+                >
+
+            </label>
+
+            <label class="v34-stock-filter">
+
+                <input
+                    type="checkbox"
+                    name="in_stock"
+                    value="1"
+                    {% if in_stock_only %}checked{% endif %}
+                >
+
+                <span>In stock only</span>
+
+            </label>
+
+        </div>
+
+    </details>
+
+    <div
+        id="v34-message"
+        class="v34-message"
+        role="status"
+        aria-live="polite"
+    ></div>
+
+</form>
+
+
+            
+<div id="v34-results" aria-busy="false">
+    {% include "store/_collection_results.html" %}
+</div>
+</section>
     
 <section class="v3-stylist">
 
@@ -4259,6 +4660,7 @@ main {
         startTimer();
     }
 
+    window.vgbApplyCardColours = function() {
     const colours = {
 
         black: "#222222",
@@ -4309,6 +4711,10 @@ main {
             dot.style.display = "none";
         }
     });
+
+
+    };
+    window.vgbApplyCardColours();
 
 })();
 
@@ -4428,7 +4834,8 @@ main {
 
 <script id="vgb-product-card-interactions">
 
-(() => {
+window.vgbInitProductCards = function() {
+
 
     "use strict";
 
@@ -4437,6 +4844,13 @@ main {
     );
 
     cards.forEach(card => {
+
+        if (card.dataset.v33Ready === "true") {
+            return;
+        }
+
+        card.dataset.v33Ready = "true";
+
 
         const buttons = Array.from(
             card.querySelectorAll("[data-card-colour]")
@@ -4615,6 +5029,400 @@ main {
 
                 selectColour(buttons[nextIndex]);
 
+            });
+
+        });
+
+    });
+
+
+};
+window.vgbInitProductCards();
+
+
+</script>
+
+
+<script id="vgb-live-filtering">
+
+(() => {
+
+    "use strict";
+
+    const form = document.getElementById("v34-form");
+
+    const results = document.getElementById(
+        "v34-results"
+    );
+
+    const message = document.getElementById(
+        "v34-message"
+    );
+
+    const heading = document.getElementById(
+        "v34-heading"
+    );
+
+    if (
+        !form ||
+        !results ||
+        !window.fetch ||
+        !window.AbortController
+    ) {
+        return;
+    }
+
+    let timer;
+    let controller;
+    let requestNumber = 0;
+    let fallback = false;
+
+    function parameters() {
+
+        const params = new URLSearchParams(
+            new FormData(form)
+        );
+
+        for (const [key, value] of Array.from(params)) {
+
+            if (
+                !value.trim() ||
+                (key === "sort" && value === "default")
+            ) {
+                params.delete(key);
+            }
+        }
+
+        return params;
+    }
+
+    function setBusy(busy) {
+
+        results.setAttribute(
+            "aria-busy",
+            String(busy)
+        );
+
+    }
+
+    function cancelPending() {
+
+        window.clearTimeout(timer);
+
+        requestNumber += 1;
+
+        if (controller) {
+            controller.abort();
+        }
+
+        setBusy(false);
+
+    }
+
+    async function updateResults() {
+
+        cancelPending();
+
+        if (!form.reportValidity()) {
+            return;
+        }
+
+        const current = requestNumber;
+
+        const params = parameters();
+
+        const publicURL = new URL(
+            form.action,
+            window.location.href
+        );
+
+        publicURL.search = params.toString();
+
+        const requestURL = new URL(publicURL);
+
+        requestURL.hash = "";
+
+        requestURL.searchParams.set(
+            "_collection",
+            "1"
+        );
+
+        controller = new AbortController();
+
+        setBusy(true);
+
+        message.textContent = "Updating collection...";
+
+        try {
+
+            const response = await fetch(
+                requestURL,
+                {
+                    method:"GET",
+                    credentials:"same-origin",
+                    signal:controller.signal,
+                    headers:{
+                        "X-Requested-With":"XMLHttpRequest"
+                    }
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error("Request failed");
+            }
+
+            const content = await response.text();
+
+            if (current !== requestNumber) {
+                return;
+            }
+
+            const template = document.createElement(
+                "template"
+            );
+
+            template.innerHTML = content;
+
+            if (
+                !template.content.querySelector(
+                    ".v34-results-head"
+                ) ||
+                !template.content.querySelector(
+                    ".product-grid"
+                )
+            ) {
+                throw new Error("Unexpected response");
+            }
+
+            results.replaceChildren(
+                template.content.cloneNode(true)
+            );
+
+            if (window.vgbApplyCardColours) {
+                window.vgbApplyCardColours();
+            }
+
+            if (window.vgbInitProductCards) {
+                window.vgbInitProductCards();
+            }
+
+            window.history.replaceState(
+                null,
+                "",
+                publicURL.pathname +
+                publicURL.search +
+                "#products"
+            );
+
+            if (heading) {
+
+                heading.textContent =
+                    params.toString()
+                    ? "Your selection"
+                    : "Shop all pieces";
+
+            }
+
+            const count = results.querySelector(
+                ".v34-result-count"
+            );
+
+            message.textContent = "";
+
+            fallback = false;
+
+        } catch (error) {
+
+            if (
+                error.name === "AbortError" ||
+                current !== requestNumber
+            ) {
+                return;
+            }
+
+            fallback = true;
+
+            message.textContent =
+                "Live search is unavailable. Press Find pieces to reload the results.";
+
+        } finally {
+
+            if (current === requestNumber) {
+                setBusy(false);
+            }
+
+        }
+    }
+
+    function scheduleUpdate() {
+
+        cancelPending();
+
+        message.textContent = "";
+
+        timer = window.setTimeout(
+            updateResults,
+            380
+        );
+
+    }
+
+    form.addEventListener("submit", event => {
+
+        if (fallback) {
+            return;
+        }
+
+        event.preventDefault();
+
+        updateResults();
+
+    });
+
+    form.addEventListener("input", event => {
+
+        if (
+            event.target.type === "search" ||
+            event.target.type === "number"
+        ) {
+            scheduleUpdate();
+        }
+
+    });
+
+    form.addEventListener("change", event => {
+
+        if (
+            event.target.tagName === "SELECT" ||
+            event.target.type === "checkbox"
+        ) {
+            updateResults();
+        }
+
+    });
+
+    function clearAll() {
+
+        for (const field of form.elements) {
+
+            if (!field.name) {
+                continue;
+            }
+
+            if (field.type === "checkbox") {
+
+                field.checked = false;
+
+            } else if (field.name === "sort") {
+
+                field.value = "default";
+
+            } else {
+
+                field.value = "";
+
+            }
+
+        }
+
+        updateResults();
+
+    }
+
+    results.addEventListener("click", event => {
+
+        const clear = event.target.closest(
+            "[data-clear-filters]"
+        );
+
+        if (clear) {
+
+            event.preventDefault();
+
+            clearAll();
+
+            return;
+        }
+
+        const chip = event.target.closest(
+            "[data-remove-filter]"
+        );
+
+        if (!chip) {
+            return;
+        }
+
+        const name = chip.dataset.removeFilter;
+
+        const field = form.elements.namedItem(name);
+
+        if (!field) {
+            return;
+        }
+
+        if (field.type === "checkbox") {
+
+            field.checked = false;
+
+        } else if (name === "sort") {
+
+            field.value = "default";
+
+        } else {
+
+            field.value = "";
+
+        }
+
+        updateResults();
+
+    });
+
+    document.querySelectorAll(
+        ".v3-category-strip a"
+    ).forEach(link => {
+
+        link.addEventListener("click", event => {
+
+            if (
+                event.ctrlKey ||
+                event.metaKey ||
+                event.shiftKey ||
+                event.altKey
+            ) {
+                return;
+            }
+
+            event.preventDefault();
+
+            const target = new URL(
+                link.href,
+                window.location.href
+            );
+
+            const category = link.getAttribute("href") === "#products"
+                ? ""
+                : target.searchParams.get("category") || "";
+
+            if (!category) {
+
+                clearAll();
+
+            } else {
+
+                form.elements.namedItem("category").value =
+                    category;
+
+                updateResults();
+
+            }
+
+            document.getElementById(
+                "products"
+            ).scrollIntoView({
+                behavior:window.matchMedia(
+                    "(prefers-reduced-motion: reduce)"
+                ).matches ? "auto" : "smooth"
             });
 
         });

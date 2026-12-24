@@ -238,3 +238,239 @@ class CustomerProfile(models.Model):
 
         return self.name or self.user.username
 
+
+# =====================================================
+# PHASE 2.1 - PRODUCT VARIANT INVENTORY
+# =====================================================
+
+class ProductVariant(models.Model):
+
+    """
+    Maintains individual inventory for each
+    product size and colour combination.
+    """
+
+    product = models.ForeignKey(
+        Product,
+        on_delete=models.CASCADE,
+        related_name="variants",
+    )
+
+    sku = models.CharField(
+        max_length=100,
+        unique=True,
+        blank=True,
+        null=True,
+        verbose_name="SKU",
+        help_text="Unique stock keeping unit.",
+    )
+
+    size = models.CharField(
+        max_length=50,
+        help_text="Example: S, M, L, XL",
+    )
+
+    color = models.CharField(
+        max_length=100,
+        verbose_name="Colour",
+        help_text="Example: Red, Black, White",
+    )
+
+    stock = models.PositiveIntegerField(
+        default=0,
+        help_text="Available quantity for this variant.",
+    )
+
+    low_stock_threshold = models.PositiveIntegerField(
+        default=5,
+        help_text="Stock level at which an alert is triggered.",
+    )
+
+    is_active = models.BooleanField(
+        default=True,
+        help_text="Controls whether this variant can be sold.",
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+    )
+
+    updated_at = models.DateTimeField(
+        auto_now=True,
+    )
+
+    class Meta:
+
+        ordering = [
+            "product",
+            "color",
+            "size",
+        ]
+
+        verbose_name = "Product Variant"
+
+        verbose_name_plural = "Product Variants"
+
+        constraints = [
+
+            models.UniqueConstraint(
+                models.F("product"),
+                models.functions.Lower(
+                    models.functions.Trim("size")
+                ),
+                models.functions.Lower(
+                    models.functions.Trim("color")
+                ),
+                name="unique_product_size_color",
+            ),
+
+            models.CheckConstraint(
+                condition=models.Q(stock__gte=0),
+                name="variant_stock_non_negative",
+            ),
+
+            models.CheckConstraint(
+                condition=models.Q(
+                    low_stock_threshold__gte=0
+                ),
+                name="variant_threshold_non_negative",
+            ),
+
+        ]
+
+    def clean(self):
+
+        super().clean()
+
+        from django.core.exceptions import ValidationError
+
+        self.size = (self.size or "").strip().upper()
+
+        self.color = (self.color or "").strip()
+
+        self.sku = (
+            self.sku.strip().upper()
+            if self.sku and self.sku.strip()
+            else None
+        )
+
+        errors = {}
+
+        if not self.size:
+            errors["size"] = "Size is required."
+
+        if not self.color:
+            errors["color"] = "Colour is required."
+
+        if errors:
+            raise ValidationError(errors)
+
+    def generate_sku(self):
+
+        if not self.pk or not self.product_id:
+            raise ValueError(
+                "Product and variant IDs are required."
+            )
+
+        return (
+            f"VGB-{self.product_id:03d}-"
+            f"{self.pk:03d}"
+        )
+
+    def save(self, *args, **kwargs):
+
+        from django.db import router, transaction
+
+        database = (
+            kwargs.get("using")
+            or router.db_for_write(
+                type(self),
+                instance=self,
+            )
+        )
+
+        kwargs["using"] = database
+
+        with transaction.atomic(using=database):
+
+            if self._state.adding:
+
+                self.sku = None
+
+            else:
+
+                previous = (
+                    type(self)
+                    .objects
+                    .using(database)
+                    .select_for_update()
+                    .filter(pk=self.pk)
+                    .values("sku")
+                    .first()
+                )
+
+                if previous is not None:
+                    self.sku = previous["sku"]
+
+            self.full_clean()
+
+            super().save(*args, **kwargs)
+
+            if not self.sku:
+
+                generated_sku = self.generate_sku()
+
+                (
+                    type(self)
+                    .objects
+                    .using(database)
+                    .filter(pk=self.pk)
+                    .update(sku=generated_sku)
+                )
+
+                self.sku = generated_sku
+
+    @property
+    def is_out_of_stock(self):
+
+        return self.stock == 0
+
+    @property
+    def is_low_stock(self):
+
+        return (
+            self.is_active
+            and 0 < self.stock <= self.low_stock_threshold
+        )
+
+    @property
+    def is_available(self):
+
+        return (
+            self.is_active
+            and self.product.available
+            and self.stock > 0
+        )
+
+    @property
+    def stock_status(self):
+
+        if not self.is_active:
+            return "Inactive"
+
+        if self.stock == 0:
+            return "Out of stock"
+
+        if self.is_low_stock:
+            return "Low stock"
+
+        return "In stock"
+
+    def __str__(self):
+
+        return (
+            f"{self.product.name} - "
+            f"{self.size} / {self.color} "
+            f"({self.stock} pcs)"
+        )
+

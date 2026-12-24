@@ -1,0 +1,1023 @@
+
+<!-- VGB-PHASE-3-6-4-SELECTORS -->
+
+<style id="v364SelectorStyles">
+
+/* ============================================
+   VAGABOND'S - PHASE 3.6.4
+   COLOUR AND SIZE SELECTION
+   ============================================ */
+
+.v364-summary[hidden],
+.v364-alternatives[hidden] {
+    display:none !important;
+}
+
+.v36-main .information .option-group {
+    border:0;
+    min-inline-size:0;
+    width:100%;
+    margin:0 0 28px;
+    padding:0;
+}
+
+.v36-main .information .option-title {
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+    padding:0;
+    margin:0 0 15px;
+    color:#193e30;
+    font-size:15px;
+    font-weight:600;
+    line-height:1.5;
+}
+
+.v36-main .information .selected-name {
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    color:#647768;
+    font-size:13px;
+    font-weight:500;
+    line-height:1.4;
+}
+
+.v36-main .information .selected-name.v364-active {
+    color:#193e30;
+    font-weight:600;
+}
+
+.v36-main .information .selected-name.v364-active::before {
+    content:"";
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:#547b5e;
+}
+
+.v36-main .information .option-row {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:12px;
+}
+
+/* Photographic colour cards */
+
+.v36-main .information .colour-choice.has-photo {
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    justify-content:flex-start;
+    width:100px;
+    max-width:100%;
+    height:auto;
+    padding:5px;
+    gap:0;
+    border:1px solid #dce1d7;
+    border-radius:15px;
+    overflow:hidden;
+    background:#fffefa;
+    color:#304b3b;
+    box-shadow:0 3px 10px rgba(22,45,30,.025);
+    cursor:pointer;
+    transition:
+        border-color .25s ease,
+        background .25s ease,
+        box-shadow .25s ease,
+        transform .25s ease;
+}
+
+.v36-main .information .colour-choice.has-photo .thumbnail-frame {
+    position:relative;
+    width:100%;
+    aspect-ratio:4/5;
+    overflow:hidden;
+    border-radius:10px;
+    background:#ecebe3;
+}
+
+.v36-main .information .colour-choice.has-photo .variant-thumbnail {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
+    display:block;
+    transition:transform .5s ease;
+}
+
+.v36-main .information .thumbnail-name {
+    display:block;
+    padding:12px 4px 8px;
+    color:#334e3c;
+    font-family:inherit;
+    font-size:13px;
+    font-weight:500;
+    text-align:center;
+    overflow-wrap:anywhere;
+}
+
+.v36-main .information .colour-choice.has-photo.selected {
+    border-color:#193e30;
+    background:#f1f5ee;
+    box-shadow:
+        0 0 0 1.5px #193e30,
+        0 7px 18px rgba(25,62,48,.09);
+}
+
+.v36-main .information .colour-choice.selected .thumbnail-name {
+    color:#193e30;
+    font-weight:700;
+}
+
+.v36-main .information .thumbnail-check {
+    position:absolute;
+    top:7px;
+    right:7px;
+    z-index:3;
+    width:24px;
+    height:24px;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    background:#193e30;
+    color:#fff;
+    font-size:13px;
+    border:1px solid rgba(255,255,255,.8);
+    box-shadow:0 3px 10px rgba(15,45,30,.15);
+    opacity:0;
+    transform:scale(.6);
+    transition:
+        transform .25s ease,
+        opacity .25s ease;
+}
+
+.v36-main .information .colour-choice.selected .thumbnail-check {
+    transform:scale(1);
+    opacity:1;
+}
+
+.v36-main .information .colour-choice.has-photo:disabled {
+    opacity:.46;
+    cursor:not-allowed;
+    transform:none;
+    box-shadow:none;
+}
+
+.v36-main .information .colour-choice.has-photo:disabled
+.variant-thumbnail {
+    filter:grayscale(1);
+}
+
+.v36-main .information .colour-choice.has-photo:disabled
+.thumbnail-name {
+    text-decoration:line-through;
+}
+
+/* Standard colour swatches */
+
+.v36-main .information .colour-choice:not(.has-photo) {
+    position:relative;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    min-height:49px;
+    padding:10px 17px;
+    border:1px solid #dce1d7;
+    border-radius:12px;
+    background:#fffefa;
+    color:#334e3b;
+    font-family:inherit;
+    font-size:14px;
+    font-weight:500;
+    cursor:pointer;
+    max-width:100%;
+    overflow-wrap:anywhere;
+    transition:
+        background .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease;
+}
+
+.v36-main .information .colour-choice:not(.has-photo) .swatch {
+    width:20px;
+    height:20px;
+    border-radius:50%;
+    border:1px solid rgba(25,62,48,.2);
+    flex-shrink:0;
+    box-shadow:0 0 0 2px #fff;
+}
+
+.v36-main .information .colour-choice .swatch[hidden] {
+    display:none;
+}
+
+.v36-main .information .colour-choice:not(.has-photo).selected {
+    border-color:#193e30;
+    background:#eaf1e8;
+    box-shadow:inset 0 0 0 .5px #193e30;
+    color:#193e30;
+    font-weight:600;
+}
+
+.v36-main .information .colour-choice:not(.has-photo).selected::after {
+    content:"\2713";
+    font-size:13px;
+    color:#193e30;
+}
+
+.v36-main .information .colour-choice:not(.has-photo):disabled {
+    cursor:not-allowed;
+    opacity:.5;
+    text-decoration:line-through;
+}
+
+/* Size selection */
+
+.v36-main .information .size-choice {
+    position:relative;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-width:61px;
+    min-height:53px;
+    padding:12px 17px;
+    border:1px solid #dce1d7;
+    border-radius:12px;
+    background:#fffefa;
+    color:#263f30;
+    font-family:inherit;
+    font-size:15px;
+    font-weight:500;
+    line-height:1;
+    cursor:pointer;
+    box-shadow:0 3px 8px rgba(25,62,48,.025);
+    transition:
+        background .25s ease,
+        color .25s ease,
+        transform .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease;
+}
+
+.v36-main .information .size-choice.selected {
+    background:#193e30;
+    border-color:#193e30;
+    color:#fffefa;
+    font-weight:600;
+    box-shadow:0 7px 16px rgba(25,62,48,.15);
+}
+
+.v36-main .information .size-choice:disabled {
+    background:#f1f1eb;
+    border-color:#e4e5dd;
+    color:#929c92;
+    opacity:1;
+    text-decoration:line-through;
+    cursor:not-allowed;
+    transform:none;
+    box-shadow:none;
+}
+
+.v36-main .information .size-choice.v364-low:not(:disabled)::after {
+    content:"";
+    position:absolute;
+    top:6px;
+    right:6px;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:#c98b30;
+}
+
+.v36-main .information .size-choice.v364-low.selected::after {
+    background:#f0c981;
+}
+
+@media(hover:hover) and (pointer:fine) {
+
+    .v36-main .information .colour-choice.has-photo:hover:not(:disabled) {
+        transform:translateY(-4px);
+        border-color:#58775f;
+        box-shadow:0 10px 22px rgba(25,62,48,.11);
+    }
+
+    .v36-main .information .colour-choice.has-photo:hover:not(:disabled)
+    .variant-thumbnail {
+        transform:scale(1.065);
+    }
+
+    .v36-main .information .size-choice:hover:not(:disabled):not(.selected) {
+        transform:translateY(-3px);
+        border-color:#5b7a62;
+        background:#eef3ea;
+        box-shadow:0 7px 15px rgba(25,62,48,.07);
+    }
+
+    .v36-main .information .colour-choice:not(.has-photo):hover:not(:disabled) {
+        border-color:#5b7a62;
+        background:#eef3ea;
+    }
+
+}
+
+/* Alternative size assistance */
+
+.v364-alternatives {
+    margin:-7px 0 23px;
+    padding:14px 16px;
+    border-radius:13px;
+    background:#f5f3eb;
+    border:1px solid #e9e5d8;
+}
+
+.v364-alternative-row {
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:5px 7px;
+    font-size:13px;
+    line-height:1.7;
+    color:#687567;
+}
+
+.v364-alternative-row + .v364-alternative-row {
+    margin-top:9px;
+}
+
+.v364-alternative-row strong {
+    font-weight:600;
+    color:#314d39;
+}
+
+.v364-alternative-row button {
+    min-height:36px;
+    padding:4px 10px;
+    border:1px solid #d9dfd2;
+    border-radius:8px;
+    background:#fffefa;
+    color:#193e30;
+    font-family:inherit;
+    font-size:12px;
+    font-weight:600;
+    cursor:pointer;
+    transition:
+        background .2s ease,
+        border-color .2s ease;
+}
+
+.v364-alternative-row button:hover {
+    background:#e5ede1;
+    border-color:#6b876e;
+}
+
+/* Selection summary */
+
+.v364-summary {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    padding:16px 18px;
+    margin:0 0 18px;
+    border:1px solid #dae4d6;
+    border-radius:14px;
+    background:linear-gradient(
+        115deg,
+        #edf3e9,
+        #f4f5ed
+    );
+}
+
+.v364-summary-content {
+    min-width:0;
+}
+
+.v364-summary-label {
+    display:block;
+    color:#73816f;
+    font-size:10px;
+    line-height:1.4;
+    font-weight:600;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    margin-bottom:5px;
+}
+
+.v364-summary-value {
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:8px;
+    color:#193e30;
+    font-size:15px;
+    font-weight:600;
+    overflow-wrap:anywhere;
+}
+
+.v364-summary-value .v364-separator {
+    color:#9ba996;
+    font-weight:400;
+}
+
+.v364-reset {
+    flex-shrink:0;
+    min-height:40px;
+    padding:6px 10px;
+    border:0;
+    background:transparent;
+    font-family:inherit;
+    font-size:13px;
+    font-weight:500;
+    color:#526e56;
+    text-decoration:underline;
+    text-underline-offset:4px;
+    cursor:pointer;
+}
+
+.v364-reset:hover {
+    color:#193e30;
+}
+
+/* Accessibility */
+
+.v36-main .information .colour-choice:focus-visible,
+.v36-main .information .size-choice:focus-visible,
+.v364-reset:focus-visible,
+.v364-alternative-row button:focus-visible {
+    outline:2px solid #b18c55;
+    outline-offset:4px;
+}
+
+/* Mobile selectors */
+
+@media(max-width:600px) {
+
+    .v36-main .information .option-group {
+        margin-bottom:24px;
+    }
+
+    .v36-main .information .option-row {
+        gap:10px;
+    }
+
+    .v36-main .information .option-title {
+        margin-bottom:13px;
+        font-size:14px;
+    }
+
+    .v36-main .information .selected-name {
+        font-size:12px;
+    }
+
+    .v36-main .information .colour-choice.has-photo {
+        width:85px;
+        border-radius:13px;
+    }
+
+    .v36-main .information .thumbnail-name {
+        font-size:12px;
+        padding:10px 3px 6px;
+    }
+
+    .v36-main .information .thumbnail-check {
+        width:21px;
+        height:21px;
+        font-size:12px;
+    }
+
+    .v36-main .information .size-choice {
+        min-width:54px;
+        min-height:50px;
+        border-radius:11px;
+        padding:10px 14px;
+        font-size:14px;
+    }
+
+    .v36-main .information .colour-choice:not(.has-photo) {
+        min-height:48px;
+        padding:10px 14px;
+        font-size:13px;
+    }
+
+    .v364-summary {
+        padding:14px 15px;
+        gap:10px;
+    }
+
+    .v364-summary-value {
+        font-size:14px;
+    }
+
+    .v364-alternatives {
+        padding:12px 13px;
+    }
+
+    .v364-alternative-row {
+        font-size:12px;
+    }
+
+    .v364-alternative-row button {
+        min-height:42px;
+        padding:7px 11px;
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    .v36-main .option-group *,
+    .v364-summary *,
+    .v364-alternatives * {
+        animation:none !important;
+        transition:none !important;
+    }
+
+}
+
+</style>
+
+
+<script id="v364SelectorController">
+
+(() => {
+
+    "use strict";
+
+    const summary = document.getElementById(
+        "v364Summary"
+    );
+
+    const summaryValue = document.getElementById(
+        "v364SummaryValue"
+    );
+
+    const reset = document.getElementById(
+        "v364Reset"
+    );
+
+    const alternatives = document.getElementById(
+        "v364Alternatives"
+    );
+
+    if (
+        !summary ||
+        !summaryValue ||
+        !reset ||
+        !alternatives
+    ) {
+        return;
+    }
+
+    function renderSummary() {
+
+        summaryValue.replaceChildren();
+
+        const parts = [];
+
+        if (selectedColor) {
+
+            parts.push(selectedColor);
+
+        }
+
+        if (selectedSize) {
+
+            parts.push("Size " + selectedSize);
+
+        }
+
+        summary.hidden = parts.length === 0;
+
+        parts.forEach((part, index) => {
+
+            if (index > 0) {
+
+                const separator = document.createElement(
+                    "span"
+                );
+
+                separator.className = "v364-separator";
+
+                separator.textContent = "/";
+
+                separator.setAttribute(
+                    "aria-hidden",
+                    "true"
+                );
+
+                summaryValue.appendChild(separator);
+
+            }
+
+            const label = document.createElement(
+                "span"
+            );
+
+            label.textContent = part;
+
+            summaryValue.appendChild(label);
+
+        });
+
+        if (colorName) {
+
+            colorName.classList.toggle(
+                "v364-active",
+                Boolean(selectedColor)
+            );
+
+        }
+
+        if (sizeName) {
+
+            sizeName.classList.toggle(
+                "v364-active",
+                Boolean(selectedSize)
+            );
+
+        }
+
+    }
+
+    function updateSizeIndicators() {
+
+        sizeButtons.forEach(button => {
+
+            const size = button.dataset.size;
+
+            const matches = combinations.filter(
+                item =>
+                    item.size === size &&
+                    item.stock > 0 &&
+                    (
+                        !selectedColor ||
+                        item.color === selectedColor
+                    )
+            );
+
+            const low = Boolean(
+                inventory.has_variants &&
+                matches.length > 0 &&
+                matches.every(item =>
+
+                    Number(item.stock) <=
+                    Number(item.threshold || 0)
+
+                )
+            );
+
+            button.classList.toggle(
+                "v364-low",
+                low
+            );
+
+            if (button.disabled) {
+
+                button.title =
+                    size + " unavailable for this selection";
+
+                button.setAttribute(
+                    "aria-label",
+                    button.title
+                );
+
+            } else if (low) {
+
+                button.title =
+                    size + " - Low stock";
+
+                button.setAttribute(
+                    "aria-label",
+                    button.title
+                );
+
+            } else {
+
+                button.title =
+                    "Select size " + size;
+
+                button.setAttribute(
+                    "aria-label",
+                    button.title
+                );
+
+            }
+
+        });
+
+    }
+
+    function renderAlternatives() {
+
+        alternatives.replaceChildren();
+
+        alternatives.hidden = true;
+
+        if (
+            !selectedColor ||
+            !inventory.has_variants
+        ) {
+            return;
+        }
+
+        const unavailableSizes = sizeButtons.filter(
+            button => button.disabled
+        );
+
+        unavailableSizes.forEach(sizeButton => {
+
+            const targetSize = sizeButton.dataset.size;
+
+            const matchingColours = Array.from(
+
+                new Set(
+
+                    combinations
+                        .filter(item =>
+
+                            item.size === targetSize &&
+                            item.color !== selectedColor &&
+                            item.stock > 0
+
+                        )
+                        .map(item => item.color)
+
+                )
+
+            );
+
+            if (!matchingColours.length) {
+                return;
+            }
+
+            const row = document.createElement(
+                "div"
+            );
+
+            row.className = "v364-alternative-row";
+
+            const sizeLabel = document.createElement(
+                "strong"
+            );
+
+            sizeLabel.textContent = targetSize;
+
+            row.appendChild(sizeLabel);
+
+            row.appendChild(
+                document.createTextNode(
+                    " is available in "
+                )
+            );
+
+            matchingColours.forEach(colour => {
+
+                const choice = document.createElement(
+                    "button"
+                );
+
+                choice.type = "button";
+
+                choice.textContent = colour;
+
+                choice.setAttribute(
+                    "aria-label",
+                    "Select " + colour +
+                    ", size " + targetSize
+                );
+
+                choice.addEventListener("click", () => {
+
+                    const validCombination =
+                        combinations.some(item =>
+
+                            item.color === colour &&
+                            item.size === targetSize &&
+                            item.stock > 0
+
+                        );
+
+                    if (!validCombination) {
+                        return;
+                    }
+
+                    const matchingColour =
+                        colorButtons.find(button =>
+
+                            button.dataset.color === colour &&
+                            !button.disabled
+
+                        );
+
+                    if (!matchingColour) {
+                        return;
+                    }
+
+                    // Reuse existing colour validation.
+
+                    matchingColour.click();
+
+                    const matchingSize =
+                        sizeButtons.find(button =>
+
+                            button.dataset.size === targetSize &&
+                            !button.disabled
+
+                        );
+
+                    if (matchingSize) {
+
+                        matchingSize.click();
+
+                        matchingSize.focus({
+                            preventScroll:true
+                        });
+
+                    }
+
+                });
+
+                row.appendChild(choice);
+
+            });
+
+            alternatives.appendChild(row);
+
+        });
+
+        alternatives.hidden =
+            alternatives.children.length === 0;
+
+    }
+
+    function refreshSelectors() {
+
+        renderSummary();
+
+        updateSizeIndicators();
+
+        renderAlternatives();
+
+    }
+
+    reset.addEventListener("click", () => {
+
+        selectedColor = "";
+
+        selectedSize = "";
+
+        quantity = 1;
+
+        // Preserve automatic selection for products
+        // that only have one available colour.
+
+        const validColours = colorButtons.filter(
+            button =>
+
+                combinations.some(item =>
+
+                    item.color === button.dataset.color &&
+                    item.stock > 0
+
+                )
+
+        );
+
+        if (validColours.length === 1) {
+
+            selectedColor =
+                validColours[0].dataset.color;
+
+        }
+
+        try {
+
+            const url = new URL(
+                window.location.href
+            );
+
+            url.searchParams.delete("color");
+
+            if (selectedColor) {
+
+                url.searchParams.set(
+                    "color",
+                    selectedColor
+                );
+
+            }
+
+            window.history.replaceState(
+                window.history.state,
+                "",
+                url.pathname + url.search + url.hash
+            );
+
+        } catch (error) {
+
+            // Selection reset remains functional.
+
+        }
+
+        updatePage();
+
+        const firstAvailable =
+            colorButtons.find(
+                button => !button.disabled
+            ) ||
+            sizeButtons.find(
+                button => !button.disabled
+            );
+
+        if (firstAvailable) {
+
+            firstAvailable.focus({
+                preventScroll:true
+            });
+
+        }
+
+    });
+
+    function installKeyboardNavigation(buttons) {
+
+        buttons.forEach(button => {
+
+            button.addEventListener(
+                "keydown",
+                event => {
+
+                    if (
+                        event.key !== "ArrowRight" &&
+                        event.key !== "ArrowLeft" &&
+                        event.key !== "ArrowDown" &&
+                        event.key !== "ArrowUp"
+                    ) {
+                        return;
+                    }
+
+                    const enabled = buttons.filter(
+                        item => !item.disabled
+                    );
+
+                    const index = enabled.indexOf(
+                        button
+                    );
+
+                    if (
+                        !enabled.length ||
+                        index < 0
+                    ) {
+                        return;
+                    }
+
+                    event.preventDefault();
+
+                    const direction =
+                        event.key === "ArrowRight" ||
+                        event.key === "ArrowDown"
+                            ? 1
+                            : -1;
+
+                    const nextIndex = (
+                        index +
+                        direction +
+                        enabled.length
+                    ) % enabled.length;
+
+                    const nextButton = enabled[nextIndex];
+
+                    nextButton.focus();
+
+                    if (nextButton !== button) {
+                        nextButton.click();
+                    }
+
+                }
+            );
+
+        });
+
+    }
+
+    installKeyboardNavigation(colorButtons);
+
+    installKeyboardNavigation(sizeButtons);
+
+    document.addEventListener(
+        "vgb:selection-updated",
+        refreshSelectors
+    );
+
+    refreshSelectors();
+
+})();
+
+</script>

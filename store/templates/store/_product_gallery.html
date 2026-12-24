@@ -1,0 +1,1672 @@
+
+<!-- VGB-PHASE-3-6-3-GALLERY -->
+
+<dialog
+    id="v363Gallery"
+    class="v363-dialog"
+    aria-labelledby="v363Title"
+>
+
+    <div class="v363-shell">
+
+        <div class="v363-top">
+
+            <div class="v363-brand">
+
+                <strong>Vagabond's</strong>
+
+                <span>Product gallery</span>
+
+            </div>
+
+            <div class="v363-controls">
+
+                <span
+                    id="v363Counter"
+                    class="v363-counter"
+                >
+                    01 / 01
+                </span>
+
+                <button
+                    type="button"
+                    class="v363-circle"
+                    id="v363Zoom"
+                    aria-label="Zoom photograph"
+                    aria-pressed="false"
+                >
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        aria-hidden="true"
+                    >
+
+                        <circle
+                            cx="10"
+                            cy="10"
+                            r="7"
+                        ></circle>
+
+                        <path d="M15 15L21 21"></path>
+
+                        <path d="M7 10H13"></path>
+
+                        <path
+                            id="v363Plus"
+                            d="M10 7V13"
+                        ></path>
+
+                    </svg>
+
+                </button>
+
+                <button
+                    type="button"
+                    class="v363-circle"
+                    id="v363Close"
+                    aria-label="Close product gallery"
+                    autofocus
+                >
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        aria-hidden="true"
+                    >
+
+                        <path d="M5 5L19 19"></path>
+
+                        <path d="M19 5L5 19"></path>
+
+                    </svg>
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="v363-stage" id="v363Stage">
+
+            <button
+                type="button"
+                class="v363-arrow v363-previous"
+                id="v363Previous"
+                aria-label="Previous photograph"
+            >
+
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                >
+                    <path d="M15 5L8 12L15 19"></path>
+                </svg>
+
+            </button>
+
+            <div class="v363-viewport" id="v363Viewport">
+
+                <div
+                    class="v363-loading"
+                    id="v363Loading"
+                    role="status"
+                    hidden
+                >
+
+                    <div class="v363-spinner"></div>
+
+                    <span>Loading photograph...</span>
+
+                </div>
+
+                <div
+                    class="v363-fallback"
+                    id="v363Fallback"
+                    hidden
+                >
+
+                    <strong>V</strong>
+
+                    <span>
+                        Photograph unavailable
+                    </span>
+
+                </div>
+
+                <img
+                    id="v363Image"
+                    class="v363-image"
+                    alt=""
+                    draggable="false"
+                    hidden
+                >
+
+            </div>
+
+            <button
+                type="button"
+                class="v363-arrow v363-next"
+                id="v363Next"
+                aria-label="Next photograph"
+            >
+
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                >
+                    <path d="M9 5L16 12L9 19"></path>
+                </svg>
+
+            </button>
+
+        </div>
+
+        <div class="v363-bottom">
+
+            <div
+                class="v363-description"
+                aria-live="polite"
+            >
+
+                <h2 id="v363Title">
+                    {{ product.name }}
+                </h2>
+
+                <div class="v363-meta">
+
+                    <span id="v363Colour"></span>
+
+                    <span id="v363Availability"></span>
+
+                </div>
+
+            </div>
+
+            <div
+                class="v363-thumbnails"
+                id="v363Thumbnails"
+                aria-label="Choose photograph"
+            ></div>
+
+            <button
+                type="button"
+                class="v363-apply"
+                id="v363Apply"
+                hidden
+            >
+                Select colour
+            </button>
+
+        </div>
+
+    </div>
+
+</dialog>
+
+
+<style id="v363Styles">
+
+/* ============================================
+   VAGABOND'S - PHASE 3.6.3
+   PREMIUM PRODUCT GALLERY
+   ============================================ */
+
+.v363-open[hidden],
+.v363-preview-strip[hidden],
+.v363-dialog [hidden] {
+    display:none !important;
+}
+
+.v36-main .photo .v363-open {
+    position:absolute;
+    right:21px;
+    bottom:21px;
+    z-index:7;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    min-height:45px;
+    padding:0 17px;
+    border:1px solid rgba(255,255,255,.45);
+    border-radius:50px;
+    background:rgba(18,48,36,.83);
+    color:#fffdf8;
+    backdrop-filter:blur(15px);
+    font-family:inherit;
+    font-size:12px;
+    font-weight:600;
+    cursor:pointer;
+    box-shadow:0 6px 24px rgba(0,0,0,.12);
+    transition:
+        background .25s ease,
+        transform .25s ease;
+}
+
+.v36-main .photo .v363-open:hover {
+    background:#193e30;
+    transform:translateY(-3px);
+}
+
+.v363-open svg {
+    display:block;
+    width:18px;
+    height:18px;
+}
+
+/* Product page thumbnail strip */
+
+.v363-preview-strip {
+    display:flex;
+    align-items:center;
+    gap:11px;
+    padding:15px 2px 5px;
+    overflow-x:auto;
+    scrollbar-width:thin;
+    scrollbar-color:#cad4c7 transparent;
+}
+
+.v363-preview-strip .v363-thumb {
+    flex:0 0 76px;
+    width:76px;
+    height:94px;
+    padding:3px;
+    border:1px solid #dbdfd4;
+    border-radius:13px;
+    background:#fffefa;
+    overflow:hidden;
+    cursor:pointer;
+    transition:
+        border-color .25s ease,
+        box-shadow .25s ease,
+        transform .25s ease;
+}
+
+.v363-preview-strip .v363-thumb:hover {
+    transform:translateY(-2px);
+    border-color:#809887;
+}
+
+.v363-preview-strip .v363-thumb.is-active {
+    border-color:#193e30;
+    box-shadow:0 0 0 1px #193e30;
+}
+
+.v363-thumb img {
+    width:100%;
+    height:100%;
+    display:block;
+    border-radius:9px;
+    object-fit:cover;
+}
+
+.v363-thumb.v363-thumb-failed {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:Georgia,serif;
+    font-style:italic;
+    font-size:24px;
+    color:#8c9c8e;
+}
+
+/* Fullscreen dialog */
+
+.v363-dialog {
+    position:fixed;
+    inset:0;
+    width:100%;
+    max-width:none;
+    height:100vh;
+    height:100dvh;
+    max-height:none;
+    margin:0;
+    padding:0;
+    border:0;
+    border-radius:0;
+    background:#10271f;
+    color:#fffdf6;
+    overflow:hidden;
+    box-sizing:border-box;
+}
+
+.v363-dialog:not([open]) {
+    display:none;
+}
+
+.v363-dialog[open] {
+    display:block;
+    animation:v363Open .3s ease both;
+}
+
+.v363-dialog::backdrop {
+    background:rgba(8,20,15,.92);
+    backdrop-filter:blur(15px);
+}
+
+.v363-dialog *,
+.v363-dialog *::before,
+.v363-dialog *::after {
+    box-sizing:border-box;
+}
+
+.v363-shell {
+    height:100%;
+    width:100%;
+    display:grid;
+    grid-template-rows:auto minmax(0,1fr) auto;
+    background:
+        radial-gradient(
+            ellipse at 50% 40%,
+            #243f33,
+            #10271f 80%
+        );
+}
+
+.v363-top {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    padding:
+        max(20px,env(safe-area-inset-top))
+        clamp(20px,4vw,65px)
+        20px;
+    border-bottom:1px solid rgba(255,255,255,.09);
+}
+
+.v363-brand {
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.v363-brand strong {
+    font-family:Georgia,serif;
+    font-size:29px;
+    letter-spacing:-1.4px;
+    line-height:1;
+}
+
+.v363-brand span {
+    color:#d6c29e;
+    font-size:10px;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:2px;
+}
+
+.v363-controls {
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.v363-counter {
+    padding-right:12px;
+    color:#d8e1d6;
+    font-size:13px;
+    font-weight:500;
+    letter-spacing:2px;
+    white-space:nowrap;
+}
+
+.v363-dialog .v363-circle,
+.v363-dialog .v363-arrow {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    padding:0;
+    border:1px solid rgba(255,255,255,.2);
+    border-radius:50%;
+    background:rgba(255,255,255,.07);
+    color:#fffdf6;
+    cursor:pointer;
+    transition:
+        background .25s ease,
+        transform .25s ease;
+}
+
+.v363-circle {
+    width:46px;
+    height:46px;
+}
+
+.v363-circle svg {
+    width:21px;
+    height:21px;
+}
+
+.v363-dialog .v363-circle:hover,
+.v363-dialog .v363-arrow:hover {
+    background:rgba(255,255,255,.18);
+    transform:scale(1.06);
+}
+
+.v363-dialog .v363-circle:disabled {
+    opacity:.35;
+    cursor:default;
+    transform:none;
+}
+
+.v363-stage {
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:0;
+    width:100%;
+    padding:20px 95px;
+    overflow:hidden;
+}
+
+.v363-viewport {
+    width:100%;
+    height:100%;
+    min-height:0;
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    border-radius:12px;
+    touch-action:pan-y pinch-zoom;
+    user-select:none;
+}
+
+.v363-image {
+    width:100%;
+    height:100%;
+    display:block;
+    object-fit:contain;
+    cursor:zoom-in;
+    transform-origin:center;
+    transition:
+        transform .25s ease,
+        opacity .3s ease;
+    animation:v363Image .32s ease both;
+}
+
+.v363-viewport.is-zoomed {
+    touch-action:none;
+}
+
+.v363-viewport.is-zoomed .v363-image {
+    cursor:grab;
+    transform:scale(2);
+    transition:transform .25s ease;
+}
+
+.v363-viewport.is-dragging .v363-image {
+    cursor:grabbing;
+}
+
+.v363-arrow {
+    position:absolute;
+    top:50%;
+    z-index:5;
+    width:55px;
+    height:55px;
+    margin-top:-27px;
+    backdrop-filter:blur(12px);
+}
+
+.v363-arrow svg {
+    width:24px;
+    height:24px;
+}
+
+.v363-previous {
+    left:3.5%;
+}
+
+.v363-next {
+    right:3.5%;
+}
+
+/* Loading and error feedback */
+
+.v363-loading,
+.v363-fallback {
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:18px;
+    color:#d6ddcf;
+    font-size:13px;
+    letter-spacing:.4px;
+}
+
+.v363-spinner {
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    border:2px solid rgba(255,255,255,.17);
+    border-top-color:#e3c699;
+    animation:v363Spin .9s linear infinite;
+}
+
+.v363-fallback strong {
+    font-family:Georgia,serif;
+    font-size:105px;
+    font-style:italic;
+    font-weight:400;
+    color:#d4c29e;
+}
+
+/* Gallery footer */
+
+.v363-bottom {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:24px;
+    padding:
+        20px
+        clamp(20px,4vw,65px)
+        max(24px,env(safe-area-inset-bottom));
+    border-top:1px solid rgba(255,255,255,.10);
+    background:rgba(10,30,22,.42);
+}
+
+.v363-description {
+    min-width:0;
+    flex:1;
+}
+
+.v363-description h2 {
+    margin:0;
+    color:#fffdf8;
+    font-family:Georgia,serif;
+    font-size:25px;
+    font-weight:500;
+    letter-spacing:-.6px;
+    line-height:1.2;
+    overflow-wrap:anywhere;
+}
+
+.v363-meta {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:12px;
+    margin-top:8px;
+    color:#d9c49f;
+    font-size:13px;
+}
+
+#v363Availability {
+    color:#b8cbb9;
+    font-size:12px;
+}
+
+.v363-thumbnails {
+    display:flex;
+    justify-content:flex-start;
+    align-items:center;
+    gap:10px;
+    overflow-x:auto;
+    max-width:45%;
+    padding:5px;
+    scrollbar-width:thin;
+    scrollbar-color:#8b9d8e transparent;
+}
+
+.v363-thumbnails .v363-thumb {
+    flex:0 0 59px;
+    width:59px;
+    height:73px;
+    padding:3px;
+    border:1px solid rgba(255,255,255,.22);
+    border-radius:12px;
+    background:rgba(255,255,255,.06);
+    overflow:hidden;
+    cursor:pointer;
+    transition:
+        border-color .25s ease,
+        transform .25s ease;
+}
+
+.v363-thumbnails .v363-thumb:hover {
+    transform:translateY(-2px);
+}
+
+.v363-thumbnails .v363-thumb.is-active {
+    border-color:#e3c699;
+    box-shadow:0 0 0 1px #e3c699;
+}
+
+.v363-dialog .v363-apply {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    gap:10px;
+    min-height:49px;
+    padding:0 23px;
+    border:1px solid #f0e7d6;
+    border-radius:11px;
+    background:#fffdf6;
+    color:#193e30;
+    font-family:inherit;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+    transition:background .25s ease;
+}
+
+.v363-dialog .v363-apply:hover {
+    background:#e5d1aa;
+}
+
+.v363-dialog button:focus-visible,
+.v363-preview-strip button:focus-visible {
+    outline:2px solid #d3b77f;
+    outline-offset:4px;
+}
+
+html.v363-gallery-open,
+html.v363-gallery-open body {
+    overflow:hidden;
+}
+
+@keyframes v363Open {
+    from {
+        opacity:0;
+    }
+
+    to {
+        opacity:1;
+    }
+}
+
+@keyframes v363Image {
+    from {
+        opacity:.25;
+    }
+
+    to {
+        opacity:1;
+    }
+}
+
+@keyframes v363Spin {
+    to {
+        transform:rotate(360deg);
+    }
+}
+
+/* Mobile fullscreen layout */
+
+@media(max-width:760px) {
+
+    .v363-top {
+        padding:
+            max(14px,env(safe-area-inset-top))
+            15px
+            14px;
+        gap:10px;
+    }
+
+    .v363-brand strong {
+        font-size:23px;
+    }
+
+    .v363-brand span {
+        display:none;
+    }
+
+    .v363-controls {
+        gap:7px;
+    }
+
+    .v363-counter {
+        font-size:11px;
+        letter-spacing:1px;
+        padding-right:3px;
+    }
+
+    .v363-circle {
+        width:43px;
+        height:43px;
+    }
+
+    .v363-stage {
+        padding:10px 0;
+    }
+
+    .v363-viewport {
+        border-radius:0;
+    }
+
+    .v363-arrow {
+        width:43px;
+        height:43px;
+        margin-top:-21px;
+        background:rgba(15,39,29,.68) !important;
+    }
+
+    .v363-previous {
+        left:12px;
+    }
+
+    .v363-next {
+        right:12px;
+    }
+
+    .v363-bottom {
+        display:grid;
+        grid-template-columns:minmax(0,1fr) auto;
+        gap:14px;
+        padding:
+            15px
+            16px
+            max(18px,env(safe-area-inset-bottom));
+    }
+
+    .v363-description h2 {
+        font-size:20px;
+    }
+
+    .v363-meta {
+        margin-top:6px;
+        font-size:12px;
+        gap:8px;
+    }
+
+    .v363-thumbnails {
+        grid-column:1 / -1;
+        grid-row:2;
+        max-width:100%;
+        gap:9px;
+    }
+
+    .v363-thumbnails .v363-thumb {
+        width:50px;
+        height:62px;
+        flex-basis:50px;
+    }
+
+    .v363-dialog .v363-apply {
+        min-height:45px;
+        padding:0 14px;
+        font-size:12px;
+    }
+
+    .v363-preview-strip {
+        gap:9px;
+        padding-top:13px;
+    }
+
+    .v363-preview-strip .v363-thumb {
+        flex-basis:64px;
+        width:64px;
+        height:79px;
+    }
+
+    .v36-main .photo .v363-open {
+        bottom:14px;
+        right:14px;
+        min-height:43px;
+        padding:0 13px;
+        font-size:11px;
+    }
+
+}
+
+@media(max-height:500px) {
+
+    .v363-top {
+        padding-top:7px;
+        padding-bottom:7px;
+    }
+
+    .v363-bottom {
+        padding-top:8px;
+        padding-bottom:8px;
+    }
+
+    .v363-thumbnails {
+        display:none;
+    }
+
+    .v363-description h2 {
+        font-size:17px;
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    .v363-dialog,
+    .v363-dialog *,
+    .v363-preview-strip *,
+    .v363-open {
+        animation:none !important;
+        transition:none !important;
+    }
+
+}
+
+</style>
+
+
+<script id="v363GalleryController">
+
+(() => {
+
+    "use strict";
+
+    const get = id => document.getElementById(id);
+
+    const dialog = get("v363Gallery");
+
+    const openButton = get("v363Open");
+
+    const closeButton = get("v363Close");
+
+    const previous = get("v363Previous");
+
+    const next = get("v363Next");
+
+    const zoom = get("v363Zoom");
+
+    const plusIcon = get("v363Plus");
+
+    const image = get("v363Image");
+
+    const viewport = get("v363Viewport");
+
+    const loading = get("v363Loading");
+
+    const fallback = get("v363Fallback");
+
+    const counter = get("v363Counter");
+
+    const colourLabel = get("v363Colour");
+
+    const availability = get("v363Availability");
+
+    const apply = get("v363Apply");
+
+    const thumbnails = get("v363Thumbnails");
+
+    const previewStrip = get("v363PreviewStrip");
+
+    const productName = get("v363Title").textContent.trim();
+
+    if (
+        !dialog ||
+        !openButton ||
+        typeof dialog.showModal !== "function"
+    ) {
+
+        return;
+
+    }
+
+    const entries = [];
+
+    const seen = new Set();
+
+    function addEntry(url, colour, available) {
+
+        if (!url) {
+            return;
+        }
+
+        const key = JSON.stringify([
+            url,
+            colour.toLowerCase()
+        ]);
+
+        if (seen.has(key)) {
+            return;
+        }
+
+        seen.add(key);
+
+        entries.push({
+            url:url,
+            colour:colour,
+            available:available
+        });
+
+    }
+
+    // Available photographs grouped by colour.
+
+    if (inventory.has_variants) {
+
+        const availableColours = new Set(
+
+            combinations
+                .filter(item => item.stock > 0)
+                .map(item => item.color)
+
+        );
+
+        availableColours.forEach(colour => {
+
+            const matching = combinations.filter(
+                item =>
+                    item.color === colour &&
+                    item.image
+            );
+
+            matching.forEach(item => {
+
+                addEntry(
+                    item.image,
+                    colour,
+                    true
+                );
+
+            });
+
+        });
+
+    }
+
+    // Standard product photography or fallback.
+
+    if (entries.length === 0 && inventory.default_image) {
+
+        addEntry(
+            inventory.default_image,
+            "",
+            false
+        );
+
+    }
+
+    if (!entries.length) {
+
+        openButton.hidden = true;
+
+        previewStrip.hidden = true;
+
+        return;
+
+    }
+
+    openButton.hidden = false;
+
+    let currentIndex = 0;
+
+    let imageRequest = 0;
+
+    let zoomed = false;
+
+    let originX = 50;
+
+    let originY = 50;
+
+    let drag = null;
+
+    let lastFocus = null;
+
+    const modalButtons = [];
+
+    const previewButtons = [];
+
+    function createThumbnail(entry, index, modal) {
+
+        const button = document.createElement(
+            "button"
+        );
+
+        button.type = "button";
+
+        button.className = "v363-thumb";
+
+        const label = entry.colour || "Product";
+
+        button.setAttribute(
+            "aria-label",
+            "View " + label + " photograph " + (index + 1)
+        );
+
+        button.title = label;
+
+        const thumb = document.createElement("img");
+
+        thumb.alt = "";
+
+        thumb.loading = "lazy";
+
+        thumb.decoding = "async";
+
+        thumb.addEventListener("error", () => {
+
+            button.replaceChildren(
+                document.createTextNode("V")
+            );
+
+            button.classList.add(
+                "v363-thumb-failed"
+            );
+
+        });
+
+        thumb.src = entry.url;
+
+        button.appendChild(thumb);
+
+        button.addEventListener("click", () => {
+
+            if (modal) {
+
+                show(index);
+
+            } else {
+
+                openGallery(index);
+
+            }
+
+        });
+
+        return button;
+
+    }
+
+    entries.forEach((entry, index) => {
+
+        const modalButton = createThumbnail(
+            entry,
+            index,
+            true
+        );
+
+        const previewButton = createThumbnail(
+            entry,
+            index,
+            false
+        );
+
+        thumbnails.appendChild(modalButton);
+
+        previewStrip.appendChild(previewButton);
+
+        modalButtons.push(modalButton);
+
+        previewButtons.push(previewButton);
+
+    });
+
+    previewStrip.hidden = entries.length < 2;
+
+    thumbnails.hidden = entries.length < 2;
+
+    previous.hidden = entries.length < 2;
+
+    next.hidden = entries.length < 2;
+
+    function selectedIndex() {
+
+        const exact = combinations.find(
+            item =>
+                item.color === selectedColor &&
+                item.size === selectedSize &&
+                item.stock > 0 &&
+                item.image
+        );
+
+        if (exact) {
+
+            const index = entries.findIndex(
+                entry =>
+                    entry.colour === selectedColor &&
+                    entry.url === exact.image
+            );
+
+            if (index >= 0) {
+                return index;
+            }
+
+        }
+
+        const index = entries.findIndex(
+            entry =>
+                entry.colour === selectedColor
+        );
+
+        return index;
+
+    }
+
+    function synchronizePreview() {
+
+        const selected = selectedIndex();
+
+        previewButtons.forEach((button, index) => {
+
+            const active = index === selected;
+
+            button.classList.toggle(
+                "is-active",
+                active
+            );
+
+            button.setAttribute(
+                "aria-pressed",
+                String(active)
+            );
+
+        });
+
+        // Avoid opening another colour when
+        // the selected colour has no photograph.
+
+        openButton.hidden = Boolean(
+            inventory.has_variants &&
+            selectedColor &&
+            selected < 0 &&
+            !entries.some(entry => !entry.colour)
+        );
+
+    }
+
+    function setZoom(value) {
+
+        zoomed = Boolean(
+            value && !image.hidden
+        );
+
+        originX = 50;
+
+        originY = 50;
+
+        image.style.transformOrigin = "50% 50%";
+
+        viewport.classList.toggle(
+            "is-zoomed",
+            zoomed
+        );
+
+        viewport.classList.remove(
+            "is-dragging"
+        );
+
+        zoom.setAttribute(
+            "aria-pressed",
+            String(zoomed)
+        );
+
+        zoom.setAttribute(
+            "aria-label",
+            zoomed
+                ? "Reset photograph zoom"
+                : "Zoom photograph"
+        );
+
+        plusIcon.style.display = zoomed ? "none" : "";
+
+    }
+
+    function show(index) {
+
+        if (!entries.length) {
+            return;
+        }
+
+        currentIndex = (
+            index + entries.length
+        ) % entries.length;
+
+        const entry = entries[currentIndex];
+
+        const request = ++imageRequest;
+
+        setZoom(false);
+
+        drag = null;
+
+        image.hidden = true;
+
+        loading.hidden = false;
+
+        fallback.hidden = true;
+
+        zoom.disabled = true;
+
+        counter.textContent = (
+            String(currentIndex + 1).padStart(2, "0") +
+            " / " +
+            String(entries.length).padStart(2, "0")
+        );
+
+        colourLabel.textContent =
+            entry.colour || "Product photograph";
+
+        availability.textContent = entry.available
+            ? "In stock"
+            : "";
+
+        apply.hidden = !(
+            entry.available &&
+            entry.colour &&
+            entry.colour !== selectedColor
+        );
+
+        apply.textContent = entry.colour
+            ? "Select " + entry.colour
+            : "Select colour";
+
+        modalButtons.forEach((button, i) => {
+
+            button.classList.toggle(
+                "is-active",
+                i === currentIndex
+            );
+
+            button.setAttribute(
+                "aria-pressed",
+                String(i === currentIndex)
+            );
+
+        });
+
+        if (modalButtons[currentIndex]) {
+
+            modalButtons[currentIndex].scrollIntoView({
+                block:"nearest",
+                inline:"nearest",
+                behavior:"instant"
+            });
+
+        }
+
+        const pending = new Image();
+
+        pending.onload = () => {
+
+            if (
+                request !== imageRequest ||
+                !dialog.open
+            ) {
+                return;
+            }
+
+            image.alt = productName + (
+                entry.colour
+                    ? " - " + entry.colour
+                    : ""
+            );
+
+            image.src = entry.url;
+
+            image.hidden = false;
+
+            loading.hidden = true;
+
+            fallback.hidden = true;
+
+            zoom.disabled = false;
+
+        };
+
+        pending.onerror = () => {
+
+            if (
+                request !== imageRequest ||
+                !dialog.open
+            ) {
+                return;
+            }
+
+            image.hidden = true;
+
+            loading.hidden = true;
+
+            fallback.hidden = false;
+
+            zoom.disabled = true;
+
+        };
+
+        pending.src = entry.url;
+
+    }
+
+    function openGallery(index) {
+
+        if (dialog.open) {
+            return;
+        }
+
+        lastFocus = document.activeElement;
+
+        dialog.showModal();
+
+        document.documentElement.classList.add(
+            "v363-gallery-open"
+        );
+
+        show(index);
+
+        closeButton.focus();
+
+    }
+
+    function closeGallery() {
+
+        if (dialog.open) {
+            dialog.close();
+        }
+
+    }
+
+    openButton.addEventListener("click", () => {
+
+        const selected = selectedIndex();
+
+        openGallery(
+            selected >= 0
+                ? selected
+                : 0
+        );
+
+    });
+
+    closeButton.addEventListener(
+        "click",
+        closeGallery
+    );
+
+    dialog.addEventListener("close", () => {
+
+        imageRequest++;
+
+        drag = null;
+
+        setZoom(false);
+
+        document.documentElement.classList.remove(
+            "v363-gallery-open"
+        );
+
+        if (
+            lastFocus &&
+            document.contains(lastFocus)
+        ) {
+
+            lastFocus.focus({
+                preventScroll:true
+            });
+
+        }
+
+    });
+
+    previous.addEventListener("click", () => {
+
+        show(currentIndex - 1);
+
+    });
+
+    next.addEventListener("click", () => {
+
+        show(currentIndex + 1);
+
+    });
+
+    zoom.addEventListener("click", () => {
+
+        setZoom(!zoomed);
+
+    });
+
+    image.addEventListener("dblclick", event => {
+
+        event.preventDefault();
+
+        setZoom(!zoomed);
+
+    });
+
+    apply.addEventListener("click", () => {
+
+        const entry = entries[currentIndex];
+
+        if (!entry || !entry.available) {
+            return;
+        }
+
+        const matchingButton = colorButtons.find(
+
+            button =>
+                button.dataset.color === entry.colour &&
+                !button.disabled
+
+        );
+
+        if (!matchingButton) {
+            return;
+        }
+
+        closeGallery();
+
+        matchingButton.click();
+
+        synchronizePreview();
+
+    });
+
+    // Keyboard navigation.
+
+    dialog.addEventListener("keydown", event => {
+
+        if (event.key === "ArrowLeft") {
+
+            event.preventDefault();
+
+            show(currentIndex - 1);
+
+        } else if (event.key === "ArrowRight") {
+
+            event.preventDefault();
+
+            show(currentIndex + 1);
+
+        } else if (
+            event.key === "+" ||
+            event.key === "="
+        ) {
+
+            event.preventDefault();
+
+            setZoom(true);
+
+        } else if (
+            event.key === "-" ||
+            event.key === "0"
+        ) {
+
+            event.preventDefault();
+
+            setZoom(false);
+
+        }
+
+    });
+
+    // Swipe and zoomed image dragging.
+
+    viewport.addEventListener(
+        "pointerdown",
+        event => {
+
+            if (
+                !event.isPrimary ||
+                event.button !== 0 ||
+                image.hidden
+            ) {
+                return;
+            }
+
+            drag = {
+                id:event.pointerId,
+                x:event.clientX,
+                y:event.clientY,
+                originX:originX,
+                originY:originY
+            };
+
+            if (zoomed) {
+
+                viewport.setPointerCapture(
+                    event.pointerId
+                );
+
+                viewport.classList.add(
+                    "is-dragging"
+                );
+
+            }
+
+        }
+    );
+
+    viewport.addEventListener(
+        "pointermove",
+        event => {
+
+            if (
+                !drag ||
+                event.pointerId !== drag.id ||
+                !zoomed
+            ) {
+                return;
+            }
+
+            const dx = event.clientX - drag.x;
+
+            const dy = event.clientY - drag.y;
+
+            originX = Math.max(
+                0,
+                Math.min(
+                    100,
+                    drag.originX -
+                    dx / Math.max(1, viewport.clientWidth) * 100
+                )
+            );
+
+            originY = Math.max(
+                0,
+                Math.min(
+                    100,
+                    drag.originY -
+                    dy / Math.max(1, viewport.clientHeight) * 100
+                )
+            );
+
+            image.style.transformOrigin =
+                originX + "% " + originY + "%";
+
+        }
+    );
+
+    function finishPointer(event) {
+
+        if (
+            !drag ||
+            event.pointerId !== drag.id
+        ) {
+            return;
+        }
+
+        const dx = event.clientX - drag.x;
+
+        const dy = event.clientY - drag.y;
+
+        if (
+            !zoomed &&
+            entries.length > 1 &&
+            Math.abs(dx) > 55 &&
+            Math.abs(dx) > Math.abs(dy) * 1.35
+        ) {
+
+            show(
+                currentIndex + (dx < 0 ? 1 : -1)
+            );
+
+        }
+
+        drag = null;
+
+        viewport.classList.remove(
+            "is-dragging"
+        );
+
+    }
+
+    viewport.addEventListener(
+        "pointerup",
+        finishPointer
+    );
+
+    viewport.addEventListener(
+        "pointercancel",
+        () => {
+
+            drag = null;
+
+            viewport.classList.remove(
+                "is-dragging"
+            );
+
+        }
+    );
+
+    colorButtons.forEach(button => {
+
+        button.addEventListener(
+            "click",
+            synchronizePreview
+        );
+
+    });
+
+    sizeButtons.forEach(button => {
+
+        button.addEventListener(
+            "click",
+            synchronizePreview
+        );
+
+    });
+
+    document.addEventListener(
+        "vgb:selection-updated",
+        synchronizePreview
+    );
+
+    synchronizePreview();
+
+})();
+
+</script>

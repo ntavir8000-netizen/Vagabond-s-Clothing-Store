@@ -2015,7 +2015,42 @@ body.v36-product-page {
 
         <section class="gallery">
 
-            <div class="photo" id="photo">
+            
+<div class="photo" id="photo">
+
+    <!-- VGB-PHASE-3-6-3 -->
+
+    <button
+        type="button"
+        id="v363Open"
+        class="v363-open"
+        aria-label="Open fullscreen product gallery"
+        aria-haspopup="dialog"
+        aria-controls="v363Gallery"
+        hidden
+    >
+
+        <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+        >
+
+            <path d="M8 3H3V8"></path>
+            <path d="M16 3H21V8"></path>
+            <path d="M3 16V21H8"></path>
+            <path d="M21 16V21H16"></path>
+
+        </svg>
+
+        <span>Full view</span>
+
+    </button>
+
 
                 <span class="category-tag">
                     {{ product.get_category_display }}
@@ -2072,7 +2107,16 @@ body.v36-product-page {
                  hidden>
             </div>
 
-            <div class="gallery-caption">
+            
+<div
+    class="v363-preview-strip"
+    id="v363PreviewStrip"
+    aria-label="Product photographs"
+    hidden
+></div>
+
+<div class="gallery-caption">
+
                 <span>VAGABOND'S COLLECTION</span>
 
                 <span id="zoomHint">
@@ -2178,7 +2222,7 @@ body.v36-product-page {
 
                 {% if colors %}
 
-                    <fieldset class="option-group">
+                    <fieldset class="option-group v364-colour-group">
 
                         <legend class="option-title">
 
@@ -2216,7 +2260,7 @@ body.v36-product-page {
 
                 {% if sizes %}
 
-                    <fieldset class="option-group">
+                    <fieldset class="option-group v364-size-group">
 
                         <legend class="option-title">
 
@@ -2249,6 +2293,47 @@ body.v36-product-page {
                     </fieldset>
 
                 {% endif %}
+
+                
+                <!-- VGB-PHASE-3-6-4 -->
+
+                <div
+                    class="v364-alternatives"
+                    id="v364Alternatives"
+                    aria-live="polite"
+                    hidden
+                ></div>
+
+                <div
+                    class="v364-summary"
+                    id="v364Summary"
+                    hidden
+                >
+
+                    <div class="v364-summary-content">
+
+                        <span class="v364-summary-label">
+                            Your selection
+                        </span>
+
+                        <div
+                            class="v364-summary-value"
+                            id="v364SummaryValue"
+                            aria-live="polite"
+                            aria-atomic="true"
+                        ></div>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        class="v364-reset"
+                        id="v364Reset"
+                    >
+                        Reset
+                    </button>
+
+                </div>
 
                 <div class="stock-box pending"
                      id="stockBox"
@@ -2902,6 +2987,12 @@ function updatePage() {
 
     updateQuantity();
 
+    // Notify visual components after inventory validation.
+
+    document.dispatchEvent(
+        new CustomEvent("vgb:selection-updated")
+    );
+
 }
 
 colorButtons.forEach(button => {
@@ -3297,6 +3388,14 @@ installColourThumbnails();
 
 </script>
 
+
+{% include "store/_product_gallery.html" %}
+
+
+{% include "store/_product_selectors.html" %}
+
 </body>
+
+
 
 </html>

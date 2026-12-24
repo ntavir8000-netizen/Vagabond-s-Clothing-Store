@@ -813,8 +813,14 @@ class OrderItemInline(admin.TabularInline):
         return False
 
 
+from .cancellation import OrderCancellationForm
+
+
 @admin.register(Order)
 class OrderAdmin(admin.ModelAdmin):
+
+    form = OrderCancellationForm
+
     list_display = (
         "id",
         "customer_name",
@@ -825,7 +831,12 @@ class OrderAdmin(admin.ModelAdmin):
         "created_at",
     )
 
-    list_filter = ("status", "delivery_area", "created_at")
+    list_filter = (
+        "status",
+        "delivery_area",
+        "cancellation_reason",
+        "created_at",
+    )
     search_fields = ("customer_name", "phone")
     inlines = [OrderItemInline]
 
@@ -833,6 +844,8 @@ class OrderAdmin(admin.ModelAdmin):
         "transaction_id",
         "sslcommerz_val_id",
         "created_at",
+        "cancelled_at",
+        "cancelled_by",
     )
 
     def get_readonly_fields(self, request, obj=None):
@@ -842,7 +855,12 @@ class OrderAdmin(admin.ModelAdmin):
             fields.append("payment_method")
 
             if obj.status == "cancelled":
-                fields.extend(["status", "payment_status"])
+                fields.extend([
+                    "status",
+                    "payment_status",
+                    "cancellation_reason",
+                    "cancellation_note",
+                ])
             elif obj.payment_method == "sslcommerz":
                 fields.append("payment_status")
 
@@ -894,10 +912,42 @@ class OrderAdmin(admin.ModelAdmin):
                 obj.status = "cancelled"
                 obj.payment_status = saved_order.payment_status
 
+                obj.cancellation_reason = (
+                    saved_order.cancellation_reason
+                )
+
+                obj.cancellation_note = (
+                    saved_order.cancellation_note
+                )
+
+                obj.cancelled_at = saved_order.cancelled_at
+
+                obj.cancelled_by = saved_order.cancelled_by
+
             cancelling = (
                 saved_order.status != "cancelled"
                 and obj.status == "cancelled"
             )
+
+            if cancelling:
+
+                from django.utils import timezone
+
+                if not obj.cancellation_reason:
+
+                    obj.cancellation_reason = "other"
+
+                    obj.cancellation_note = (
+                        "Administrative cancellation "
+                        "through an internal operation."
+                    )
+
+                obj.cancelled_at = timezone.now()
+
+                obj.cancelled_by = (
+                    request.user.get_username()
+                )
+
 
             if (
                 obj.status == "cancelled"
@@ -919,4 +969,401 @@ class OrderAdmin(admin.ModelAdmin):
                 restore_order_inventory(
                     obj,
                     using=database,
+                    reason=(
+                        obj.get_cancellation_reason_display()
+                        or "Administrative cancellation"
+                    ),
+                    actor=request.user.get_username(),
                 )
+
+
+# ====================================================
+# PHASE 2.9.1 - INVENTORY RESTORATION HISTORY
+# ====================================================
+
+from .models import Restock
+
+
+class RestorationStatusFilter(
+    admin.SimpleListFilter
+):
+
+    title = "Restoration status"
+
+    parameter_name = "restoration_status"
+
+    def lookups(self, request, model_admin):
+
+        return (
+            ("completed", "Restored"),
+            ("pending", "Requires review"),
+        )
+
+    def queryset(self, request, queryset):
+
+        if self.value() == "completed":
+
+            return queryset.filter(
+                completed__isnull=False
+            )
+
+        if self.value() == "pending":
+
+            return queryset.filter(
+                completed__isnull=True
+            )
+
+        return queryset
+
+
+from .reconciliation import ReconciliationForm
+
+
+@admin.register(Restock)
+class RestockAdmin(admin.ModelAdmin):
+
+    form = ReconciliationForm
+
+
+    list_display = (
+        "order_number",
+        "product_name",
+        "variant_details",
+        "restored_sku",
+        "quantity",
+        "restoration_status",
+        "actor",
+        "created",
+    )
+
+    list_filter = (
+        RestorationStatusFilter,
+        "created",
+        "completed",
+    )
+
+    search_fields = (
+        "item__product_name",
+        "item__variant_sku",
+        "sku",
+        "actor",
+        "reason",
+    )
+
+    list_per_page = 25
+
+    ordering = ("-created",)
+
+    readonly_fields = (
+        "item",
+        "order_number",
+        "product_name",
+        "variant_details",
+        "original_sku",
+        "restored_sku",
+        "quantity",
+        "restoration_status",
+        "reason",
+        "issue",
+        "actor",
+        "note",
+        "created",
+        "completed",
+    )
+
+    fieldsets = (
+        (
+            "Original Order Information",
+            {
+                "fields": (
+                    "order_number",
+                    "item",
+                    "product_name",
+                    "variant_details",
+                    "original_sku",
+                    "quantity",
+                ),
+            },
+        ),
+        (
+            "Inventory Restoration",
+            {
+                "fields": (
+                    "restoration_status",
+                    "restored_sku",
+                    "reason",
+                    "issue",
+                    "actor",
+                    "note",
+                    "created",
+                    "completed",
+                ),
+            },
+        ),
+    )
+
+    def get_queryset(self, request):
+
+        return (
+            super()
+            .get_queryset(request)
+            .select_related(
+                "item",
+                "item__order",
+                "item__product",
+            )
+        )
+
+    def has_add_permission(self, request):
+
+        return False
+
+    def has_delete_permission(
+        self,
+        request,
+        obj=None,
+    ):
+
+        return False
+
+    def has_change_permission(
+        self,
+        request,
+        obj=None,
+    ):
+
+        if obj is not None and obj.completed:
+            return False
+
+        return (
+            request.user.is_active
+            and request.user.is_staff
+            and request.user.has_perm(
+                "store.change_restock"
+            )
+            and request.user.has_perm(
+                "store.change_productvariant"
+            )
+            and request.user.has_perm(
+                "store.change_product"
+            )
+        )
+
+    @admin.display(
+        description="Order",
+        ordering="item__order_id",
+    )
+    def order_number(self, obj):
+
+        return f"#{obj.item.order_id}"
+
+    @admin.display(
+        description="Product",
+        ordering="item__product_name",
+    )
+    def product_name(self, obj):
+
+        return obj.item.product_name
+
+    @admin.display(description="Variant")
+    def variant_details(self, obj):
+
+        values = [
+            value
+            for value in (
+                obj.item.size,
+                obj.item.color,
+            )
+            if value
+        ]
+
+        return (
+            " / ".join(values)
+            if values
+            else "Standard"
+        )
+
+    @admin.display(description="Original SKU")
+    def original_sku(self, obj):
+
+        return (
+            obj.item.variant_sku
+            or "Not recorded"
+        )
+
+    @admin.display(description="Restored SKU")
+    def restored_sku(self, obj):
+
+        return obj.sku or "-"
+
+    @admin.display(description="Quantity")
+    def quantity(self, obj):
+
+        return format_html(
+            '<strong>{}</strong> pcs',
+            obj.item.quantity,
+        )
+
+    @admin.display(
+        description="Status",
+        ordering="completed",
+    )
+    def restoration_status(self, obj):
+
+        if obj.completed:
+
+            return format_html(
+                '<span style="'
+                'background:#e1f2e5;'
+                'color:#20613a;'
+                'padding:7px 12px;'
+                'border-radius:20px;'
+                'font-size:12px;'
+                'font-weight:600;'
+                'white-space:nowrap;'
+                '">{}</span>',
+                "Restored",
+            )
+
+        return format_html(
+            '<span style="'
+            'background:#fff0d8;'
+            'color:#985510;'
+            'padding:7px 12px;'
+            'border-radius:20px;'
+            'font-size:12px;'
+            'font-weight:600;'
+            'white-space:nowrap;'
+            '">{}</span>',
+            "Requires review",
+        )
+
+
+    def get_fieldsets(self, request, obj=None):
+
+        original = super().get_fieldsets(
+            request,
+            obj,
+        )
+
+        if (
+            obj
+            and obj.completed is None
+            and self.has_change_permission(request, obj)
+        ):
+
+            return original + (
+
+                (
+                    "Manual Inventory Reconciliation",
+                    {
+                        "description": (
+                            "Review the original order "
+                            "before confirming restoration. "
+                            "The original purchased quantity "
+                            "will be credited automatically."
+                        ),
+                        "fields": (
+                            "target_variant",
+                            "explanation",
+                            "confirmation",
+                        ),
+                    },
+                ),
+
+            )
+
+        return original
+
+    def save_model(
+        self,
+        request,
+        obj,
+        form,
+        change,
+    ):
+
+        from django.core.exceptions import PermissionDenied
+
+        from .stock_transactions import (
+            resolve_restock,
+        )
+
+        if (
+            not change
+            or not self.has_change_permission(
+                request,
+                obj,
+            )
+        ):
+
+            raise PermissionDenied
+
+        target = form.cleaned_data[
+            "target_variant"
+        ]
+
+        explanation = form.cleaned_data[
+            "explanation"
+        ]
+
+        database = router.db_for_write(
+            self.model,
+            instance=obj,
+        )
+
+        resolve_restock(
+            entry_id=obj.pk,
+            variant_id=target.pk,
+            actor=request.user.get_username(),
+            explanation=explanation,
+            using=database,
+        )
+
+        obj.refresh_from_db(using=database)
+
+        self.message_user(
+            request,
+            (
+                f"Successfully restored "
+                f"{obj.item.quantity} pieces "
+                f"to {obj.sku}."
+            ),
+        )
+
+    def changeform_view(
+        self,
+        request,
+        object_id=None,
+        form_url="",
+        extra_context=None,
+    ):
+
+        from django.contrib import messages
+        from django.shortcuts import redirect
+
+        from .stock_transactions import (
+            InventoryUnavailable,
+        )
+
+        try:
+
+            return super().changeform_view(
+                request,
+                object_id,
+                form_url,
+                extra_context,
+            )
+
+        except InventoryUnavailable as exc:
+
+            self.message_user(
+                request,
+                str(exc),
+                level=messages.ERROR,
+            )
+
+            return redirect(
+                "admin:store_restock_changelist"
+            )
+

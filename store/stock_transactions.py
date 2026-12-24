@@ -221,155 +221,279 @@ def reserve_order_inventory(order, cart):
         )
 
 
-def restore_order_inventory(order, using="default"):
+from django.utils import timezone
 
-    """
-    Caller must hold the order row lock and verify
-    that this is the first cancellation transition.
-    """
+from .models import Restock
 
-    database = transaction.get_connection(using)
 
-    if not database.in_atomic_block:
+def credit(entry, using, chosen=None):
 
-        raise RuntimeError(
-            "Inventory restoration requires a transaction."
-        )
+    line = entry.item
 
-    items = list(
-        OrderItem.objects
+    product = (
+        Product.objects
         .using(using)
-        .filter(order_id=order.pk)
-        .order_by("product_id", "variant_id", "pk")
+        .select_for_update()
+        .filter(pk=line.product_id)
+        .first()
     )
 
-    product_ids = sorted({
-        item.product_id
-        for item in items
-        if item.product_id is not None
-    })
+    if not product:
 
-    products = {
-        product.pk: product
-        for product in (
+        return "Original product is missing."
+
+    variants = list(
+        ProductVariant.objects
+        .using(using)
+        .select_for_update()
+        .filter(product=product)
+        .order_by("pk")
+    )
+
+    if (
+        not variants
+        and not line.variant_id
+        and not line.variant_sku
+        and chosen is None
+    ):
+
+        increase = True
+
+    else:
+
+        selected_variant = next(
+            (
+                variant
+                for variant in variants
+                if variant.pk == (
+                    chosen or line.variant_id
+                )
+            ),
+            None,
+        )
+
+        if (
+            not selected_variant
+            or not selected_variant.sku
+        ):
+
+            return (
+                "The original variant cannot be "
+                "confirmed. Manual review required."
+            )
+
+        if not chosen and (
+
+            selected_variant.sku != line.variant_sku
+
+            or selected_variant.size != line.size
+
+            or selected_variant.color != line.color
+
+        ):
+
+            return (
+                "The original SKU, size or colour "
+                "has changed. Manual review required."
+            )
+
+        (
+            ProductVariant.objects
+            .using(using)
+            .filter(pk=selected_variant.pk)
+            .update(
+                stock=F("stock") + line.quantity
+            )
+        )
+
+        entry.sku = selected_variant.sku
+
+        increase = selected_variant.is_active
+
+    if increase:
+
+        (
+            Product.objects
+            .using(using)
+            .filter(pk=product.pk)
+            .update(
+                stock=F("stock") + line.quantity
+            )
+        )
+
+    entry.completed = timezone.now()
+
+    return ""
+
+
+def restore_order_inventory(
+    order,
+    using="default",
+    reason="Online payment failed or cancelled",
+    actor="Payment handler",
+):
+
+    with transaction.atomic(using=using):
+
+        items = (
+            OrderItem.objects
+            .using(using)
+            .select_for_update()
+            .filter(order=order)
+            .order_by("product_id", "pk")
+        )
+
+        for line in items:
+
+            entry, created = (
+                Restock.objects
+                .using(using)
+                .get_or_create(
+                    item=line,
+                    defaults={
+                        "reason": reason,
+                        "actor": actor,
+                    },
+                )
+            )
+
+            if not created:
+                continue
+
+            entry.issue = credit(
+                entry,
+                using,
+            )
+
+            entry.save(using=using)
+
+
+# ===================================================
+# PHASE 2.9.2 - MANUAL RECONCILIATION
+# ===================================================
+
+def resolve_restock(
+    entry_id,
+    variant_id,
+    actor,
+    explanation,
+    using="default",
+):
+
+    explanation = explanation.strip()
+
+    if len(explanation) < 10:
+
+        raise InventoryUnavailable(
+            "Please provide a meaningful explanation "
+            "of at least 10 characters."
+        )
+
+    with transaction.atomic(using=using):
+
+        entry = (
+            Restock.objects
+            .using(using)
+            .select_for_update()
+            .get(pk=entry_id)
+        )
+
+        if entry.completed is not None:
+
+            raise InventoryUnavailable(
+                "This restoration has already been completed."
+            )
+
+        line = (
+            OrderItem.objects
+            .using(using)
+            .select_for_update()
+            .select_related("order")
+            .get(pk=entry.item_id)
+        )
+
+        if line.order.status != "cancelled":
+
+            raise InventoryUnavailable(
+                "Only cancelled orders can be reconciled."
+            )
+
+        if not line.product_id:
+
+            raise InventoryUnavailable(
+                "The original product no longer exists."
+            )
+
+        product = (
             Product.objects
             .using(using)
             .select_for_update()
-            .filter(pk__in=product_ids)
-            .order_by("pk")
+            .get(pk=line.product_id)
         )
-    }
 
-    variants = {
-        variant.pk: variant
-        for variant in (
+        variant = (
             ProductVariant.objects
             .using(using)
             .select_for_update()
-            .filter(product_id__in=product_ids)
-            .order_by("product_id", "pk")
+            .filter(
+                pk=variant_id,
+                product_id=product.pk,
+            )
+            .first()
         )
-    }
 
-    variant_products = {
-        variant.product_id
-        for variant in variants.values()
-    }
+        if variant is None:
 
-    for item in items:
-
-        if item.product_id is None:
-            continue
-
-        product = products.get(item.product_id)
-
-        if product is None:
-            continue
-
-        if item.variant_id:
-
-            variant = variants.get(item.variant_id)
-
-            if (
-                variant is None
-                or variant.product_id != product.pk
-            ):
-
-                raise InventoryUnavailable(
-                    "Order variant relationship is invalid."
-                )
-
-            (
-                ProductVariant.objects
-                .using(using)
-                .filter(pk=variant.pk)
-                .update(
-                    stock=F("stock") + item.quantity
-                )
+            raise InventoryUnavailable(
+                "The selected variant does not belong "
+                "to the original product."
             )
 
-            if variant.is_active:
+        if not variant.sku:
 
-                (
-                    Product.objects
-                    .using(using)
-                    .filter(pk=product.pk)
-                    .update(
-                        stock=F("stock") + item.quantity
-                    )
-                )
-
-        elif product.pk not in variant_products:
-
-            (
-                Product.objects
-                .using(using)
-                .filter(pk=product.pk)
-                .update(
-                    stock=F("stock") + item.quantity
-                )
+            raise InventoryUnavailable(
+                "The selected variant has no valid SKU."
             )
 
-        else:
+        if line.quantity <= 0:
 
-            # Historical order created before variant
-            # recording. Avoid guessing the wrong SKU.
-
-            matching = [
-                variant
-                for variant in variants.values()
-                if variant.product_id == product.pk
-                and variant.size.casefold()
-                == item.size.strip().casefold()
-                and variant.color.casefold()
-                == item.color.strip().casefold()
-            ]
-
-            if len(matching) != 1:
-
-                raise InventoryUnavailable(
-                    "Historical order has no unique matching "
-                    "variant. Manual reconciliation required."
-                )
-
-            variant = matching[0]
-
-            (
-                ProductVariant.objects
-                .using(using)
-                .filter(pk=variant.pk)
-                .update(
-                    stock=F("stock") + item.quantity
-                )
+            raise InventoryUnavailable(
+                "The original order quantity is invalid."
             )
 
-            if variant.is_active:
+        entry.item = line
 
-                (
-                    Product.objects
-                    .using(using)
-                    .filter(pk=product.pk)
-                    .update(
-                        stock=F("stock") + item.quantity
-                    )
-                )
+        original_issue = entry.issue
+
+        problem = credit(
+            entry,
+            using,
+            chosen=variant.pk,
+        )
+
+        if problem:
+
+            raise InventoryUnavailable(problem)
+
+        entry.note = (
+            f"Resolved by: {actor}\n"
+            f"Original issue: {original_issue}\n"
+            f"Selected SKU: {variant.sku}\n"
+            f"Restored quantity: {line.quantity}\n"
+            f"Explanation: {explanation}"
+        )
+
+        entry.issue = ""
+
+        entry.save(
+            using=using,
+            update_fields=[
+                "sku",
+                "note",
+                "issue",
+                "completed",
+            ],
+        )
+
+        return entry
+

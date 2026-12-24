@@ -54,6 +54,57 @@ class Product(models.Model):
 
 class Order(models.Model):
 
+
+
+    CANCELLATION_REASONS = [
+
+        ("customer_request", "Customer request"),
+
+        ("incorrect_order", "Incorrect order"),
+
+        ("duplicate_order", "Duplicate order"),
+
+        ("payment_issue", "Payment issue"),
+
+        ("inventory_issue", "Inventory issue"),
+
+        ("delivery_issue", "Delivery issue"),
+
+        ("suspicious_order", "Suspicious order"),
+
+        ("other", "Other"),
+
+    ]
+
+    cancellation_reason = models.CharField(
+        max_length=40,
+        choices=CANCELLATION_REASONS,
+        blank=True,
+        default="",
+        verbose_name="Cancellation reason",
+    )
+
+    cancellation_note = models.TextField(
+        blank=True,
+        default="",
+        verbose_name="Cancellation explanation",
+    )
+
+    cancelled_at = models.DateTimeField(
+        null=True,
+        blank=True,
+        editable=False,
+        verbose_name="Cancelled at",
+    )
+
+    cancelled_by = models.CharField(
+        max_length=200,
+        blank=True,
+        default="",
+        editable=False,
+        verbose_name="Cancelled by",
+    )
+
     customer = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.SET_NULL,
@@ -501,5 +552,78 @@ class ProductVariant(models.Model):
             f"{self.product.name} - "
             f"{self.size} / {self.color} "
             f"({self.stock} pcs)"
+        )
+
+
+# ====================================================
+# PHASE 2.9.1 - INVENTORY RESTORATION HISTORY
+# ====================================================
+
+class Restock(models.Model):
+
+    item = models.OneToOneField(
+        OrderItem,
+        on_delete=models.PROTECT,
+        verbose_name="Order item",
+    )
+
+    reason = models.CharField(
+        max_length=200,
+        verbose_name="Restoration reason",
+    )
+
+    issue = models.CharField(
+        max_length=200,
+        blank=True,
+        verbose_name="Reconciliation issue",
+    )
+
+    sku = models.CharField(
+        max_length=100,
+        blank=True,
+        verbose_name="Restored SKU",
+    )
+
+    actor = models.CharField(
+        max_length=200,
+        verbose_name="Initiated by",
+    )
+
+    note = models.TextField(
+        blank=True,
+        verbose_name="Administrator notes",
+    )
+
+    created = models.DateTimeField(
+        auto_now_add=True,
+        verbose_name="Created at",
+    )
+
+    completed = models.DateTimeField(
+        null=True,
+        blank=True,
+        verbose_name="Restored at",
+    )
+
+    class Meta:
+
+        ordering = ["-created"]
+
+        verbose_name = "Inventory Restoration"
+
+        verbose_name_plural = (
+            "Inventory Restorations"
+        )
+
+    @property
+    def requires_review(self):
+
+        return self.completed is None
+
+    def __str__(self):
+
+        return (
+            f"Order #{self.item.order_id} - "
+            f"{self.item.product_name}"
         )
 

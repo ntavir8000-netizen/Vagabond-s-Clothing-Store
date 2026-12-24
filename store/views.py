@@ -85,10 +85,34 @@ def _restore_order_stock(order):
 
         restore_order_inventory(locked_order)
 
+        from django.utils import timezone
+
         locked_order.payment_status = "failed"
+
         locked_order.status = "cancelled"
+
+        locked_order.cancellation_reason = (
+            "payment_issue"
+        )
+
+        locked_order.cancellation_note = (
+            "Online payment failed, was cancelled, "
+            "or could not be initiated."
+        )
+
+        locked_order.cancelled_at = timezone.now()
+
+        locked_order.cancelled_by = "Payment system"
+
         locked_order.save(
-            update_fields=["payment_status", "status"]
+            update_fields=[
+                "payment_status",
+                "status",
+                "cancellation_reason",
+                "cancellation_note",
+                "cancelled_at",
+                "cancelled_by",
+            ]
         )
 
         return locked_order

@@ -545,6 +545,7 @@ class ProductAdmin(admin.ModelAdmin):
 
 
     class Media:
+        js = ("store/js/product_inventory_mode.js",)
 
         css = {
             "all": (
@@ -587,6 +588,7 @@ class ProductAdmin(admin.ModelAdmin):
             inventory = (
                 "Inventory Information",
                 {
+                    "classes": ("manual-new" if obj is None else "manual-existing",),
                     "fields": (
                         "stock",
                         "sizes",
